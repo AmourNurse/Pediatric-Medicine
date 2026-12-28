@@ -397,9 +397,9 @@ function finish(){
     if(wl){
       wl.innerHTML=S.wrong.length?('<div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها — كلها محفوظة في المراجعة</div>'+S.wrong.map(qi=>{
         const it=DATA.items[qi];const a=S.ans[qi]||{};
-        const you=(a.picked!==null&&a.picked!==undefined)?esc(it.o[a.picked]):'متحلّش';
+        const you=(a.picked!==null&&a.picked!==undefined)?(letters[a.picked]+' · '+esc(it.o[a.picked])):'متحلّش';
         return `<div class="wrongitem"><b>Q${it.n}</b> · ${esc(it.t)} · ص. ${it.bp||'—'}<div class="wq">${(()=>{const qq=esc(it.q);const cw=it.cw||it.k;return cw?qq.replace(esc(cw),'<b class="kw">'+esc(cw)+'</b>'):qq;})()}</div>`+
-          `<div class="wa"><div><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال'}</div><div><b>الصح:</b> <span dir="ltr">${esc(it.o[it.a])}</span></div>`+
+          `<div class="wa"><div><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال'}</div><div><b>الصح:</b> <span dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`+
           `<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">${you}</span></div></div></div>`;
       }).join('')):'<div class="wrongitem" style="text-align:center">مفيش غلط 🎉</div>';
     }
