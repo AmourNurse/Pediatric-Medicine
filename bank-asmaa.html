@@ -130,7 +130,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 .ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid #b45309;border-radius:11px;opacity:.4;pointer-events:none}
 .ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
 .ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
-.clueline{margin-top:8px;padding:8px 11px;border-radius:10px;background:#f1f7f5;border:1px solid #cfe3dc;color:#14574a;font-size:13.5px;line-height:1.7;display:none}.clueline b{background:#ffe9a8;padding:0 3px;border-radius:4px;color:#5a4300}</style>
+.beat b.kw{background:#ffe9a8;padding:0 4px;border-radius:5px;color:#5a4300;font-weight:800}</style>
 </head>
 <body>
 <div class="wrap">
@@ -292,9 +292,8 @@ function paint(){
   exp.className='beats'+(showExp?'':' hidden');
   if(showExp){
     exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
-      +`<div class="beat"><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b> — '+esc(it.wm||'')):'مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر صفحة الكتاب'}</div>`
+      +`<div class="beat"><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر صفحة الكتاب'}</div>`
       +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
-      +`<div class="beat"><b>افتكرها:</b> ${esc(it.wm)}</div>`
       +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
       +`<div class="beat"><b>كتاب طب الأطفال:</b> ${it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب')}</div>`;
   }
