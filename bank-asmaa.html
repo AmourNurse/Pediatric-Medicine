@@ -169,7 +169,6 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
     <div class="card">
       <div class="qhead2" id="qhead"></div>
       <p class="qtext" id="qtext"></p>
-      <div id="clueline" class="clueline"></div>
       <div class="arline hidden" id="ar" dir="rtl"></div>
       <div id="opts"></div>
       <div id="fb" class="fb hide" dir="rtl"></div>
@@ -253,7 +252,7 @@ function paint(){
   const qi=S.order[S.i];const it=DATA.items[qi];
   const st=S.ans[qi];
   const reading=(MODE==='reveal'||MODE==='flagged');
-  const bold=(MODE==='reveal'||MODE==='flagged')||(!S.exam&&st&&st.picked!==null&&st.picked===it.a);
+  const bold=(MODE==='reveal'||MODE==='flagged')||(!S.exam&&st&&st.picked!==null);
   $('qmeta').innerHTML=(S.exam?'<span dir="rtl">شامل</span> · ':'')+`<span dir="ltr">${S.i+1} / ${S.order.length}</span> · ${esc(it.t)}`;
   $('pos').textContent=`${S.i+1} / ${S.order.length}`;
   const done=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null).length;
@@ -265,11 +264,6 @@ function paint(){
   const qraw=esc(it.q);let qshown=qraw;
   if(bold&&(it.cw||it.k)){const kk=esc(it.cw||it.k),at=qraw.indexOf(kk);if(at>=0)qshown=qraw.slice(0,at)+'<b class="kw">'+kk+'</b>'+qraw.slice(at+kk.length);}
   $('qtext').innerHTML=qshown;
-  const cl=$('clueline');
-  if(cl){ if(bold){ const cwv2=(it.cw||it.k||'');
-      cl.style.display='block';
-      cl.innerHTML = cwv2 ? ('<b>الكلمة اللي بتدلك:</b> <b class="kw">'+esc(cwv2)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')) : ('مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر الصفحة: كتاب ص. '+esc(it.bp||'—'));
-    } else { cl.style.display='none'; cl.innerHTML=''; } }
   const ar=$('ar');ar.innerHTML=esc(it.qa);ar.className='arline'+(arOn?'':' hidden');
   $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
   const perm=it.o.map((_,i)=>i);if(st){st.perm=perm;}
@@ -298,6 +292,7 @@ function paint(){
   exp.className='beats'+(showExp?'':' hidden');
   if(showExp){
     exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
+      +`<div class="beat"><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b> — '+esc(it.wm||'')):'مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر صفحة الكتاب'}</div>`
       +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
       +`<div class="beat"><b>افتكرها:</b> ${esc(it.wm)}</div>`
       +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
