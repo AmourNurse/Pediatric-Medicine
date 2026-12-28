@@ -223,7 +223,7 @@ function recordPartial(){
 }
 function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
 function renderTopics(){
-  $('topics').innerHTML=DATA.topics.map((t,i)=>`
+  const _tp=$('topics'); if(_tp) _tp.innerHTML=(DATA.topics||[]).map((t,i)=>`
     <button class="lec" onclick="startTopic(${i})">
       <span class="no">${i+1}</span>
       <span class="t"><b>${esc(t.en)}</b><small>${t.ar}</small>${resLine('t:'+t.en)}</span>
@@ -294,7 +294,7 @@ function paint(){
     exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
       +`<div class="beat"><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر صفحة الكتاب'}</div>`
           +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
-      +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
+      +`<div class="beat"><b>في محاضرة:</b> ${esc(((DATA.topics||[]).find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
       +`<div class="beat"><b>كتاب طب الأطفال:</b> ${it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب')}</div>`;
   }
   $('prev').disabled=S.i===0;
