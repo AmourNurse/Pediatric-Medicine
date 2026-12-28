@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Amour Pediatrics · Nephrotic syndrome — طب أطفال</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#17201c;--muted:#6b7a72;--line:#e3e1da;--brand:#1f4d3d;--brand2:#2f6b53;--ok:#1f6b45;--okbg:#e7f2ea;--bad:#a4322a;--badbg:#fbeceb;--chip:#efeee8;--shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.05)}
+html[data-theme="dark"]{--bg:#101614;--card:#17201d;--ink:#e8eee9;--muted:#93a39a;--line:#26332d;--brand:#7fb59a;--brand2:#5d9b7e;--ok:#8fd6ae;--okbg:#17301f;--bad:#f0a49e;--badbg:#33191a;--chip:#22302a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic","Segoe UI Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.brand{font-weight:800;letter-spacing:-.4px;font-size:22px}
+.brand span{color:var(--brand)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;cursor:pointer}
+.topic:hover{border-color:var(--brand)}
+.topic .tt{font-weight:650}
+.topic .ta{font-size:12.5px;color:var(--muted);direction:rtl;text-align:right}
+.pill{background:var(--chip);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+.qtext{font-size:17px;line-height:1.5;font-weight:600;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:9px;font:inherit;color:inherit;cursor:pointer;transition:.12s}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--muted)}
+.opt.sel{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin:0 0 10px;font-size:14.5px;line-height:1.7;border-radius:10px;padding:9px 11px;background:var(--chip)}
+.fb.ok{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.modes .btn{padding:7px 11px;font-size:13.5px;border-radius:10px}
+.modes .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.kw{font-weight:800}
+.qtext .kw{font-weight:800;background:#ffe98a;color:#17201c;padding:1px 3px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
+.exp{margin-top:6px;border-top:1px dashed var(--line);padding-top:12px;font-size:14.5px;line-height:1.6}
+.exp .lbl{font-weight:750;color:var(--brand);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.src{margin-top:10px;color:var(--muted);font-size:12.5px}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic","Segoe UI Arabic",Tahoma,sans-serif;font-size:15.5px;line-height:1.8;margin-top:8px;padding:10px 12px;background:var(--chip);border-radius:12px;display:none}
+.ar.show{display:block}
+.ar .ao{margin:2px 0}
+.ar .aq{margin:0 0 6px;font-weight:650}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer;line-height:1}
+.spacer{flex:1}
+.meta{color:var(--muted);font-size:13px}
+.bar .mid{color:var(--muted);font-size:13px;white-space:nowrap}
+.big{font-size:34px;font-weight:800;color:var(--brand)}
+.dua{text-align:center;color:var(--muted);font-size:13.5px;margin:18px 0 0;direction:rtl;font-family:"Noto Naskh Arabic",Tahoma,sans-serif}
+.hide{display:none!important}
+@media(max-width:420px){.qtext{font-size:16px}}
+
+/* ---- banks.html design language ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font-family:inherit}
+.mode b{font-size:15px}
+.mode small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.mode:hover{border-color:var(--brand)}
+.mode.on{border-color:var(--brand);background:var(--chip);box-shadow:0 0 0 1px var(--brand) inset}
+.lec{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin-bottom:8px;color:var(--ink);box-shadow:var(--shadow);font-family:inherit}
+.lec .no{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lec .t{flex:1;min-width:0}
+.lec .t b{display:block;font-size:14.5px;line-height:1.3}
+.lec .t small{color:var(--muted);font-size:12px}
+.lec .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.qhead2{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.qhead2 .n{background:var(--brand);color:#fff;border-radius:7px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 9px}
+.arline{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--chip);direction:rtl;text-align:right;font-size:15px;line-height:1.7}
+.arline.hidden{display:none}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.4;font-family:inherit}
+.opt .l{font-weight:700;color:var(--muted);min-width:14px}
+.opt[data-state="ok"]{background:var(--okbg);border-color:var(--ok)}
+.opt[data-state="bad"]{background:var(--badbg);border-color:var(--bad)}
+.opt[data-state="dim"]{opacity:.55}
+.beats{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);direction:rtl;text-align:right;font-size:14.5px}
+.beat{margin-bottom:7px}
+.beat b{color:var(--brand)}
+.beat .en{direction:ltr;display:block;text-align:left;margin-top:3px}
+.ansbox{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;margin-inline-start:6px}
+.res{text-align:center;padding:22px 14px}
+.res .big{font-size:46px;font-weight:800;color:var(--brand);line-height:1}
+.res .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.hidden{display:none !important}
+#modequiz{grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+#modequiz .mode{padding:7px 9px;box-shadow:none;border-radius:11px;align-items:center;text-align:center}
+#modequiz .mode b{font-size:12.5px;line-height:1.25}
+#modequiz .mode small{display:none}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:14px;background:var(--chip);padding:4px 10px;border-radius:999px}
+/* ---- wrong list ---- */
+.list{display:flex;flex-direction:column;gap:8px}
+.wlhead{font-size:13px;color:var(--muted);margin-bottom:2px}
+.wrongitem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.wrongitem .wq{margin:4px 0 6px;font-size:13.5px}
+.wrongitem .wa{font-size:13px;color:var(--muted)}
+.wrongitem .wa div{margin-top:3px}
+.lec .rr{display:block;font-size:11.5px;margin-top:3px;color:var(--brand);font-weight:700}
+/* ---- chosen option in Exam mode: marked, never right/wrong ---- */
+.opt[data-state="sel"]{border-color:var(--brand);background:var(--chip);box-shadow:0 0 0 1px var(--brand) inset}
+.opt[data-state="sel"] .l{background:var(--brand);color:#fff}
+.opt .picky{margin-inline-start:auto;align-self:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.mot{font-size:13.5px;color:var(--muted);margin:10px 0 0;direction:rtl}
+/* ---- dua + ayah cards, banks.html style ---- */
+.duacard{position:relative;margin:14px auto 0;max-width:620px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.duacard .dua{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:19px;line-height:2.15;font-weight:600;color:var(--brand);padding:0 4px}
+.duacard.home{margin:14px 0 0;padding:11px 13px}
+.duacard.home .dua{font-size:16px;line-height:1.95}
+.duacard .dua.short{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:16px;line-height:1.9;color:var(--muted)}
+.ayahcard{position:relative;margin:14px auto 0;max-width:620px;padding:22px 20px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid #b45309;border-radius:11px;opacity:.4;pointer-events:none}
+.ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
+.ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">Amour <span>Nephrotic syndrome</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button></header>
+  <p class="sub" id="sub">Nephrotic syndrome · طب أطفال</p>
+
+  <section id="home">
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:2px">Nephrotic syndrome — المتلازمة الكلائية · 32 عنصر</div>
+      <div style="color:var(--muted);font-size:13.5px">السلايدات الأول للدراسة، وبعدها أسئلة البنك، وبعدها الأسئلة المضافة، T/F وMCQ مخلوطين. الاختيارات بترتيبها (بصمجة). صفحة الكتاب مع كل إجابة.</div>
+      <div id="resume"></div>
+      <div class="grid" id="modehome"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" onclick="startAll()">Start all · ابدأ الكل</button>
+        <button class="btn ghost" onclick="startExam()">شامل · 32</button>
+      </div>
+    </div>
+    <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px">Paired sets · مجموعات مزدوجة</h2>
+    <div id="pairs"></div>
+    <div id="topics"></div>
+    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="bar">
+      <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <span class="meta" id="qmeta"></span>
+      <div class="spacer"></div>
+      <span class="timer hidden" id="timer">0:00</span>
+      <span class="mid" id="pos"></span>
+      <span class="mid" id="qscore"></span>
+      <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
+    </div>
+    <div class="card">
+      <div class="qhead2" id="qhead"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="arline hidden" id="ar" dir="rtl"></div>
+      <div id="opts"></div>
+      <div id="fb" class="fb hide" dir="rtl"></div>
+      <div class="beats hidden" id="exp"></div>
+      <div class="row">
+        <button class="btn ghost" id="prev" onclick="go(-1)">‹ السابق</button>
+        <button class="btn" id="next" onclick="go(1)">Next ›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" class="hide">
+    <div class="card res">
+      <div class="big" id="final"></div>
+      <div class="lbl" id="finalsub"></div>
+      <p class="mot hide" id="motLine" dir="rtl">كل غلطة هنا بتوفر عليك غلطة في الامتحان — راجعها وارجع تاني.</p>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn" id="btnRedo" onclick="redoWrong()">أعد الغلط · Redo wrong</button>
+        <button class="btn ghost" onclick="startAll()">Restart</button>
+        <button class="btn ghost" onclick="home()">Home</button>
+      </div>
+    </div>
+    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div><div class="dua short hidden" id="shortDua"></div></div>
+    <div class="ayahcard" id="ayahCard" dir="rtl"><div class="verse" id="ayahText"></div><div class="cite" id="ayahCite"></div></div>
+    <div class="card hide" id="wlwrap" style="margin-top:12px"><div id="wronglist" class="list" style="text-align:left"></div></div>
+    <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
+  </section>
+</div>
+<script>
+const DATA = {"items":[{"t":"Definition & classification","n":1,"q":"Which of the following is a characteristic feature of nephrotic syndrome?","qa":"أي واحد من دول صفة مميزة للمتلازمة الكلائية (nephrotic)؟","o":["Hematuria","Heavy proteinuria","Hypoglycemia","Hypertension"],"a":1,"k":"characteristic","wh":"الأربعة المميزة في الكتاب: بروتين كتير في البول، ألبومين قليل، ورم عام، ودهون عالية (ص 24).","wm":"نيفروتك = بروتين + ألبومين قليل + ورم + دهون.","bp":"24"},{"t":"Definition & classification","n":2,"q":"Hypoalbuminemia in nephrotic syndrome is defined as serum albumin level:","qa":"نقص الألبومين في المتلازمة الكلائية بيتعرف بإيه؟","o":["Less than 2.5 g/dl","More than 4 g/dl","More than 5 g/dl","Less than 4 g/dl"],"a":0,"k":"defined","wh":"الكتاب: أقل من ٢.٥ جم/دل (ص 24).","wm":"٢.٥ هو الرقم اللي بيتسأل عليه.","bp":"24"},{"t":"Pathogenesis & investigations","n":3,"q":"What is the main cause of proteinuria in nephrotic syndrome?","qa":"السبب الأساسي للبروتين في البول في المتلازمة الكلائية إيه؟","o":["Decreased blood glucose","Increased permeability of the glomerular capillary wall","Increased intestinal absorption","Decreased urine production"],"a":1,"k":"main","wh":"زيادة نفاذية جدار الشعيرات الكلوية = فقد بروتين ضخم (ص 24).","wm":"الجدار بقى مسامه واسعة فالبروتين بينزل.","bp":"24"},{"t":"Definition & classification","n":4,"q":"Which type represents about 90% of nephrotic syndrome cases?","qa":"أي نوع بيمثل حوالي ٩٠٪ من حالات المتلازمة الكلائية؟","o":["Congenital","Secondary","Idiopathic","Infectious"],"a":2,"k":"90%","wh":"الكتاب: idiopathic ٩٠٪، والباقي ثانوي وخلقي (ص 25).","wm":"٩٠٪ idiopathic — الرقم ده اللي بيتسأل.","bp":"25"},{"t":"Complications","n":5,"q":"The most common organism causing infection in children with nephrotic syndrome is:","qa":"أشهر ميكروب بيعمل عدوى في الأطفال المصابين بالمتلازمة الكلائية إيه؟","o":["Pneumococcus","E. coli","Salmonella","Staphylococcus aureus"],"a":0,"k":"organism","wh":"أشهر العدوى: بريتونيت والتهاب رئة وتسمم دم، والميكروب الأشهر pneumococci (ص 26).","wm":"نيفروتك = بكتيريا رئوية (pneumococcus).","bp":"26"},{"t":"Treatment","n":6,"q":"Which of the following drugs is used as the initial treatment for nephrotic syndrome?","qa":"أي دوا من دول بيتستخدم كأول علاج للمتلازمة الكلائية؟","o":["Insulin","Prednisone","Antibiotics","Antihistamines"],"a":1,"k":"initial","wh":"البداية دايمًا كورتيزون: prednisone ٦٠ مجم/م²/يوم لحد الـ remission (ص 26).","wm":"أول دوا = بريدنيزون.","bp":"26"},{"t":"Definition & classification","n":7,"q":"Which of the following findings is commonly associated with nephrotic syndrome?","qa":"أي نتيجة من دول مرتبطة عادة بالمتلازمة الكلائية؟","o":["Generalized edema","Severe dehydration","Hypoalbuminemia absent","Decreased blood lipids"],"a":0,"k":"findings","wh":"الورم ممكن يكون حول العين أو على القدم أو منتشر في الجسم كله (ص 24).","wm":"ورم عام = نيفروتك.","bp":"24"},{"t":"Definition & classification","n":8,"q":"Heavy proteinuria in nephrotic syndrome is indicated by a spot urine protein-to-creatinine ratio exceeding:","qa":"البروتين الكتير في المتلازمة الكلائية بيتقال عليه لما نسبة البروتين/الكرياتينين في عينة عشوائية تزيد عن كام؟","o":["0.5","1.0","2.0","3.0"],"a":2,"k":"spot","wh":"الكتاب: النسبة في عينة عشوائية أكتر من ٢.٠ (ص 24).","wm":"٢.٠ — الرقم اللي في الكتاب.","bp":"24"},{"t":"Pathogenesis & investigations","n":9,"q":"Which hormone stimulates water reabsorption in the collecting duct in nephrotic syndrome?","qa":"أي هرمون بيحفز امتصاص المية في القناة الجامعة في المتلازمة الكلائية؟","o":["Insulin","ADH","Thyroxine","Growth hormone"],"a":1,"k":"hormone","wh":"نقص حجم الدم جوه الأوعية بيزود إفراز ADH اللي بيزود امتصاص المية في القناة الجامعة (ص 25).","wm":"ADH = مية محتبسة.","bp":"25"},{"t":"Pathogenesis & investigations","n":10,"q":"Which of the following investigations is important for assessing protein loss in nephrotic syndrome?","qa":"أي فحص من دول مهم لتقييم فقد البروتين في المتلازمة الكلائية؟","o":["Urine analysis","ECG","Chest X-ray","Blood glucose test"],"a":0,"k":"investigations","wh":"تحليل البول (تجميع ٢٤ ساعة) هو اللي بيقيس البروتين المفقود (ص 25).","wm":"فقد البروتين بيتقاس من البول.","bp":"25"},{"t":"Complications","n":11,"q":"A child with nephrotic syndrome develops a serious complication due to hypercoagulability. Which of the following is an example?","qa":"طفل عنده متلازمة كلائية جاله مضاعفة خطيرة بسبب فرط التجلط. أي واحد من دول مثال عليها؟","o":["Renal vein thrombosis","Hypoglycemia","Anemia","Asthma"],"a":0,"k":"hypercoagulability","wh":"الكتاب: جلطات وريدية وشريانية زي جلطة الوريد الكلوي والانصمام الرئوي وجلطة الجيب السهمي (ص 26).","wm":"فرط التجلط = جلطة الوريد الكلوي.","bp":"26"},{"t":"Treatment","n":12,"q":"Which of the following measures is included in the supportive management of nephrotic syndrome?","qa":"أي إجراء من دول داخل في العلاج الداعم للمتلازمة الكلائية؟","o":["High-salt diet","Salt and fluid restriction","Increased fluid intake","Avoiding all medications"],"a":1,"k":"supportive","wh":"الدعم في الكتاب: تقليل الملح والسوائل، مدرات، ألبومين بلا ملح، وعلاج أي عدوى (ص 26).","wm":"ملح وسوائل قليلة.","bp":"26"},{"t":"Nephrotic syndrome & glomerulonephritis","n":13,"q":"Which of the following is NOT a feature of nephrotic syndrome?","qa":"أي واحد من دول مش من صفات المتلازمة الكلائية؟","o":["Heavy proteinuria","Hypoalbuminemia","Hyperlipidemia","Hematuria"],"a":3,"k":"NOT","wh":"الدم في البول علامة التهاب الكلى (GN) مش النيفروتك؛ النيفروتك: بروتين + ألبومين قليل + ورم + دهون (ص 24، 27).","wm":"دم في البول = GN، مش nephrotic.","bp":"24"},{"t":"Nephrotic syndrome & glomerulonephritis","n":14,"q":"Hypoalbuminemia in nephrotic syndrome is defined as serum albumin:","qa":"نقص الألبومين في المتلازمة الكلائية بيتعرف بإيه؟","o":["< 3.5 g/dl","< 3 g/dl","< 2.5 g/dl","< 2 g/dl"],"a":2,"k":"defined","wh":"الكتاب: أقل من ٢.٥ جم/دل (ص 24).","wm":"٢.٥ — نفس الرقم في كل مرة.","bp":"24"},{"t":"Nephrotic syndrome & glomerulonephritis","n":15,"q":"The most common type of nephrotic syndrome in children is:","qa":"أشهر نوع من المتلازمة الكلائية في الأطفال إيه؟","o":["Congenital","Secondary","Idiopathic","Genetic"],"a":2,"k":"common","wh":"الكتاب: idiopathic ٩٠٪ من الحالات (ص 25).","wm":"idopathic = الأشهر.","bp":"25"},{"t":"Nephrotic syndrome & glomerulonephritis","n":16,"q":"Which of the following is the main cause of edema in nephrotic syndrome?","qa":"السبب الأساسي للورم في المتلازمة الكلائية إيه؟","o":["Increased RBC destruction","Loss of protein in urine","Hypertension","Infection"],"a":1,"k":"main","wh":"فقد البروتين في البول بيقلل الألبومين، فالسوائل تخرج من الأوعية وتعمل ورم (ص 24–25).","wm":"بروتين نزل، فالمية طلعت بره.","bp":"24"},{"t":"Nephrotic syndrome & glomerulonephritis","n":17,"q":"Steroids are contraindicated in treatment of child with nephrotic syndrome.","qa":"صح أم خطأ: Steroids are contraindicated in treatment of child with nephrotic syndrome.","o":["True","False"],"a":1,"k":"Steroids","wh":"الكورتيزون هو العلاج الأساسي: prednisone ٦٠ مجم/م²/يوم (ص 26).","wm":"الكورتيزون = العلاج الأول.","bp":"26","tf":true},{"t":"Nephrotic syndrome & glomerulonephritis","n":18,"q":"Nephrotic syndrome is associated with hyperlipidemia.","qa":"صح أم خطأ: Nephrotic syndrome is associated with hyperlipidemia.","o":["True","False"],"a":0,"k":"Nephrotic","wh":"الدهون العالية واحدة من الأربعة المميزة (ص 24).","wm":"نيفروتك = دهون عالية.","bp":"24","tf":true},{"t":"Nephrotic syndrome & glomerulonephritis","n":19,"q":"Edema in nephrotic syndrome may be periorbital or generalized.","qa":"صح أم خطأ: Edema in nephrotic syndrome may be periorbital or generalized.","o":["True","False"],"a":0,"k":"Edema","wh":"الكتاب: الورم ممكن يكون حول العين أو القدم أو منتشر (ص 24).","wm":"ورم حول العين أو عام.","bp":"24","tf":true},{"t":"Nephrotic syndrome & glomerulonephritis","n":20,"q":"Idiopathic nephrotic syndrome accounts for about 90% of cases.","qa":"صح أم خطأ: Idiopathic nephrotic syndrome accounts for about 90% of cases.","o":["True","False"],"a":0,"k":"Idiopathic","wh":"الكتاب: idiopathic ٩٠٪ (ص 25).","wm":"٩٠٪ idiopathic.","bp":"25","tf":true},{"t":"Nephrotic syndrome & glomerulonephritis","n":21,"q":"Thrombosis is a possible complication of nephrotic syndrome.","qa":"صح أم خطأ: Thrombosis is a possible complication of nephrotic syndrome.","o":["True","False"],"a":0,"k":"Thrombosis","wh":"فرط التجلط من المضاعفات: جلطة وريد كلوي وانصمام رئوي (ص 26).","wm":"نيفروتك = جلطات.","bp":"26","tf":true},{"t":"Nephrotic syndrome — definition","n":22,"q":"Heavy proteinuria in nephrotic syndrome is defined as:","qa":"البروتين الكتير في المتلازمة الكلائية بيتعرف بإيه؟","o":["More than 40 mg/m²/hour","More than 4 mg/m²/hour","More than 1 g/day total","Any protein in urine"],"a":0,"k":"defined","wh":"الكتاب: أكتر من ٤٠ مجم/م²/ساعة أو أكتر من ١ جم/م²/يوم (ص 24).","wm":"٤٠ مجم/م²/ساعة.","bp":"24"},{"t":"Nephrotic syndrome — treatment","n":23,"q":"Which of the following is an indication for renal biopsy in nephrotic syndrome?","qa":"أي واحد من دول دليل على خزعة الكلى في المتلازمة الكلائية؟","o":["First episode responding to steroids","Frequent relapser","Age of 5 years","Mild edema"],"a":1,"k":"biopsy","wh":"الكتاب: المُنتكس كثيرًا، المعتمد على الستيرويد، والمقاوم للستيرويد (ص 26).","wm":"منتكس كتير = خزعة.","bp":"26"},{"t":"Nephrotic syndrome — treatment","n":24,"q":"For steroid-resistant nephrotic syndrome, the book mentions:","qa":"في المتلازمة الكلائية المقاومة للستيرويد، الكتاب بيذكر إيه؟","o":["Cyclosporine and cyclophosphamide","Penicillin and gentamicin","Insulin and metformin","Iron and folic acid"],"a":0,"k":"resistant","wh":"الكتاب: سيكلوسبورين وسيكلوفوسفاميد للحالات المقاومة (ص 26).","wm":"مقاوم = سيكلوسبورين.","bp":"26"},{"t":"Nephrotic syndrome — treatment","n":25,"q":"True or false: prednisone maintenance in nephrotic syndrome is given every other day for 12 weeks.","qa":"صح أم خطأ: البريدنيزون في مرحلة الصيانة بيتعطى يوم ويوم لمدة ١٢ أسبوع.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: صيانة يوم بعد يوم لمدة ١٢ أسبوع (ص 26).","wm":"١٢ أسبوع صيانة.","bp":"26"},{"t":"Nephrotic syndrome — treatment","n":26,"q":"True or false: the initial steroid course in nephrotic syndrome continues until remission for a maximum of 4 weeks.","qa":"صح أم خطأ: كورس الكورتيزون الأولي بيكمل لحد الـ remission بحد أقصى ٤ أسابيع.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: ٦٠ مجم/م² يوميًا لحد الهدوء وبحد أقصى ٤ أسابيع (ص 26).","wm":"٤ أسابيع بالكتير.","bp":"26"},{"t":"Pediatric nephrology — nephrotic syndrome","q":"The initial treatment of idiopathic nephrotic syndrome in children is:","qa":"العلاج الأولي للمتلازمة الكلائية مجهولة السبب في الأطفال إيه؟","o":["Prednisone","Cyclosporine","Cyclophosphamide","Furosemide alone"],"a":0,"k":"initial","wh":"الكتاب (ص 26): الكورتيزون (بريدنيزون) هو العلاج الأساسي، والسيكلوسبورين والسيكلوفوسفاميد للحالات المقاومة.","wm":"بريدنيزون الأول.","bp":"26","n":27},{"q":"True or false: heavy proteinuria in nephrotic syndrome means more than 40 mg/m²/hour.","qa":"البروتينية الشديدة في المتلازمة الكلائية معناها أكتر من ٤٠ مجم/م²/ساعة — صح ولا غلط؟","o":["True","False"],"a":0,"k":"proteinuria","wh":"الكتاب (ص 24): التعريف أكثر من ٤٠ مجم/م²/ساعة.","wm":"٤٠ مجم/م²/ساعة.","bp":"24","t":"Definition & classification","n":28},{"q":"True or false: hypoalbuminemia in nephrotic syndrome is a serum albumin below 2.5 g/dl.","qa":"نقص الألبومين في المتلازمة الكلائية معناه أقل من ٢٫٥ جم/دل — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Hypoalbuminemia","wh":"الكتاب (ص 24): أقل من ٢٫٥ جم/دل.","wm":"تحت ٢٫٥.","bp":"24","t":"Definition & classification","n":29},{"q":"True or false: about 90% of nephrotic syndrome cases in children are idiopathic.","qa":"حوالي ٩٠٪ من حالات المتلازمة الكلائية في الأطفال مجهولة السبب — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Idiopathic","wh":"الكتاب (ص 25): النوع المجهول السبب يمثل حوالي ٩٠٪.","wm":"٩٠٪ مجهول السبب.","bp":"25","t":"Definition & classification","n":30},{"q":"True or false: pneumococcus is the most common organism causing infection in children with nephrotic syndrome.","qa":"المكور الرئوي أكتر ميكروب بيعمل عدوى في الأطفال المصابين بالمتلازمة الكلائية — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Pneumococcus","wh":"الكتاب (ص 26): المكور الرئوي هو الأشيع.","wm":"مكور رئوي.","bp":"26","t":"Definition & classification","n":31},{"q":"True or false: renal vein thrombosis is not a recognised complication of nephrotic syndrome.","qa":"جلطة الوريد الكلوي مش من مضاعفات المتلازمة الكلائية — صح ولا غلط؟","o":["True","False"],"a":1,"k":"thrombosis","wh":"الكتاب (ص 26): من المضاعفات المهمة بسبب فرط التخثر.","wm":"فرط تخثر = جلطة وريد كلوي.","bp":"26","t":"Definition & classification","n":32}],"topics":[{"en":"Definition & classification","ar":"Definition & classification","n":10},{"en":"Pathogenesis & investigations","ar":"Pathogenesis & investigations","n":3},{"en":"Complications","ar":"Complications","n":2},{"en":"Treatment","ar":"Treatment","n":2},{"en":"Nephrotic syndrome & glomerulonephritis","ar":"Nephrotic syndrome & glomerulonephritis","n":9},{"en":"Nephrotic syndrome — definition","ar":"Nephrotic syndrome — definition","n":1},{"en":"Nephrotic syndrome — treatment","ar":"Nephrotic syndrome — treatment","n":4},{"en":"Pediatric nephrology — nephrotic syndrome","ar":"Pediatric nephrology — nephrotic syndrome","n":1}],"pairs":[{"no":1,"en":"Definition & classification + Pathogenesis & investigations","ar":"Definition & classification + Pathogenesis & investigations","ids":[0,1,2,3,6,7,8,9,27,28,29,30,31]},{"no":2,"en":"Complications + Treatment","ar":"Complications + Treatment","ids":[4,5,10,11]},{"no":3,"en":"Nephrotic syndrome & glomerulonephritis + Nephrotic syndrome — definition","ar":"Nephrotic syndrome & glomerulonephritis + Nephrotic syndrome — definition","ids":[12,13,14,15,16,17,18,19,20,21]},{"no":4,"en":"Nephrotic syndrome — treatment + Pediatric nephrology — nephrotic syndrome","ar":"Nephrotic syndrome — treatment + Pediatric nephrology — nephrotic syndrome","ids":[22,23,24,25,26]}],"exam":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]};
+const KEY='amour-med-lec-nephrotic-v6';
+let S={order:[],i:0,ans:{},wrong:[]};
+const $=id=>document.getElementById(id);
+const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function loadTheme(){const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t;const b=document.getElementById('themebtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';}
+function toggleTheme(){const cur=document.documentElement.dataset.theme==='dark'?'':'dark';document.documentElement.dataset.theme=cur;localStorage.setItem(KEY+'-theme',cur);const b=document.getElementById('themebtn');if(b)b.textContent=cur==='dark'?'☀':'☾';}
+loadTheme();
+
+let RES={};try{RES=JSON.parse(localStorage.getItem(KEY+'-res')||'{}');}catch(e){RES={};}
+function saveRes(){try{localStorage.setItem(KEY+'-res',JSON.stringify(RES));}catch(e){}}
+function recordPartial(){
+  try{
+    if(!S||!S.order||!S.order.length||!S.statKey)return;
+    const ans=S.ans||{};let done=0,right=0;
+    S.order.forEach(qi=>{const a=ans[qi];if(a&&a.picked!==null&&a.picked!==undefined){done++;if(a.picked===DATA.items[qi].a)right++;}});
+    if(!done)return;
+    RES[S.statKey]={r:right,t:done,p:Math.round(right/done*100),w:done-right,ts:Date.now(),part:done<S.order.length};
+    saveRes();
+  }catch(e){}
+}
+function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
+function renderTopics(){
+  $('topics').innerHTML=DATA.topics.map((t,i)=>`
+    <button class="lec" onclick="startTopic(${i})">
+      <span class="no">${i+1}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${t.ar}</small>${resLine('t:'+t.en)}</span>
+      <span class="c">${t.n}</span>
+    </button>`).join('');
+}
+function renderPairs(){
+  $('pairs').innerHTML=(DATA.pairs||[]).map((p,i)=>`
+    <button class="lec" onclick="startPair(${i})">
+      <span class="no">${p.no}</span>
+      <span class="t"><b>${esc(p.en)}</b><small>${p.ar}</small>${resLine('p:'+p.no)}</span>
+      <span class="c">${p.ids.length}</span>
+    </button>`).join('');
+}
+function startPair(k){S={order:DATA.pairs[k].ids.slice(),i:0,ans:{},wrong:[],label:'جوز '+DATA.pairs[k].no,statKey:'p:'+DATA.pairs[k].no};show();}
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function startTopic(k){S={order:idxFor(DATA.topics[k].en),i:0,ans:{},wrong:[],label:DATA.topics[k].en,statKey:'t:'+DATA.topics[k].en};show();}
+function startAll(){S={order:DATA.items.map((x,i)=>i),i:0,ans:{},wrong:[],label:'كل البنك',statKey:'all'};show();}
+function startExam(){S={order:DATA.exam.slice(),i:0,ans:{},wrong:[],exam:true,label:'شامل · 32',statKey:'exam'};show();}
+function startFlagged(){if(!WRONG.length){alert('مفيش أسئلة غلطت فيها لسه');return;}S={order:WRONG.slice(),i:0,ans:{},wrong:[],label:'الغلط'};show();}
+function redoWrong(){if(!S.wrong.length){alert('No wrong answers 🎉');return;}S={order:S.wrong.slice(),i:0,ans:{},wrong:[]};show();}
+function home(){stopTimer();recordPartial();$('home').classList.remove('hide');$('quiz').classList.add('hide');$('done').classList.add('hide');renderTopics();renderPairs();renderResume();renderModes();}
+function show(){$('home').classList.add('hide');$('done').classList.add('hide');$('quiz').classList.remove('hide');if(MODE==='exam')startTimer();else stopTimer();paint();}
+function shuffle(a,seed){let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function paint(){
+  const qi=S.order[S.i];const it=DATA.items[qi];
+  const st=S.ans[qi];
+  const reading=(MODE==='reveal'||MODE==='flagged');
+  const bold=(MODE==='reveal'||MODE==='flagged');
+  $('qmeta').innerHTML=(S.exam?'<span dir="rtl">شامل</span> · ':'')+`<span dir="ltr">${S.i+1} / ${S.order.length}</span> · ${esc(it.t)}`;
+  $('pos').textContent=`${S.i+1} / ${S.order.length}`;
+  const done=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null).length;
+  const right=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null&&S.ans[k].picked===DATA.items[k].a).length;
+  const totMk=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+  const earnMk=S.order.reduce((a,qi)=>{const x=S.ans[qi];return a+((x&&x.picked!==null&&x.picked===DATA.items[qi].a)?mkOf(DATA.items[qi]):0);},0);
+  $('qscore').textContent=reading?'':(MODE==='exam'?`${earnMk}/${totMk} درجة · محلول ${done}`:(done?`${right}/${done} · ${Math.round(right/done*100)}% · ${earnMk} درجة`:`0/0`));
+  $('qhead').innerHTML=`<span class="n">${it.n}</span><span class="chip">${esc(it.t)}</span>`+`<span class="chip">${mkOf(it)} ${mkOf(it)===2?'marks':'mark'}</span>`+(S.exam?'<span class="chip" dir="rtl">شامل</span>':'');
+  const qraw=esc(it.q);let qshown=qraw;
+  if(bold&&it.k){const kk=esc(it.k),at=qraw.indexOf(kk);if(at>=0)qshown=qraw.slice(0,at)+'<b class="kw">'+kk+'</b>'+qraw.slice(at+kk.length);}
+  $('qtext').innerHTML=qshown;
+  const ar=$('ar');ar.innerHTML=esc(it.qa);ar.className='arline'+(arOn?'':' hidden');
+  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
+  const perm=it.o.map((_,i)=>i);if(st){st.perm=perm;}
+  if(!st){S.ans[qi]={picked:null,perm:perm,checked:false};}
+  const cur=S.ans[qi];
+  const letters='ABCD';
+  $('opts').innerHTML=cur.perm.map((oi,pos)=>{
+    let state='';
+    if(reading){ state=(oi===it.a)?'ok':((cur.picked!==null&&oi===cur.picked)?'bad':'dim'); }
+    else if(MODE==='study'&&cur.picked!==null){ state=(oi===it.a)?'ok':(oi===cur.picked?'bad':'dim'); }
+    else if(MODE==='exam'&&cur.picked!==null&&oi===cur.picked){ state='sel'; }
+    const act=reading?'':` onclick="pick(${oi})"`;
+    const ds=state?` data-state="${state}"`:'';
+    const mk=(state==='sel')?'<span class="picky">اختيارك</span>':'';
+    return `<button class="opt"${ds}${act}><span class="l">${letters[pos]}</span><span>${esc(it.o[oi])}</span>${mk}</button>`;
+  }).join('');
+  const fbel=document.getElementById('fb');
+  if(MODE==='study'&&cur.picked!==null){
+    const okp=(cur.picked===it.a);
+    fbel.className='fb '+(okp?'ok':'bad');
+    fbel.innerHTML=okp?`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — إجابة صحيحة ✓`
+      :`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — غلط ✗ · الصح: <span dir="ltr">${esc(it.o[it.a])}</span>`;
+  } else { fbel.className='fb hide'; fbel.innerHTML=''; }
+  const showExp=reading||(MODE==='study'&&cur.picked!==null);
+  const exp=$('exp');
+  exp.className='beats'+(showExp?'':' hidden');
+  if(showExp){
+    exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
+      +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
+      +`<div class="beat"><b>افتكرها:</b> ${esc(it.wm)}</div>`
+      +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
+      +`<div class="beat"><b>كتاب طب الأطفال:</b> ${it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب')}</div>`;
+  }
+  $('prev').disabled=S.i===0;
+  $('next').textContent=(S.i===S.order.length-1)?'Finish':'Next ›';
+}
+function pick(oi){
+  if(MODE!=='study'&&MODE!=='exam')return;
+  const qi=S.order[S.i];const it=DATA.items[qi];
+  const cur=S.ans[qi]||(S.ans[qi]={picked:null,perm:it.o.map((_,i)=>i),checked:false});
+  if(cur.picked!==null&&MODE!=='exam')return;
+  cur.picked=oi;
+  const ok=(oi===it.a);
+  if(ok){ S.wrong=S.wrong.filter(x=>x!==qi); WRONG=WRONG.filter(x=>x!==qi); }
+  else { if(!S.wrong.includes(qi)) S.wrong.push(qi); if(!WRONG.includes(qi)) WRONG.push(qi); }
+  saveWrong();
+  paint();saveSession();renderModes();
+}
+let arOn=localStorage.getItem(KEY+'-ar')==='1';
+function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');paint();}
+let MODE=localStorage.getItem(KEY+'-mode')||'study';
+if(['study','exam','reveal','flagged'].indexOf(MODE)<0) MODE=(MODE==='review'?'reveal':'study');
+let WRONG=[];try{WRONG=JSON.parse(localStorage.getItem(KEY+'-wrong')||'[]');}catch(e){WRONG=[];}
+function saveWrong(){localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}
+let timerId=null,t0=0;
+function startTimer(){stopTimer();t0=Date.now();const el=document.getElementById('timer');if(!el)return;el.classList.remove('hidden');el.textContent='0:00';timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=document.getElementById('timer');if(el)el.classList.add('hidden');}
+const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
+function saveSession(){try{if(!S||!S.order||!S.order.length){return;}const ans={};Object.keys(S.ans).forEach(k=>{const a=S.ans[k];if(a&&a.picked!==null){ans[k]={picked:a.picked};}});localStorage.setItem(KEY+'-sess',JSON.stringify({order:S.order,i:S.i,ans:ans,exam:!!S.exam,label:S.label||'',statKey:S.statKey||''}));}catch(e){}recordPartial();}
+function loadSession(){try{return JSON.parse(localStorage.getItem(KEY+'-sess')||'null');}catch(e){return null;}}
+function clearSession(){localStorage.removeItem(KEY+'-sess');}
+function sessionStats(sv){const ans=sv.ans||{};const done=Object.keys(ans).length;let right=0;Object.keys(ans).forEach(k=>{if(ans[k].picked===DATA.items[k].a)right++;});return {done:done,right:right,pct:done?Math.round(right/done*100):0};}
+function renderResume(){
+  const sv=loadSession();const el=document.getElementById('resume');if(!el)return;
+  if(!sv||!sv.order||!sv.order.length){el.innerHTML='';return;}
+  const st=sessionStats(sv);
+  el.innerHTML=`<div class="card" style="margin-top:10px;border-color:var(--brand)">
+    <div style="font-weight:700;margin-bottom:4px">كمّل من حيث وقفت</div>
+    <div style="color:var(--muted);font-size:13.5px;margin-bottom:8px">${sv.label||''} · سؤال ${sv.i+1} من ${sv.order.length} · ${st.right}/${st.done} صح${st.done?' ('+st.pct+'%)':''}</div>
+    <div class="row" style="margin-top:0">
+      <button class="btn" onclick="resumeSession()">كمّل</button>
+      <button class="btn ghost" onclick="clearSession();renderResume();">ابدأ من جديد</button>
+    </div></div>`;
+}
+function resumeSession(){const sv=loadSession();if(!sv)return;const ans={};sv.order.forEach((qi,idx)=>{const a=(sv.ans||{})[qi];ans[qi]={picked:(a&&typeof a.picked==='number')?a.picked:null,perm:DATA.items[qi].o.map((_,i)=>i),checked:false};});S={order:sv.order,i:Math.min(sv.i||0,sv.order.length-1),ans:ans,wrong:[],exam:!!sv.exam,label:sv.label||'',statKey:sv.statKey||''};show();}
+const MODEDESC={study:'Answer, then the reason straight away',exam:'Timer running, nothing revealed until you finish',reveal:'The answer and the explanation from the start',flagged:'Only the questions you got wrong'};
+function renderModes(){const n=(typeof WRONG!=='undefined'?WRONG.length:0);const html=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`Only the questions you got wrong (${n})`:'Only the questions you got wrong'):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');const el=document.getElementById('modehome');if(el)el.innerHTML=html;}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
+  const inQuiz=!document.getElementById('quiz').classList.contains('hide');
+  if(m==='flagged'&&!inQuiz){startFlagged();return;}
+  if(inQuiz){if(MODE==='exam')startTimer();else stopTimer();paint();}}
+
+function go(d){
+  if(d>0&&S.i===S.order.length-1){finish();return;}
+  S.i=Math.max(0,Math.min(S.order.length-1,S.i+d));paint();saveSession();
+}
+const SHORT_DUAS=['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','رَبِّ زِدْنِي عِلْمًا','اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا'];
+const AYAT=[{"t":"﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","c":"سورة طه · الآية ١١٤"},{"t":"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾","c":"سورة المجادلة · الآية ١١"},{"t":"﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","c":"سورة الشرح · الآيتان ٥-٦"},{"t":"﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾","c":"سورة الطلاق · الآيتان ٢-٣"}];
+function renderDoneExtras(){
+  let di=+(localStorage.getItem(KEY+'-duai')||0);if(isNaN(di))di=0;
+  const sd=document.getElementById('shortDua');
+  if(sd){sd.textContent=SHORT_DUAS[di%SHORT_DUAS.length];sd.classList.remove('hidden');}
+  const ac=document.getElementById('ayahCard');
+  if(ac){const ay=AYAT[di%AYAT.length];document.getElementById('ayahText').textContent=ay.t;document.getElementById('ayahCite').textContent=ay.c;ac.classList.remove('hidden');}
+  try{localStorage.setItem(KEY+'-duai',String(di+1));}catch(e){}
+}
+function finish(){
+  stopTimer();
+  const reading=(MODE==='reveal'||MODE==='flagged');
+  $('quiz').classList.add('hide');$('done').classList.remove('hide');
+  const wl=document.getElementById('wronglist');
+  const ww=document.getElementById('wlwrap');
+  if(reading){
+    $('final').textContent='تم';
+    $('finalsub').textContent=`${S.order.length} questions · ${MODE==='flagged'?'Review flagged':'Reveal'}`;
+    $('motLine').classList.add('hide');
+    if(wl)wl.innerHTML='';
+    if(ww)ww.classList.add('hide');
+    document.getElementById('btnRedo').textContent='أعد الغلط · Redo wrong';
+  } else {
+    const isRight=qi=>S.ans[qi]&&S.ans[qi].picked!==null&&S.ans[qi].picked===DATA.items[qi].a;
+    const right=S.order.filter(isRight).length;
+    S.wrong=S.order.filter(qi=>!isRight(qi));
+    S.wrong.forEach(qi=>{if(!WRONG.includes(qi))WRONG.push(qi);});
+    saveWrong();
+    const pct=Math.round(right/S.order.length*100);
+    const totAll=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+    const mkAll=S.order.filter(isRight).reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+    $('final').textContent=pct+'%';
+    $('finalsub').textContent=`${mkAll} / ${totAll} درجة · ${right} / ${S.order.length} صح · ${S.wrong.length} غلط`;
+    $('motLine').classList.toggle('hide',!S.exam);
+    const best=+(localStorage.getItem(KEY+'-best')||0);
+    if(pct>best)localStorage.setItem(KEY+'-best',pct);
+    const sk=S.statKey||'';
+    if(sk){RES[sk]={r:right,t:S.order.length,p:pct,w:S.wrong.length,ts:Date.now()};saveRes();renderTopics();renderPairs();}
+    if(wl){
+      wl.innerHTML=S.wrong.length?('<div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها — كلها محفوظة في المراجعة</div>'+S.wrong.map(qi=>{
+        const it=DATA.items[qi];const a=S.ans[qi]||{};
+        const you=(a.picked!==null&&a.picked!==undefined)?esc(it.o[a.picked]):'متحلّش';
+        return `<div class="wrongitem"><b>Q${it.n}</b> · ${esc(it.t)} · ص. ${it.bp||'—'}<div class="wq">${esc(it.q)}</div>`+
+          `<div class="wa"><div><b>الصح:</b> <span dir="ltr">${esc(it.o[it.a])}</span></div>`+
+          `<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">${you}</span></div></div></div>`;
+      }).join('')):'<div class="wrongitem" style="text-align:center">مفيش غلط 🎉</div>';
+    }
+    if(ww)ww.classList.remove('hide');
+    document.getElementById('btnRedo').textContent=`أعد الغلط (${S.wrong.length}) · Redo wrong`;
+  }
+  renderDoneExtras();
+  renderModes();
+  clearSession();
+  window.scrollTo(0,0);
+}
+renderTopics();renderPairs();renderModes();renderResume();
+</script>
+</body>
+</html>

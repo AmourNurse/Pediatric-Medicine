@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Amour Pediatrics · Pediatric cardiology & rheumatic fever — طب أطفال</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#17201c;--muted:#6b7a72;--line:#e3e1da;--brand:#1f4d3d;--brand2:#2f6b53;--ok:#1f6b45;--okbg:#e7f2ea;--bad:#a4322a;--badbg:#fbeceb;--chip:#efeee8;--shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.05)}
+html[data-theme="dark"]{--bg:#101614;--card:#17201d;--ink:#e8eee9;--muted:#93a39a;--line:#26332d;--brand:#7fb59a;--brand2:#5d9b7e;--ok:#8fd6ae;--okbg:#17301f;--bad:#f0a49e;--badbg:#33191a;--chip:#22302a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic","Segoe UI Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.brand{font-weight:800;letter-spacing:-.4px;font-size:22px}
+.brand span{color:var(--brand)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;cursor:pointer}
+.topic:hover{border-color:var(--brand)}
+.topic .tt{font-weight:650}
+.topic .ta{font-size:12.5px;color:var(--muted);direction:rtl;text-align:right}
+.pill{background:var(--chip);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+.qtext{font-size:17px;line-height:1.5;font-weight:600;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:9px;font:inherit;color:inherit;cursor:pointer;transition:.12s}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--muted)}
+.opt.sel{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin:0 0 10px;font-size:14.5px;line-height:1.7;border-radius:10px;padding:9px 11px;background:var(--chip)}
+.fb.ok{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.modes .btn{padding:7px 11px;font-size:13.5px;border-radius:10px}
+.modes .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.kw{font-weight:800}
+.qtext .kw{font-weight:800;background:#ffe98a;color:#17201c;padding:1px 3px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
+.exp{margin-top:6px;border-top:1px dashed var(--line);padding-top:12px;font-size:14.5px;line-height:1.6}
+.exp .lbl{font-weight:750;color:var(--brand);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.src{margin-top:10px;color:var(--muted);font-size:12.5px}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic","Segoe UI Arabic",Tahoma,sans-serif;font-size:15.5px;line-height:1.8;margin-top:8px;padding:10px 12px;background:var(--chip);border-radius:12px;display:none}
+.ar.show{display:block}
+.ar .ao{margin:2px 0}
+.ar .aq{margin:0 0 6px;font-weight:650}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer;line-height:1}
+.spacer{flex:1}
+.meta{color:var(--muted);font-size:13px}
+.bar .mid{color:var(--muted);font-size:13px;white-space:nowrap}
+.big{font-size:34px;font-weight:800;color:var(--brand)}
+.dua{text-align:center;color:var(--muted);font-size:13.5px;margin:18px 0 0;direction:rtl;font-family:"Noto Naskh Arabic",Tahoma,sans-serif}
+.hide{display:none!important}
+@media(max-width:420px){.qtext{font-size:16px}}
+
+/* ---- banks.html design language ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font-family:inherit}
+.mode b{font-size:15px}
+.mode small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.mode:hover{border-color:var(--brand)}
+.mode.on{border-color:var(--brand);background:var(--chip);box-shadow:0 0 0 1px var(--brand) inset}
+.lec{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin-bottom:8px;color:var(--ink);box-shadow:var(--shadow);font-family:inherit}
+.lec .no{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lec .t{flex:1;min-width:0}
+.lec .t b{display:block;font-size:14.5px;line-height:1.3}
+.lec .t small{color:var(--muted);font-size:12px}
+.lec .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.qhead2{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.qhead2 .n{background:var(--brand);color:#fff;border-radius:7px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 9px}
+.arline{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--chip);direction:rtl;text-align:right;font-size:15px;line-height:1.7}
+.arline.hidden{display:none}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.4;font-family:inherit}
+.opt .l{font-weight:700;color:var(--muted);min-width:14px}
+.opt[data-state="ok"]{background:var(--okbg);border-color:var(--ok)}
+.opt[data-state="bad"]{background:var(--badbg);border-color:var(--bad)}
+.opt[data-state="dim"]{opacity:.55}
+.beats{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);direction:rtl;text-align:right;font-size:14.5px}
+.beat{margin-bottom:7px}
+.beat b{color:var(--brand)}
+.beat .en{direction:ltr;display:block;text-align:left;margin-top:3px}
+.ansbox{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;margin-inline-start:6px}
+.res{text-align:center;padding:22px 14px}
+.res .big{font-size:46px;font-weight:800;color:var(--brand);line-height:1}
+.res .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.hidden{display:none !important}
+#modequiz{grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+#modequiz .mode{padding:7px 9px;box-shadow:none;border-radius:11px;align-items:center;text-align:center}
+#modequiz .mode b{font-size:12.5px;line-height:1.25}
+#modequiz .mode small{display:none}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:14px;background:var(--chip);padding:4px 10px;border-radius:999px}
+/* ---- wrong list ---- */
+.list{display:flex;flex-direction:column;gap:8px}
+.wlhead{font-size:13px;color:var(--muted);margin-bottom:2px}
+.wrongitem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.wrongitem .wq{margin:4px 0 6px;font-size:13.5px}
+.wrongitem .wa{font-size:13px;color:var(--muted)}
+.wrongitem .wa div{margin-top:3px}
+.lec .rr{display:block;font-size:11.5px;margin-top:3px;color:var(--brand);font-weight:700}
+/* ---- chosen option in Exam mode: marked, never right/wrong ---- */
+.opt[data-state="sel"]{border-color:var(--brand);background:var(--chip);box-shadow:0 0 0 1px var(--brand) inset}
+.opt[data-state="sel"] .l{background:var(--brand);color:#fff}
+.opt .picky{margin-inline-start:auto;align-self:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.mot{font-size:13.5px;color:var(--muted);margin:10px 0 0;direction:rtl}
+/* ---- dua + ayah cards, banks.html style ---- */
+.duacard{position:relative;margin:14px auto 0;max-width:620px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.duacard .dua{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:19px;line-height:2.15;font-weight:600;color:var(--brand);padding:0 4px}
+.duacard.home{margin:14px 0 0;padding:11px 13px}
+.duacard.home .dua{font-size:16px;line-height:1.95}
+.duacard .dua.short{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:16px;line-height:1.9;color:var(--muted)}
+.ayahcard{position:relative;margin:14px auto 0;max-width:620px;padding:22px 20px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid #b45309;border-radius:11px;opacity:.4;pointer-events:none}
+.ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
+.ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">Amour <span>Pediatric cardiology & rheumatic fever</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button></header>
+  <p class="sub" id="sub">Pediatric cardiology & rheumatic fever · طب أطفال</p>
+
+  <section id="home">
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:2px">Pediatric cardiology & rheumatic fever — قلب الأطفال والحمى الروماتيزمية · 55 عنصر</div>
+      <div style="color:var(--muted);font-size:13.5px">السلايدات الأول للدراسة، وبعدها أسئلة البنك، وبعدها الأسئلة المضافة، T/F وMCQ مخلوطين. الاختيارات بترتيبها (بصمجة). صفحة الكتاب مع كل إجابة.</div>
+      <div id="resume"></div>
+      <div class="grid" id="modehome"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" onclick="startAll()">Start all · ابدأ الكل</button>
+        <button class="btn ghost" onclick="startExam()">شامل · 41</button>
+      </div>
+    </div>
+    <div class="card" dir="rtl" id="slidesec" style="border-color:var(--brand)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-weight:750;font-size:15px">سلايدات المحاضرة · Slides</div><span class="pill">14 سلايد</span></div><div style="color:var(--muted);font-size:13px;line-height:1.7;margin-top:4px">دي سلايدات الدكتور زي ما هي. ذاكر منها الأول، وبعد كده انزل على الأسئلة.</div></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">1</span><span dir="ltr" style="unicode-bidi:embed">VSD — Complications</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Congestive cardiac failure</div><div style="color:var(--muted);font-size:13.5px">فشل القلب الاحتقاني</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Infective endocarditis on the right ventricular side</div><div style="color:var(--muted);font-size:13.5px">التهاب شغاف على ناحية البطين الأيمن</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Aortic insufficiency</div><div style="color:var(--muted);font-size:13.5px">قصور في الصمام الأورطي</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Complete heart block</div><div style="color:var(--muted);font-size:13.5px">إحصار قلبي كامل</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Delayed growth & development (FTT) in infancy</div><div style="color:var(--muted);font-size:13.5px">تأخر النمو والتطور (فشل النمو) في الرضاعة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Damage to the electrical conduction system during surgery causing arrhythmias</div><div style="color:var(--muted);font-size:13.5px">تلف في نظام التوصيل الكهربي أثناء الجراحة يسبب اضطراب نظم</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Pulmonary hypertension</div><div style="color:var(--muted);font-size:13.5px">ارتفاع ضغط الشريان الرئوي</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">2</span><span dir="ltr" style="unicode-bidi:embed">VSD — Treatment</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Nothing if VSD is small</div><div style="color:var(--muted);font-size:13.5px">لو العيب صغير: مفيش علاج</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Medical treatment: treatment of CHF or failure to thrive</div><div style="color:var(--muted);font-size:13.5px">علاج طبي: فشل القلب أو فشل النمو</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Surgical closure</div><div style="color:var(--muted);font-size:13.5px">إغلاق جراحي</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">3</span><span dir="ltr" style="unicode-bidi:embed">PDA — Clinical presentation</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Signs and symptoms depend on the size of the duct</div><div style="color:var(--muted);font-size:13.5px">العلامات بتعتمد على حجم القناة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Dyspnea on exertion</div><div style="color:var(--muted);font-size:13.5px">نهجان مع المجهود</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Feeding difficulties and slow weight gain</div><div style="color:var(--muted);font-size:13.5px">صعوبة رضاعة وزيادة وزن بطيئة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Pale, feeble appearance</div><div style="color:var(--muted);font-size:13.5px">شحوب وضعف عام</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Forceful pulse, low diastolic BP</div><div style="color:var(--muted);font-size:13.5px">نبض قوي وضغط انبساطي واطي</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Classic continuous murmur, machinery in quality, at the 2nd left intercostal space, radiating down the left sternal border or to the left clavicle</div><div style="color:var(--muted);font-size:13.5px">لغط مستمر «ماكينة» عند المسافة الوربية التانية شمال، وبيسمع تحت على حرف القص أو ناحية عظمة الترقوة الشمال</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Possible heart enlargement and left sided heart failure</div><div style="color:var(--muted);font-size:13.5px">احتمال تضخم القلب وفشل القلب الأيسر</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">4</span><span dir="ltr" style="unicode-bidi:embed">PDA — Treatment</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Irrespective of age, patients with PDA require surgical or catheter closure</div><div style="color:var(--muted);font-size:13.5px">أي سن: قفل القناة جراحيًا أو بالقسطرة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Pharmacological therapy: indomethacin in preterm infants</div><div style="color:var(--muted);font-size:13.5px">علاج دوائي: إندوميثاسين في المبتسرين</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Treatment of heart failure</div><div style="color:var(--muted);font-size:13.5px">علاج فشل القلب</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">5</span><span dir="ltr" style="unicode-bidi:embed">TOF — Blue spells (hypercyanotic spell)</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Usually occurs when the child cries or is very active</div><div style="color:var(--muted);font-size:13.5px">بتحصل عادة لما الطفل يعيّط أو يتحرك كتير</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Consists of hyperpnea, worsening cyanosis, and disappearance of the heart murmur</div><div style="color:var(--muted);font-size:13.5px">تنفس سريع عميق + زرقة تزيد + اللغط يختفي</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Squatting is typical of Fallot's tetralogy</div><div style="color:var(--muted);font-size:13.5px">القرفصاء مميز لرباعية فالو</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Squatting increases resistance to systemic flow → decreased shunting across the VSD → less desaturation of systemic blood</div><div style="color:var(--muted);font-size:13.5px">القرفصاء بيزود مقاومة الدم الجهازي، فالشنت بيقل والدم بيبقى أقل نقصًا في الأكسجين</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">6</span><span dir="ltr" style="unicode-bidi:embed">TOF — Complications</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Cerebral thromboses, usually in the cerebral veins or dural sinuses, common with extreme polycythemia and dehydration</div><div style="color:var(--muted);font-size:13.5px">جلطات المخ (أوردة المخ أو الجيوب الجافية) وبتكثر مع زيادة كرات الدم الشديدة والجفاف</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Brain abscess</div><div style="color:var(--muted);font-size:13.5px">خراج بالمخ</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Bacterial endocarditis may occur in the right ventricular infundibulum or on the pulmonic, aortic, or rarely the tricuspid valves</div><div style="color:var(--muted);font-size:13.5px">التهاب شغاف بكتيري في مخرج البطين الأيمن أو الصمام الرئوي أو الأورطي ونادرًا الثلاثي الشرف</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Growth failure</div><div style="color:var(--muted);font-size:13.5px">فشل النمو</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">7</span><span dir="ltr" style="unicode-bidi:embed">TOF — Treatment</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Decrease cardiac workload</div><div style="color:var(--muted);font-size:13.5px">تقليل الحمل على القلب</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Prevention of intercurrent infection</div><div style="color:var(--muted);font-size:13.5px">منع العدوى المصاحبة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Prevention of hemoconcentration</div><div style="color:var(--muted);font-size:13.5px">منع تركيز الدم</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Surgical repair</div><div style="color:var(--muted);font-size:13.5px">إصلاح جراحي</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">8</span><span dir="ltr" style="unicode-bidi:embed">Rheumatic fever — Epidemiology</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Ages 5-15 years are most susceptible</div><div style="color:var(--muted);font-size:13.5px">أكتر سن معرض: ٥–١٥ سنة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Rare below 3 years</div><div style="color:var(--muted);font-size:13.5px">نادر تحت ٣ سنين</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Girls more than boys</div><div style="color:var(--muted);font-size:13.5px">البنات أكتر من الولاد</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Common in third world countries</div><div style="color:var(--muted);font-size:13.5px">شائع في دول العالم التالت</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Environmental factors: overcrowding, poor sanitation, poverty</div><div style="color:var(--muted);font-size:13.5px">عوامل بيئية: الزحمة وسوء الصرف والفقر</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Incidence more during fall, winter and early spring</div><div style="color:var(--muted);font-size:13.5px">بيزيد في الخريف والشتا وأول الربيع</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">9</span><span dir="ltr" style="unicode-bidi:embed">Jones major 1 — Arthritis</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Fleeting migratory polyarthritis involving major joints</div><div style="color:var(--muted);font-size:13.5px">التهاب مفاصل متعدد مهاجر عابر في المفاصل الكبيرة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Commonly knee, ankle, elbow and wrist joints</div><div style="color:var(--muted);font-size:13.5px">غالبًا الركبة والكاحل والكوع والرسغ</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Occurs in 80%; involved joints are exquisitely tender</div><div style="color:var(--muted);font-size:13.5px">بيحصل في ٨٠٪، والمفاصل شديدة الألم عند اللمس</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Arthritis does not progress to chronic disease</div><div style="color:var(--muted);font-size:13.5px">التهاب المفاصل مش بيوصل لمرض مزمن</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">10</span><span dir="ltr" style="unicode-bidi:embed">Jones major 2 — Carditis</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Manifests as pancarditis (endocarditis, myocarditis and pericarditis)</div><div style="color:var(--muted);font-size:13.5px">بيظهر كالتهاب شامل للقلب: شغاف وعضلة وتامور</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Occurs in 40-50% of cases</div><div style="color:var(--muted);font-size:13.5px">بيحصل في ٤٠–٥٠٪ من الحالات</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Carditis is the only manifestation that leaves sequelae and permanent damage</div><div style="color:var(--muted);font-size:13.5px">التهاب القلب هو الوحيد اللي بيسيب مضاعفات وتلف دائم</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Valvulitis occurs in the acute phase</div><div style="color:var(--muted);font-size:13.5px">التهاب الصمامات في المرحلة الحادة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Chronic phase: fibrosis, calcification and stenosis of heart valves</div><div style="color:var(--muted);font-size:13.5px">المرحلة المزمنة: تليف وتكلس وضيق في الصمامات</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">11</span><span dir="ltr" style="unicode-bidi:embed">Jones major 3 — Rheumatic chorea (Syndenham)</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Mainly in girls of 1-15 years age</div><div style="color:var(--muted);font-size:13.5px">غالبًا في البنات من ١ لـ١٥ سنة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">May appear even 6 months after the attack of rheumatic fever</div><div style="color:var(--muted);font-size:13.5px">ممكن تظهر بعد ٦ شهور من نوبة الحمى الروماتيزمية</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Clinically: clumsiness, deterioration of handwriting, emotional lability or grimacing of face</div><div style="color:var(--muted);font-size:13.5px">سريريًا: تَرنّح، سوء في الكتابة، تقلب المزاج، وتكشير في الوجه</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Occurs in 5-10% of cases</div><div style="color:var(--muted);font-size:13.5px">بيحصل في ٥–١٠٪ من الحالات</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">12</span><span dir="ltr" style="unicode-bidi:embed">Jones major 4 — Erythema marginatum</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Occurs in less than 5%</div><div style="color:var(--muted);font-size:13.5px">بيحصل في أقل من ٥٪</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Unique, transient serpiginous-looking lesions of 1-2 inches</div><div style="color:var(--muted);font-size:13.5px">طفح متعرج عابر بحجم ١–٢ بوصة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Pale center with red irregular margin</div><div style="color:var(--muted);font-size:13.5px">وسط فاتح وحافة حمراء غير منتظمة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">More on trunk and limbs, and non-itchy</div><div style="color:var(--muted);font-size:13.5px">أكتر على الجسم والأطراف، ومش بيهرش</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Worsens with application of heat</div><div style="color:var(--muted);font-size:13.5px">بيزيد مع الحرارة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Often associated with chronic carditis</div><div style="color:var(--muted);font-size:13.5px">غالبًا مرتبط بالتهاب قلب مزمن</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">13</span><span dir="ltr" style="unicode-bidi:embed">Jones major 5 — Subcutaneous nodules</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Occur in 10%</div><div style="color:var(--muted);font-size:13.5px">بيحصلوا في ١٠٪</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Painless, pea-sized, palpable nodules</div><div style="color:var(--muted);font-size:13.5px">عقد بحجم الحمصة، مش مؤلمة، ومحسوسة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Mainly over extensor surfaces of joints, spine, scapulae and scalp</div><div style="color:var(--muted);font-size:13.5px">أكتر على الأسطح الباسطة للمفاصل والعمود الفقري ولوح الكتف وفروة الرأس</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Associated with strong seropositivity</div><div style="color:var(--muted);font-size:13.5px">مرتبطة بإيجابية شديدة في التحاليل</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Always associated with severe carditis</div><div style="color:var(--muted);font-size:13.5px">دايمًا مرتبطة بالتهاب قلب شديد</div></li></ul></div><div class="card" dir="rtl"><div style="font-weight:700;margin-bottom:6px"><span class="n" style="display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;margin-left:6px">14</span><span dir="ltr" style="unicode-bidi:embed">Rheumatic fever — Prophylaxis</span></div><ul style="margin:0;padding:0 18px 0 0;list-style:none"><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Benzoyl penicillin (IM): 1,200,000 IU every 2-4 weeks</div><div style="color:var(--muted);font-size:13.5px">بنزويل بنسلين عضل ١٫٢ مليون وحدة كل ٢–٤ أسابيع</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">For 5 years from the last attack</div><div style="color:var(--muted);font-size:13.5px">لمدة ٥ سنين من آخر نوبة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Up to 18 years of age</div><div style="color:var(--muted);font-size:13.5px">لحد سن ١٨ سنة</div></li><li style="margin:7px 0;font-size:14px;line-height:1.65"><div dir="ltr" style="unicode-bidi:embed;text-align:left;font-weight:600">Life long in the presence of rheumatic valvular disease</div><div style="color:var(--muted);font-size:13.5px">مدى الحياة لو فيه مرض صمامي روماتيزمي</div></li></ul></div>
+    <h2 style="font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px">Paired sets · مجموعات مزدوجة</h2>
+    <div id="pairs"></div>
+    <div id="topics"></div>
+    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="bar">
+      <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <span class="meta" id="qmeta"></span>
+      <div class="spacer"></div>
+      <span class="timer hidden" id="timer">0:00</span>
+      <span class="mid" id="pos"></span>
+      <span class="mid" id="qscore"></span>
+      <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
+    </div>
+    <div class="card">
+      <div class="qhead2" id="qhead"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="arline hidden" id="ar" dir="rtl"></div>
+      <div id="opts"></div>
+      <div id="fb" class="fb hide" dir="rtl"></div>
+      <div class="beats hidden" id="exp"></div>
+      <div class="row">
+        <button class="btn ghost" id="prev" onclick="go(-1)">‹ السابق</button>
+        <button class="btn" id="next" onclick="go(1)">Next ›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" class="hide">
+    <div class="card res">
+      <div class="big" id="final"></div>
+      <div class="lbl" id="finalsub"></div>
+      <p class="mot hide" id="motLine" dir="rtl">كل غلطة هنا بتوفر عليك غلطة في الامتحان — راجعها وارجع تاني.</p>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn" id="btnRedo" onclick="redoWrong()">أعد الغلط · Redo wrong</button>
+        <button class="btn ghost" onclick="startAll()">Restart</button>
+        <button class="btn ghost" onclick="home()">Home</button>
+      </div>
+    </div>
+    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div><div class="dua short hidden" id="shortDua"></div></div>
+    <div class="ayahcard" id="ayahCard" dir="rtl"><div class="verse" id="ayahText"></div><div class="cite" id="ayahCite"></div></div>
+    <div class="card hide" id="wlwrap" style="margin-top:12px"><div id="wronglist" class="list" style="text-align:left"></div></div>
+    <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
+  </section>
+</div>
+<script>
+const DATA = {"items":[{"t":"Pediatric cardiology","n":1,"q":"Patent ductus arteriosus (PDA) normally closes:","qa":"القناة الشريانية السالكة بتتقفل طبيعي إمته؟","o":["Before birth","Soon after birth","After 6 months","After 1 year"],"a":1,"k":"normally","wh":"الكتاب: الإغلاق الوظيفي للقناة بيحصل عادةً بعد الولادة بشوية (ص 39).","wm":"بعد الولادة على طول، مش قبلها.","bp":"39"},{"t":"Rheumatic fever","n":2,"q":"Long-term prophylaxis for rheumatic fever involves:","qa":"الوقاية طويلة المدى من الحمى الروماتيزمية بتبقى إيه؟","o":["Oral erythromycin daily","IM benzathine penicillin every 2–4 weeks","IV ceftriaxone monthly","Oral penicillin twice daily"],"a":1,"k":"prophylaxis","wh":"الكتاب: Benzoyl penicillin عضل ١٫٢ مليون وحدة كل ٢–٤ أسابيع (ص 42).","wm":"حقنة بنزاتين كل أسبوعين لأربعة.","bp":"42"},{"t":"Pediatric cardiology","n":3,"q":"The incidence of congenital heart disease in the general population is:","qa":"نسبة حدوث عيوب القلب الخلقية في الناس عمومًا قد إيه؟","o":["1/1000","4/1000","8/1000","12/1000"],"a":2,"k":"incidence","wh":"الكتاب: ٨ لكل ١٠٠٠ من عموم الناس (ص 35).","wm":"٨ في الألف — رقم ثابت.","bp":"35"},{"t":"Pediatric cardiology","n":4,"q":"The most common congenital heart malformation is:","qa":"أشهر عيب قلب خلقي إيه؟","o":["Patent ductus arteriosus","Atrial septal defect","Tetralogy of Fallot","Ventricular septal defect"],"a":3,"k":"common","wh":"الكتاب: VSD هو أشهر عيب قلبي خلقي وبيمثل ٢٥٪ من العيوب (ص 36).","wm":"VSD أشهر عيب — ٢٥٪.","bp":"36"},{"t":"Pediatric cardiology","n":5,"q":"Tetralogy of Fallot includes all of the following except:","qa":"رباعية فالو فيها كل دول ما عدا:","o":["Overriding aorta","Right ventricular hypertrophy","Atrial septal defect","Pulmonary outflow tract obstruction"],"a":2,"k":"except","wh":"الأربعة في الكتاب: VSD، ضيق مخرج البطين الأيمن، aorta راكبة، وتضخم البطين الأيمن — مفيش ASD (ص 40).","wm":"أربعة فالو: VSD + ضيق + أورطة راكبة + بطين أيمن.","bp":"40"},{"t":"Rheumatic fever","n":6,"q":"Which of the following is a major criterion of Rheumatic fever?","qa":"أي واحد من دول معيار رئيسي للحمى الروماتيزمية؟","o":["Cough","Fever","Arthralgia","Arthritis"],"a":3,"k":"major","wh":"المعايير الرئيسية: التهاب مفاصل، التهاب قلب، رقصة، طفح، وعقد تحت الجلد. الحرارة وألم المفاصل معايير ثانوية (ص 41).","wm":"رئيسي = arthritis (بورم)، ثانوي = arthralgia (ألم بس).","bp":"41"},{"t":"Pediatric cardiology","n":7,"q":"VSD is the most common cardiac malformation and accounts for ……… of congenital heart disease.","qa":"VSD أشهر عيب قلبي ويمثل كام من عيوب القلب الخلقية؟","o":["15%","35%","25%","40%"],"a":2,"k":"accounts","wh":"الكتاب: VSD بيمثل ٢٥٪ من عيوب القلب الخلقية (ص 36).","wm":"VSD = ٢٥٪.","bp":"36"},{"t":"Rheumatic fever","n":8,"q":"Benzoyl penicillin 1,200,000 IU, intramuscular every 2-4 weeks used as a prophylaxis of Rheumatic fever.","qa":"صح أم خطأ: Benzoyl penicillin 1,200,000 IU, intramuscular every 2-4 weeks used as a prophylaxis of Rheumatic fever.","o":["True","False"],"a":0,"k":"Benzoyl","wh":"الكتاب: وقاية الحمى الروماتيزمية بنزويل بنسلين عضل ١٫٢ مليون وحدة كل ٢–٤ أسابيع (ص 42).","wm":"١٫٢ مليون كل ٢–٤ أسابيع.","bp":"42","tf":true},{"t":"Pediatric cardiology — congenital heart disease","n":9,"q":"Congenital heart disease is classified into:","qa":"عيوب القلب الخلقية بتتقسم لإيه؟","o":["Acyanotic and cyanotic","Acquired and congenital","Valvular and muscular only","Left-sided only"],"a":0,"k":"classified","wh":"الكتاب: عيوب غير مزْرِقة وعيوب مزْرِقة (ص 36).","wm":"أسيانوتيك وسيانوتيك.","bp":"36"},{"t":"Pediatric cardiology — congenital heart disease","n":10,"q":"Cyanosis is caused by:","qa":"الزرقة سببها إيه؟","o":["Increased reduced hemoglobin in capillary blood","Low white cell count","High bilirubin","Low platelets"],"a":0,"k":"Cyanosis","wh":"الكتاب: زيادة الهيموجلوبين المختزل في الدم الشعري (ص 36).","wm":"هيموجلوبين مختزل.","bp":"36"},{"t":"Pediatric cardiology — congenital heart disease","n":11,"q":"A small ventricular septal defect is typically:","qa":"عيب الحاجز البطيني الصغير عادة بيكون إيه؟","o":["Symptomatic with heart failure","Asymptomatic with a loud holosystolic murmur","Silent with no murmur","Associated with cyanosis"],"a":1,"k":"small","wh":"الكتاب: الصغير بلا أعراض مع لغط انقباضي عالي (ص 37).","wm":"صغير = لغط عالي بدون أعراض.","bp":"37"},{"t":"Pediatric cardiology — congenital heart disease","n":12,"q":"A large ventricular septal defect in infancy presents with:","qa":"عيب الحاجز البطيني الكبير في الرضاعة بيظهر بإيه؟","o":["Cyanosis at rest","Dyspnea, feeding difficulties, poor growth and recurrent chest infections","Isolated hypertension","Bradycardia"],"a":1,"k":"large","wh":"الكتاب: نهجان وصعوبة رضاعة وضعف نمو وعدوى صدر متكررة وهبوط قلب (ص 37).","wm":"كبير = نهجان ورضاعة وحش.","bp":"37"},{"t":"Pediatric cardiology — congenital heart disease","n":13,"q":"The best diagnostic tool for a ventricular septal defect is:","qa":"أفضل وسيلة تشخيص لعيب الحاجز البطيني إيه؟","o":["Echocardiography","Chest X-ray alone","ECG alone","Cardiac catheterization in all cases"],"a":0,"k":"diagnostic","wh":"الكتاب: الإيكو هو التشخيص (ص 37).","wm":"إيكو.","bp":"37"},{"t":"Pediatric cardiology — congenital heart disease","n":14,"q":"A patent ductus arteriosus in a full-term infant:","qa":"القناة الشريانية السالكة في مولود تام الحمل إيه؟","o":["Closes spontaneously within days","Rarely closes spontaneously after the first few weeks","Always needs surgery at birth","Is normal until 1 year"],"a":1,"k":"patent","wh":"الكتاب: لو فضلت بعد أسابيع قليلة في تام الحمل فنادرًا ما تتقفل لوحدها (ص 39).","wm":"تام الحمل = مش بتتقفل لوحدها.","bp":"39"},{"t":"Pediatric cardiology — congenital heart disease","n":15,"q":"Tetralogy of Fallot is the commonest:","qa":"رباعية فالو هي الأشهر في إيه؟","o":["Acyanotic heart disease","Cyanotic congenital heart disease","Valvular disease","Myocardial disease"],"a":1,"k":"Fallot","wh":"الكتاب: أشهر عيب خلقي مزْرِق (ص 39).","wm":"أشهر سيانوتيك.","bp":"39"},{"t":"Pediatric cardiology — congenital heart disease","n":16,"q":"A cyanotic (blue) spell in tetralogy of Fallot is characterized by:","qa":"نوبة الزرقة في رباعية فالو بتتميز بإيه؟","o":["Slow shallow breathing with a louder murmur","Hyperpnea, worsening cyanosis and disappearance of the murmur","Fever and rash","Bradycardia and hypertension"],"a":1,"k":"spell","wh":"الكتاب: تنفس سريع عميق، زرقة تزيد، واللغط يختفي (ص 40).","wm":"اللغط بيختفي في النوبة.","bp":"40"},{"t":"Rheumatic fever","n":17,"q":"Which of the following is a major Jones criterion for rheumatic fever?","qa":"أي واحد من دول معيار رئيسي لجونز في الحمى الروماتيزمية؟","o":["Fever","Arthralgia","Subcutaneous nodules","Raised ESR"],"a":2,"k":"major","wh":"الرئيسية: التهاب مفاصل، التهاب قلب، رقصة، طفح، وعقد تحت الجلد (ص 41).","wm":"عقد تحت الجلد = رئيسي.","bp":"41"},{"t":"Rheumatic fever","n":18,"q":"Diagnosis of rheumatic fever requires:","qa":"تشخيص الحمى الروماتيزمية بيحتاج إيه؟","o":["One major criterion only","Two major criteria, or one major and two minor, plus evidence of streptococcal infection","Three minor criteria","Positive throat culture alone"],"a":1,"k":"Diagnosis","wh":"الكتاب: معيارين رئيسيين أو رئيسي + اتنين ثانويين مع دليل عدوى سبحية (ص 41).","wm":"٢ كبار أو ١ كبير + ٢ صغار.","bp":"41"},{"t":"Rheumatic fever","n":19,"q":"Arthritis in rheumatic fever is treated with:","qa":"التهاب المفاصل في الحمى الروماتيزمية بيتعالج بإيه؟","o":["Salicylates for 4-6 weeks","Corticosteroids for 6 months","Penicillin for 6 weeks","Bed rest only"],"a":0,"k":"Arthritis","wh":"الكتاب: ساليسيلات ٤–٦ أسابيع (ص 42).","wm":"مفاصل = ساليسيلات.","bp":"42"},{"t":"Rheumatic fever","n":20,"q":"Moderate to severe carditis in rheumatic fever is treated with:","qa":"التهاب القلب المتوسط أو الشديد في الحمى الروماتيزمية بيتعالج بإيه؟","o":["Salicylates only","Corticosteroids for 2-3 weeks followed by salicylates for 6 weeks","Antibiotics only","Digoxin only"],"a":1,"k":"carditis","wh":"الكتاب: كورتيزون ٢–٣ أسابيع وبعدها ساليسيلات ٦ أسابيع (ص 42).","wm":"قلب شديد = كورتيزون.","bp":"42"},{"t":"Rheumatic fever","n":21,"q":"True or false: erythema marginatum is a major criterion for rheumatic fever.","qa":"صح أم خطأ: الإريثيما الهامشية معيار رئيسي للحمى الروماتيزمية.","o":["True","False"],"a":0,"k":"True","wh":"من المعايير الرئيسية الخمسة (ص 41).","wm":"طفح = رئيسي.","bp":"41"},{"t":"Rheumatic fever","n":22,"q":"True or false: a prolonged PR interval on ECG is a major criterion.","qa":"صح أم خطأ: طول فترة PR في رسم القلب معيار رئيسي.","o":["True","False"],"a":1,"k":"True","wh":"PR المطول من المعايير الثانوية (ص 41).","wm":"PR ثانوي.","bp":"41"},{"t":"Rheumatic fever","n":23,"q":"True or false: erythromycin can be used in penicillin-sensitive patients with rheumatic fever.","qa":"صح أم خطأ: الإريثروميسين ممكن يستخدم في مريض حساس للبنسلين.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب بيذكر ده في العلاج الحاد (ص 42).","wm":"حساسية بنسلين = إريثروميسين.","bp":"42"},{"t":"Rheumatic fever","n":24,"q":"True or false: throat culture has no role in the diagnosis of rheumatic fever.","qa":"صح أم خطأ: مزرعة الحلق مالها دور في تشخيص الحمى الروماتيزمية.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب بيذكر مزرعة الحلق كدليل على العدوى السبحية (ص 42).","wm":"مزرعة الحلق مطلوبة.","bp":"42"},{"t":"Pediatric cardiology — congenital heart disease","n":25,"q":"Pharmacological closure of a patent ductus arteriosus in a preterm infant is done with:","qa":"قفل القناة الشريانية في المولود المبتسر بالدوا بيتم بإيه؟","o":["Indomethacin","Digoxin","Furosemide","Propranolol"],"a":0,"k":"closure","wh":"السلايد: في المبتسرين بنقفل القناة دوائيًا بالإندوميثاسين، وكمان بنعالج فشل القلب؛ وغير كده القفل جراحي أو بالقسطرة أيًا كان السن.","wm":"إندوميثاسين = مبتسر.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":26,"q":"The characteristic murmur of a patent ductus arteriosus is:","qa":"لغط القناة الشريانية المميز شكله إيه؟","o":["A continuous machinery murmur at the 2nd left intercostal space","A mid-diastolic murmur at the apex","A pansystolic murmur at the lower left sternal border","An early diastolic murmur at the upper right sternal border"],"a":0,"k":"murmur","wh":"السلايد: لغط مستمر «ماكينة» عند المسافة الوربية التانية شمال، وبيوصل تحت على حرف القص أو ناحية الترقوة الشمال.","wm":"ماكينة مستمرة عند التانية شمال.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":27,"q":"A large patent ductus arteriosus typically shows:","qa":"القناة الكبيرة عادةً بتعمل إيه في النبض والضغط؟","o":["A forceful pulse with low diastolic blood pressure","A weak pulse with high diastolic pressure","Pulsus paradoxus","A collapsing pulse with high diastolic pressure"],"a":0,"k":"diastolic","wh":"السلايد: نبض قوي وضغط انبساطي واطي، لأن الدم بيفضل يجري للرئة في الانبساط.","wm":"نبض قوي + انبساطي واطي.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":28,"q":"Squatting relieves cyanosis in Fallot's tetralogy because it:","qa":"القرفصاء بتخفف الزرقة في رباعية فالو ليه؟","o":["Increases systemic vascular resistance, so the right-to-left shunt decreases","Increases pulmonary blood flow by dilating the pulmonary artery","Slows the heart rate and improves filling","Increases oxygen carrying capacity of the blood"],"a":0,"k":"Squatting","wh":"السلايد: القرفصاء بتزود مقاومة الدم الجهازي، فالشنت من اليمين للشمال بيقل، فالدم الجهازي بيبقى أقل نقصًا في الأكسجين.","wm":"مقاومة أعلى = شنت أقل.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":29,"q":"A hypercyanotic (blue) spell in Fallot's tetralogy is characterised by:","qa":"نوبة الزرقة في رباعية فالو بتحصل إزاي؟","o":["Hyperpnea, worsening cyanosis and disappearance of the murmur","Bradycardia with a loud murmur","Fever with a new diastolic murmur","Hypertension with flushing"],"a":0,"k":"spell","wh":"السلايد: بتحصل غالبًا مع العياط أو المجهود، وتتميز بتنفس سريع عميق وزرقة تزيد واللغط يختفي.","wm":"لغط يختفي في النوبة.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":30,"q":"Cerebral thromboses in Fallot's tetralogy are favoured by:","qa":"جلطات المخ في رباعية فالو بتكثر مع إيه؟","o":["Extreme polycythemia and dehydration","Anemia and overhydration","Low platelet count","Anticoagulant therapy"],"a":0,"k":"thromboses","wh":"السلايد: الجلطات بتحصل في أوردة المخ أو الجيوب الجافية، وبتكثر مع زيادة كرات الدم الشديدة والجفاف — عشان كده منع تركيز الدم جزء من العلاج.","wm":"دم تقيل + جفاف = جلطة.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":31,"q":"Which measure is part of the management of Fallot's tetralogy before surgical repair?","qa":"إيه اللي بنديه لطفل رباعية فالو قبل الجراحة؟","o":["Prevention of hemoconcentration and of intercurrent infection","Routine diuretics to lower preload","Strict bed rest with no fluids","Prophylactic anticoagulation for life"],"a":0,"k":"management","wh":"السلايد: تقليل الحمل على القلب، ومنع العدوى المصاحبة، ومنع تركيز الدم، وبعدها إصلاح جراحي.","wm":"حمل أقل + عدوى أقل + دم مش مركز.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":32,"q":"Which valvular lesion may complicate a ventricular septal defect?","qa":"أي عيب صمامي ممكن يحصل مع عيب الحاجز البطيني؟","o":["Aortic insufficiency","Mitral stenosis","Tricuspid stenosis","Pulmonary stenosis"],"a":0,"k":"valvular","wh":"السلايد: من مضاعفات VSD التهاب شغاف على ناحية البطين الأيمن، وقصور أورطي، وإحصار قلبي كامل، وارتفاع ضغط رئوي، وتأخر نمو.","wm":"VSD = قصور أورطي.","bp":"سلايد"},{"t":"Pediatric cardiology — congenital heart disease","n":33,"q":"A small ventricular septal defect with no symptoms is managed by:","qa":"عيب حاجز بطيني صغير من غير أعراض بيتعمل فيه إيه؟","o":["Nothing","Immediate surgical closure","Indomethacin","Long-term diuretics"],"a":0,"k":"small","wh":"السلايد: لو العيب صغير مفيش علاج؛ العلاج الطبي لفشل القلب أو فشل النمو، والقفل جراحي.","wm":"صغير = مفيش حاجة.","bp":"سلايد"},{"t":"Pediatric cardiology — rheumatic fever","n":34,"q":"Arthritis in rheumatic fever:","qa":"التهاب المفاصل في الحمى الروماتيزمية صفته إيه؟","o":["Does not progress to chronic joint disease","Always leaves permanent joint deformity","Involves small joints of the hands mainly","Is the only manifestation that leaves sequelae"],"a":0,"k":"Arthritis","wh":"السلايد: التهاب مفاصل متعدد مهاجر عابر في المفاصل الكبيرة (ركبة، كاحل، كوع، رسغ)، في ٨٠٪، شديد الألم، ومش بيوصل لمرض مزمن — والوحيد اللي بيسيب مضاعفات هو التهاب القلب.","wm":"المفاصل بتروح، القلب هو اللي بيسيب أثر.","bp":"سلايد"},{"t":"Pediatric cardiology — rheumatic fever","n":35,"q":"Carditis occurs in what percentage of rheumatic fever cases?","qa":"التهاب القلب بيحصل في كام في المية من حالات الحمى الروماتيزمية؟","o":["40-50%","5-10%","80%","Less than 5%"],"a":0,"k":"Carditis","wh":"السلايد: ٤٠–٥٠٪، وبيظهر كالتهاب شامل (شغاف + عضلة + تامور)، وهو الوحيد اللي بيسيب تلف دائم في الصمامات.","wm":"٤٠–٥٠٪ للقلب.","bp":"سلايد"},{"t":"Pediatric cardiology — rheumatic fever","n":36,"q":"Rheumatic fever prophylaxis after an attack with valvular disease is continued:","qa":"الوقاية بعد النوبة لو فيه مرض صمامي بتكمل لحد إمتى؟","o":["For life","For 5 years only","Until 18 years of age only","For 6 months"],"a":0,"k":"prophylaxis","wh":"السلايد: بنزويل بنسلين عضل ١٫٢ مليون وحدة كل ٢–٤ أسابيع، لمدة ٥ سنين من آخر نوبة أو لحد ١٨ سنة، ومدى الحياة لو فيه مرض صمامي روماتيزمي.","wm":"صمام متأثر = مدى الحياة.","bp":"سلايد"},{"q":"True or false: tetralogy of Fallot is the commonest cyanotic congenital heart disease.","qa":"رباعية فالو أشيع عيوب القلب الخلقية المزرقة — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Tetralogy","wh":"الكتاب (ص 39): فالو أشيع عيب مزرق.","wm":"فالو = أشيع مزرق.","bp":"39","t":"Pediatric cardiology","n":37},{"q":"True or false: diagnosis of rheumatic fever needs two major criteria, or one major and two minor, plus evidence of a preceding streptococcal infection.","qa":"تشخيص الحمى الروماتيزمية محتاج معيارين كبار أو كبير واثنين صغار مع دليل عدوى سبعية سابقة — صح ولا غلط؟","o":["True","False"],"a":0,"k":"diagnosis","wh":"الكتاب (ص 41): دي قاعدة التشخيص.","wm":"٢ كبار أو ١ كبير + ٢ صغار.","bp":"41","t":"Pediatric cardiology","n":38},{"q":"True or false: arthritis in rheumatic fever is treated with salicylates for 4-6 weeks.","qa":"التهاب المفاصل الروماتيزمي بيتعالج بالساليسيلات ٤–٦ أسابيع — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Arthritis","wh":"الكتاب (ص 42): ساليسيلات ٤–٦ أسابيع.","wm":"٤–٦ أسابيع.","bp":"42","t":"Pediatric cardiology","n":39},{"q":"True or false: moderate to severe rheumatic carditis is treated with salicylates alone.","qa":"التهاب القلب الروماتيزمي المتوسط أو الشديد بيتعالج بالساليسيلات لوحدها — صح ولا غلط؟","o":["True","False"],"a":1,"k":"carditis","wh":"الكتاب (ص 42): كورتيستيرويد ٢–٣ أسابيع وبعدها ساليسيلات ٦ أسابيع.","wm":"الشديد = كورتيزون.","bp":"42","t":"Pediatric cardiology","n":40},{"q":"True or false: erythema marginatum occurs in less than 5% of rheumatic fever and is not itchy.","qa":"الحمامى الهامشية بتحصل في أقل من ٥٪ ومش بتحك — صح ولا غلط؟","o":["True","False"],"a":0,"k":"erythema","wh":"السلايد: أقل من ٥٪، مش بتحك، وبتزيد بالحرارة.","wm":"أقل من ٥٪ ومش بتحك.","bp":"—","t":"Pediatric cardiology","n":41}],"topics":[{"en":"Pediatric cardiology","ar":"Pediatric cardiology","n":10},{"en":"Rheumatic fever","ar":"Rheumatic fever","n":11},{"en":"Pediatric cardiology — congenital heart disease","ar":"Pediatric cardiology — congenital heart disease","n":17},{"en":"Pediatric cardiology — rheumatic fever","ar":"Pediatric cardiology — rheumatic fever","n":3}],"pairs":[{"no":1,"en":"Pediatric cardiology + Rheumatic fever","ar":"Pediatric cardiology + Rheumatic fever","ids":[0,1,2,3,4,5,6,7,16,17,18,19,20,21,22,23,36,37,38,39,40]},{"no":2,"en":"Pediatric cardiology — congenital heart disease + Pediatric cardiology — rheumatic fever","ar":"Pediatric cardiology — congenital heart disease + Pediatric cardiology — rheumatic fever","ids":[8,9,10,11,12,13,14,15,24,25,26,27,28,29,30,31,32,33,34,35]}],"exam":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]};
+const KEY='amour-med-lec-cardiology-v6';
+let S={order:[],i:0,ans:{},wrong:[]};
+const $=id=>document.getElementById(id);
+const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function loadTheme(){const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t;const b=document.getElementById('themebtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';}
+function toggleTheme(){const cur=document.documentElement.dataset.theme==='dark'?'':'dark';document.documentElement.dataset.theme=cur;localStorage.setItem(KEY+'-theme',cur);const b=document.getElementById('themebtn');if(b)b.textContent=cur==='dark'?'☀':'☾';}
+loadTheme();
+
+let RES={};try{RES=JSON.parse(localStorage.getItem(KEY+'-res')||'{}');}catch(e){RES={};}
+function saveRes(){try{localStorage.setItem(KEY+'-res',JSON.stringify(RES));}catch(e){}}
+function recordPartial(){
+  try{
+    if(!S||!S.order||!S.order.length||!S.statKey)return;
+    const ans=S.ans||{};let done=0,right=0;
+    S.order.forEach(qi=>{const a=ans[qi];if(a&&a.picked!==null&&a.picked!==undefined){done++;if(a.picked===DATA.items[qi].a)right++;}});
+    if(!done)return;
+    RES[S.statKey]={r:right,t:done,p:Math.round(right/done*100),w:done-right,ts:Date.now(),part:done<S.order.length};
+    saveRes();
+  }catch(e){}
+}
+function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
+function renderTopics(){
+  $('topics').innerHTML=DATA.topics.map((t,i)=>`
+    <button class="lec" onclick="startTopic(${i})">
+      <span class="no">${i+1}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${t.ar}</small>${resLine('t:'+t.en)}</span>
+      <span class="c">${t.n}</span>
+    </button>`).join('');
+}
+function renderPairs(){
+  $('pairs').innerHTML=(DATA.pairs||[]).map((p,i)=>`
+    <button class="lec" onclick="startPair(${i})">
+      <span class="no">${p.no}</span>
+      <span class="t"><b>${esc(p.en)}</b><small>${p.ar}</small>${resLine('p:'+p.no)}</span>
+      <span class="c">${p.ids.length}</span>
+    </button>`).join('');
+}
+function startPair(k){S={order:DATA.pairs[k].ids.slice(),i:0,ans:{},wrong:[],label:'جوز '+DATA.pairs[k].no,statKey:'p:'+DATA.pairs[k].no};show();}
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function startTopic(k){S={order:idxFor(DATA.topics[k].en),i:0,ans:{},wrong:[],label:DATA.topics[k].en,statKey:'t:'+DATA.topics[k].en};show();}
+function startAll(){S={order:DATA.items.map((x,i)=>i),i:0,ans:{},wrong:[],label:'كل البنك',statKey:'all'};show();}
+function startExam(){S={order:DATA.exam.slice(),i:0,ans:{},wrong:[],exam:true,label:'شامل · 41',statKey:'exam'};show();}
+function startFlagged(){if(!WRONG.length){alert('مفيش أسئلة غلطت فيها لسه');return;}S={order:WRONG.slice(),i:0,ans:{},wrong:[],label:'الغلط'};show();}
+function redoWrong(){if(!S.wrong.length){alert('No wrong answers 🎉');return;}S={order:S.wrong.slice(),i:0,ans:{},wrong:[]};show();}
+function home(){stopTimer();recordPartial();$('home').classList.remove('hide');$('quiz').classList.add('hide');$('done').classList.add('hide');renderTopics();renderPairs();renderResume();renderModes();}
+function show(){$('home').classList.add('hide');$('done').classList.add('hide');$('quiz').classList.remove('hide');if(MODE==='exam')startTimer();else stopTimer();paint();}
+function shuffle(a,seed){let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function paint(){
+  const qi=S.order[S.i];const it=DATA.items[qi];
+  const st=S.ans[qi];
+  const reading=(MODE==='reveal'||MODE==='flagged');
+  const bold=(MODE==='reveal'||MODE==='flagged');
+  $('qmeta').innerHTML=(S.exam?'<span dir="rtl">شامل</span> · ':'')+`<span dir="ltr">${S.i+1} / ${S.order.length}</span> · ${esc(it.t)}`;
+  $('pos').textContent=`${S.i+1} / ${S.order.length}`;
+  const done=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null).length;
+  const right=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null&&S.ans[k].picked===DATA.items[k].a).length;
+  const totMk=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+  const earnMk=S.order.reduce((a,qi)=>{const x=S.ans[qi];return a+((x&&x.picked!==null&&x.picked===DATA.items[qi].a)?mkOf(DATA.items[qi]):0);},0);
+  $('qscore').textContent=reading?'':(MODE==='exam'?`${earnMk}/${totMk} درجة · محلول ${done}`:(done?`${right}/${done} · ${Math.round(right/done*100)}% · ${earnMk} درجة`:`0/0`));
+  $('qhead').innerHTML=`<span class="n">${it.n}</span><span class="chip">${esc(it.t)}</span>`+`<span class="chip">${mkOf(it)} ${mkOf(it)===2?'marks':'mark'}</span>`+(S.exam?'<span class="chip" dir="rtl">شامل</span>':'');
+  const qraw=esc(it.q);let qshown=qraw;
+  if(bold&&it.k){const kk=esc(it.k),at=qraw.indexOf(kk);if(at>=0)qshown=qraw.slice(0,at)+'<b class="kw">'+kk+'</b>'+qraw.slice(at+kk.length);}
+  $('qtext').innerHTML=qshown;
+  const ar=$('ar');ar.innerHTML=esc(it.qa);ar.className='arline'+(arOn?'':' hidden');
+  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
+  const perm=it.o.map((_,i)=>i);if(st){st.perm=perm;}
+  if(!st){S.ans[qi]={picked:null,perm:perm,checked:false};}
+  const cur=S.ans[qi];
+  const letters='ABCD';
+  $('opts').innerHTML=cur.perm.map((oi,pos)=>{
+    let state='';
+    if(reading){ state=(oi===it.a)?'ok':((cur.picked!==null&&oi===cur.picked)?'bad':'dim'); }
+    else if(MODE==='study'&&cur.picked!==null){ state=(oi===it.a)?'ok':(oi===cur.picked?'bad':'dim'); }
+    else if(MODE==='exam'&&cur.picked!==null&&oi===cur.picked){ state='sel'; }
+    const act=reading?'':` onclick="pick(${oi})"`;
+    const ds=state?` data-state="${state}"`:'';
+    const mk=(state==='sel')?'<span class="picky">اختيارك</span>':'';
+    return `<button class="opt"${ds}${act}><span class="l">${letters[pos]}</span><span>${esc(it.o[oi])}</span>${mk}</button>`;
+  }).join('');
+  const fbel=document.getElementById('fb');
+  if(MODE==='study'&&cur.picked!==null){
+    const okp=(cur.picked===it.a);
+    fbel.className='fb '+(okp?'ok':'bad');
+    fbel.innerHTML=okp?`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — إجابة صحيحة ✓`
+      :`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — غلط ✗ · الصح: <span dir="ltr">${esc(it.o[it.a])}</span>`;
+  } else { fbel.className='fb hide'; fbel.innerHTML=''; }
+  const showExp=reading||(MODE==='study'&&cur.picked!==null);
+  const exp=$('exp');
+  exp.className='beats'+(showExp?'':' hidden');
+  if(showExp){
+    exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
+      +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
+      +`<div class="beat"><b>افتكرها:</b> ${esc(it.wm)}</div>`
+      +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
+      +`<div class="beat"><b>كتاب طب الأطفال:</b> ${it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب')}</div>`;
+  }
+  $('prev').disabled=S.i===0;
+  $('next').textContent=(S.i===S.order.length-1)?'Finish':'Next ›';
+}
+function pick(oi){
+  if(MODE!=='study'&&MODE!=='exam')return;
+  const qi=S.order[S.i];const it=DATA.items[qi];
+  const cur=S.ans[qi]||(S.ans[qi]={picked:null,perm:it.o.map((_,i)=>i),checked:false});
+  if(cur.picked!==null&&MODE!=='exam')return;
+  cur.picked=oi;
+  const ok=(oi===it.a);
+  if(ok){ S.wrong=S.wrong.filter(x=>x!==qi); WRONG=WRONG.filter(x=>x!==qi); }
+  else { if(!S.wrong.includes(qi)) S.wrong.push(qi); if(!WRONG.includes(qi)) WRONG.push(qi); }
+  saveWrong();
+  paint();saveSession();renderModes();
+}
+let arOn=localStorage.getItem(KEY+'-ar')==='1';
+function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');paint();}
+let MODE=localStorage.getItem(KEY+'-mode')||'study';
+if(['study','exam','reveal','flagged'].indexOf(MODE)<0) MODE=(MODE==='review'?'reveal':'study');
+let WRONG=[];try{WRONG=JSON.parse(localStorage.getItem(KEY+'-wrong')||'[]');}catch(e){WRONG=[];}
+function saveWrong(){localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}
+let timerId=null,t0=0;
+function startTimer(){stopTimer();t0=Date.now();const el=document.getElementById('timer');if(!el)return;el.classList.remove('hidden');el.textContent='0:00';timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=document.getElementById('timer');if(el)el.classList.add('hidden');}
+const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
+function saveSession(){try{if(!S||!S.order||!S.order.length){return;}const ans={};Object.keys(S.ans).forEach(k=>{const a=S.ans[k];if(a&&a.picked!==null){ans[k]={picked:a.picked};}});localStorage.setItem(KEY+'-sess',JSON.stringify({order:S.order,i:S.i,ans:ans,exam:!!S.exam,label:S.label||'',statKey:S.statKey||''}));}catch(e){}recordPartial();}
+function loadSession(){try{return JSON.parse(localStorage.getItem(KEY+'-sess')||'null');}catch(e){return null;}}
+function clearSession(){localStorage.removeItem(KEY+'-sess');}
+function sessionStats(sv){const ans=sv.ans||{};const done=Object.keys(ans).length;let right=0;Object.keys(ans).forEach(k=>{if(ans[k].picked===DATA.items[k].a)right++;});return {done:done,right:right,pct:done?Math.round(right/done*100):0};}
+function renderResume(){
+  const sv=loadSession();const el=document.getElementById('resume');if(!el)return;
+  if(!sv||!sv.order||!sv.order.length){el.innerHTML='';return;}
+  const st=sessionStats(sv);
+  el.innerHTML=`<div class="card" style="margin-top:10px;border-color:var(--brand)">
+    <div style="font-weight:700;margin-bottom:4px">كمّل من حيث وقفت</div>
+    <div style="color:var(--muted);font-size:13.5px;margin-bottom:8px">${sv.label||''} · سؤال ${sv.i+1} من ${sv.order.length} · ${st.right}/${st.done} صح${st.done?' ('+st.pct+'%)':''}</div>
+    <div class="row" style="margin-top:0">
+      <button class="btn" onclick="resumeSession()">كمّل</button>
+      <button class="btn ghost" onclick="clearSession();renderResume();">ابدأ من جديد</button>
+    </div></div>`;
+}
+function resumeSession(){const sv=loadSession();if(!sv)return;const ans={};sv.order.forEach((qi,idx)=>{const a=(sv.ans||{})[qi];ans[qi]={picked:(a&&typeof a.picked==='number')?a.picked:null,perm:DATA.items[qi].o.map((_,i)=>i),checked:false};});S={order:sv.order,i:Math.min(sv.i||0,sv.order.length-1),ans:ans,wrong:[],exam:!!sv.exam,label:sv.label||'',statKey:sv.statKey||''};show();}
+const MODEDESC={study:'Answer, then the reason straight away',exam:'Timer running, nothing revealed until you finish',reveal:'The answer and the explanation from the start',flagged:'Only the questions you got wrong'};
+function renderModes(){const n=(typeof WRONG!=='undefined'?WRONG.length:0);const html=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`Only the questions you got wrong (${n})`:'Only the questions you got wrong'):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');const el=document.getElementById('modehome');if(el)el.innerHTML=html;}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
+  const inQuiz=!document.getElementById('quiz').classList.contains('hide');
+  if(m==='flagged'&&!inQuiz){startFlagged();return;}
+  if(inQuiz){if(MODE==='exam')startTimer();else stopTimer();paint();}}
+
+function go(d){
+  if(d>0&&S.i===S.order.length-1){finish();return;}
+  S.i=Math.max(0,Math.min(S.order.length-1,S.i+d));paint();saveSession();
+}
+const SHORT_DUAS=['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','رَبِّ زِدْنِي عِلْمًا','اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا'];
+const AYAT=[{"t":"﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","c":"سورة طه · الآية ١١٤"},{"t":"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾","c":"سورة المجادلة · الآية ١١"},{"t":"﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","c":"سورة الشرح · الآيتان ٥-٦"},{"t":"﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾","c":"سورة الطلاق · الآيتان ٢-٣"}];
+function renderDoneExtras(){
+  let di=+(localStorage.getItem(KEY+'-duai')||0);if(isNaN(di))di=0;
+  const sd=document.getElementById('shortDua');
+  if(sd){sd.textContent=SHORT_DUAS[di%SHORT_DUAS.length];sd.classList.remove('hidden');}
+  const ac=document.getElementById('ayahCard');
+  if(ac){const ay=AYAT[di%AYAT.length];document.getElementById('ayahText').textContent=ay.t;document.getElementById('ayahCite').textContent=ay.c;ac.classList.remove('hidden');}
+  try{localStorage.setItem(KEY+'-duai',String(di+1));}catch(e){}
+}
+function finish(){
+  stopTimer();
+  const reading=(MODE==='reveal'||MODE==='flagged');
+  $('quiz').classList.add('hide');$('done').classList.remove('hide');
+  const wl=document.getElementById('wronglist');
+  const ww=document.getElementById('wlwrap');
+  if(reading){
+    $('final').textContent='تم';
+    $('finalsub').textContent=`${S.order.length} questions · ${MODE==='flagged'?'Review flagged':'Reveal'}`;
+    $('motLine').classList.add('hide');
+    if(wl)wl.innerHTML='';
+    if(ww)ww.classList.add('hide');
+    document.getElementById('btnRedo').textContent='أعد الغلط · Redo wrong';
+  } else {
+    const isRight=qi=>S.ans[qi]&&S.ans[qi].picked!==null&&S.ans[qi].picked===DATA.items[qi].a;
+    const right=S.order.filter(isRight).length;
+    S.wrong=S.order.filter(qi=>!isRight(qi));
+    S.wrong.forEach(qi=>{if(!WRONG.includes(qi))WRONG.push(qi);});
+    saveWrong();
+    const pct=Math.round(right/S.order.length*100);
+    const totAll=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+    const mkAll=S.order.filter(isRight).reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
+    $('final').textContent=pct+'%';
+    $('finalsub').textContent=`${mkAll} / ${totAll} درجة · ${right} / ${S.order.length} صح · ${S.wrong.length} غلط`;
+    $('motLine').classList.toggle('hide',!S.exam);
+    const best=+(localStorage.getItem(KEY+'-best')||0);
+    if(pct>best)localStorage.setItem(KEY+'-best',pct);
+    const sk=S.statKey||'';
+    if(sk){RES[sk]={r:right,t:S.order.length,p:pct,w:S.wrong.length,ts:Date.now()};saveRes();renderTopics();renderPairs();}
+    if(wl){
+      wl.innerHTML=S.wrong.length?('<div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها — كلها محفوظة في المراجعة</div>'+S.wrong.map(qi=>{
+        const it=DATA.items[qi];const a=S.ans[qi]||{};
+        const you=(a.picked!==null&&a.picked!==undefined)?esc(it.o[a.picked]):'متحلّش';
+        return `<div class="wrongitem"><b>Q${it.n}</b> · ${esc(it.t)} · ص. ${it.bp||'—'}<div class="wq">${esc(it.q)}</div>`+
+          `<div class="wa"><div><b>الصح:</b> <span dir="ltr">${esc(it.o[it.a])}</span></div>`+
+          `<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">${you}</span></div></div></div>`;
+      }).join('')):'<div class="wrongitem" style="text-align:center">مفيش غلط 🎉</div>';
+    }
+    if(ww)ww.classList.remove('hide');
+    document.getElementById('btnRedo').textContent=`أعد الغلط (${S.wrong.length}) · Redo wrong`;
+  }
+  renderDoneExtras();
+  renderModes();
+  clearSession();
+  window.scrollTo(0,0);
+}
+renderTopics();renderPairs();renderModes();renderResume();
+</script>
+</body>
+</html>
