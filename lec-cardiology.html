@@ -172,8 +172,6 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <button class="btn" id="next" onclick="go(1)">Next ›</button>
     </div>
     <div id="summary"></div>
-    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
-    <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
   </section>
   </div>
 <script>
@@ -183,6 +181,21 @@ let S={order:[],i:0,label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const DUAS=[
+ 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
+ 'رَبِّ زِدْنِي عِلْمًا',
+ 'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',
+ 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',
+ 'اللَّهُمَّ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا، إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ',
+ 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ'
+];
+function duaHTML(){
+  let i=0;try{i=parseInt(localStorage.getItem(KEY+'-duai')||'0',10)||0;}catch(e){i=0;}
+  const d=DUAS[i%DUAS.length];
+  try{localStorage.setItem(KEY+'-duai',String((i+1)%10000));}catch(e){}
+  return '<div class="duacard" dir="rtl" style="margin-top:14px"><div class="dua">'+d+'</div></div>'
+    +'<p class="dua">ربنا يوفقك يا عمرو 🤍</p>';
+}
 function readJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?def:v;}catch(e){return def;}}
 
 function loadTheme(){const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t;const b=document.getElementById('themebtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';}
@@ -323,7 +336,7 @@ function finishView(){
   $('qlist').innerHTML='';$('navrow').classList.add('hide');
   const el=$('summary');
   if(MODE==='reveal'||MODE==='flagged'){
-    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>';
+    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>'+duaHTML();
     window.scrollTo(0,0);return;
   }
   const pct=s.done?Math.round(s.right/s.done*100):0;
@@ -344,7 +357,7 @@ function finishView(){
           '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
           '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
   }
-  el.innerHTML=html;renderTopics();window.scrollTo(0,0);
+  el.innerHTML=html+duaHTML();renderTopics();window.scrollTo(0,0);
 }
 function restart(){S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();SUBMITTED=false;S.i=0;renderQuiz();}
 function redoWrong(){

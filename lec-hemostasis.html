@@ -172,17 +172,30 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <button class="btn" id="next" onclick="go(1)">Next ›</button>
     </div>
     <div id="summary"></div>
-    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
-    <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
   </section>
   </div>
 <script>
-const DATA = {"items":[{"t":"Hemostasis — the three components","n":1,"q":"Which of the following represents the three main components of hemostasis?","qa":"أي واحد من دول بيمثل المكونات التلاتة الأساسية للوقف الطبيعي للنزيف؟","o":["Red blood cells, white blood cells, and plasma","Blood vessels, platelets, and coagulation factors","Hemoglobin, platelets, and lymphocytes","Blood vessels, red blood cells, and antibodies"],"a":1,"k":"three","wh":"الكتاب: الوقاية بتقوم على ٣ حاجات — الأوعية، الصفائح، وعوامل التخثر (ص 12).","wm":"وعاء + صفيحة + عامل = جلطة.","bp":"12","cw":"three main components"},{"t":"ITP — cause, features, diagnosis, treatment","n":2,"q":"Idiopathic Thrombocytopenic Purpura (ITP) is primarily caused by:","qa":"نقص الصفائح المناعي (ITP) سببه الأساسي إيه؟","o":["Increased production of platelets","Deficiency of coagulation factors","Immune-mediated destruction of platelets","Increased production of red blood cells"],"a":2,"k":"primarily","wh":"ITP = تكسير الصفائح في الدم بأجسام مضادة، غالبًا بعد عدوى فيروسية بأسبوعين (ص 13).","wm":"الصفائح بتتكسر بأجسام مناعة، مش ناقصة عوامل.","bp":"13","cw":"primarily caused by"},{"t":"ITP — cause, features, diagnosis, treatment","n":3,"q":"Which of the following laboratory findings is characteristic of ITP?","qa":"أي نتيجة معملية من دول مميزة لـ ITP؟","o":["Platelet count above 450,000/mm³","Platelet count below 150,000/mm³","Increased red blood cell count",". Increased hemoglobin concentration"],"a":1,"k":"laboratory","wh":"الطبيعي ١٥٠–٤٥٠ ألف (ص 12)، وفي ITP العدد بيقل تحت ١٥٠ ألف — والحالات الشديدة تحت ٥٠ ألف (ص 13).","wm":"تحت ١٥٠ ألف = نقص صفائح.","bp":"13","cw":"laboratory findings"},{"t":"ITP — cause, features, diagnosis, treatment","n":4,"q":"Which of the following is a common clinical manifestation of ITP in children?","qa":"أي واحد من دول بيان شائع لـ ITP في الأطفال؟","o":["Generalized lymphadenopathy","Severe splenomegaly in all cases","Petechiae, purpura, and bleeding gums","Persistent hypertension"],"a":2,"k":"manifestation","wh":"الكتاب: نقط نزفية وكدمات (خصوصًا على الساق) ونزيف من الأنف واللثة، مع حالة عامة كويسة وطحال مش متضخم (ص 13).","wm":"نقط وكدمات ونزيف لثة — ومفيش تضخم غدد ولا طحال كبير.","bp":"13","cw":"clinical manifestation"},{"t":"ITP — cause, features, diagnosis, treatment","n":5,"q":"Which of the following is the most important diagnostic investigation for ITP according to the provided lecture material? \fModel A Choose the ONE correct answer:","qa":"أهم فحص تشخيصي لـ ITP حسب المادة اللي معانا إيه؟","o":["Bone marrow examination showing increased megakaryocytes","Chest X-ray","Urinalysis","Hemoglobin electrophoresis"],"a":0,"k":"diagnostic","wh":"الكتاب بيقول إن فحص نخاع العظم هو أهم فحص تشخيصي، وبيبان فيه زيادة الميجاكاريوسيتات (ص 14).","wm":"نخاع فيه ميجاكاريوسيتات كتير = ITP.","bp":"14","cw":"most important diagnostic investigation"}],"topics":[{"en":"Hemostasis — the three components","ar":"Hemostasis — the three components","n":1},{"en":"ITP — cause, features, diagnosis, treatment","ar":"ITP — cause, features, diagnosis, treatment","n":4}],"pairs":[],"exam":[0,1,2,3,4]};
-const KEY='amour-med-lec-hemostasis-v7';
+const DATA = {"items":[{"t":"Hemostasis — the three components","n":1,"q":"Which of the following represents the three main components of hemostasis?","qa":"أي واحد من دول بيمثل المكونات التلاتة الأساسية للوقف الطبيعي للنزيف؟","o":["Red blood cells, white blood cells, and plasma","Blood vessels, platelets, and coagulation factors","Hemoglobin, platelets, and lymphocytes","Blood vessels, red blood cells, and antibodies"],"a":1,"k":"three","wh":"الكتاب: الوقاية بتقوم على ٣ حاجات — الأوعية، الصفائح، وعوامل التخثر (ص 12).","wm":"وعاء + صفيحة + عامل = جلطة.","bp":"12","cw":"three main components"},{"t":"ITP — cause, features, diagnosis, treatment","n":2,"q":"Idiopathic Thrombocytopenic Purpura (ITP) is primarily caused by:","qa":"نقص الصفائح المناعي (ITP) سببه الأساسي إيه؟","o":["Increased production of platelets","Deficiency of coagulation factors","Immune-mediated destruction of platelets","Increased production of red blood cells"],"a":2,"k":"primarily","wh":"ITP = تكسير الصفائح في الدم بأجسام مضادة، غالبًا بعد عدوى فيروسية بأسبوعين (ص 13).","wm":"الصفائح بتتكسر بأجسام مناعة، مش ناقصة عوامل.","bp":"13","cw":"primarily caused by"},{"t":"ITP — cause, features, diagnosis, treatment","n":3,"q":"Which of the following laboratory findings is characteristic of ITP?","qa":"أي نتيجة معملية من دول مميزة لـ ITP؟","o":["Platelet count above 450,000/mm³","Platelet count below 150,000/mm³","Increased red blood cell count",". Increased hemoglobin concentration"],"a":1,"k":"laboratory","wh":"الطبيعي ١٥٠–٤٥٠ ألف (ص 12)، وفي ITP العدد بيقل تحت ١٥٠ ألف — والحالات الشديدة تحت ٥٠ ألف (ص 13).","wm":"تحت ١٥٠ ألف = نقص صفائح.","bp":"13","cw":"laboratory findings"},{"t":"ITP — cause, features, diagnosis, treatment","n":4,"q":"Which of the following is a common clinical manifestation of ITP in children?","qa":"أي واحد من دول بيان شائع لـ ITP في الأطفال؟","o":["Generalized lymphadenopathy","Severe splenomegaly in all cases","Petechiae, purpura, and bleeding gums","Persistent hypertension"],"a":2,"k":"manifestation","wh":"الكتاب: نقط نزفية وكدمات (خصوصًا على الساق) ونزيف من الأنف واللثة، مع حالة عامة كويسة وطحال مش متضخم (ص 13).","wm":"نقط وكدمات ونزيف لثة — ومفيش تضخم غدد ولا طحال كبير.","bp":"13","cw":"clinical manifestation"},{"t":"ITP — cause, features, diagnosis, treatment","n":5,"q":"Which of the following is the most important diagnostic investigation for ITP according to the provided lecture material? Model A Choose the ONE correct answer:","qa":"أهم فحص تشخيصي لـ ITP حسب المادة اللي معانا إيه؟","o":["Bone marrow examination showing increased megakaryocytes","Chest X-ray","Urinalysis","Hemoglobin electrophoresis"],"a":0,"k":"diagnostic","wh":"الكتاب بيقول إن فحص نخاع العظم هو أهم فحص تشخيصي، وبيبان فيه زيادة الميجاكاريوسيتات (ص 14).","wm":"نخاع فيه ميجاكاريوسيتات كتير = ITP.","bp":"14","cw":"most important diagnostic investigation"}],"topics":[{"en":"Hemostasis — the three components","ar":"Hemostasis — the three components","n":1},{"en":"ITP — cause, features, diagnosis, treatment","ar":"ITP — cause, features, diagnosis, treatment","n":4}],"pairs":[],"exam":[0,1,2,3,4]};
+const KEY='amour-med-lec-hemostasis-v8';
 let S={order:[],i:0,label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const DUAS=[
+ 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
+ 'رَبِّ زِدْنِي عِلْمًا',
+ 'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',
+ 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',
+ 'اللَّهُمَّ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا، إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ',
+ 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ'
+];
+function duaHTML(){
+  let i=0;try{i=parseInt(localStorage.getItem(KEY+'-duai')||'0',10)||0;}catch(e){i=0;}
+  const d=DUAS[i%DUAS.length];
+  try{localStorage.setItem(KEY+'-duai',String((i+1)%10000));}catch(e){}
+  return '<div class="duacard" dir="rtl" style="margin-top:14px"><div class="dua">'+d+'</div></div>'
+    +'<p class="dua">ربنا يوفقك يا عمرو 🤍</p>';
+}
 function readJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?def:v;}catch(e){return def;}}
 
 function loadTheme(){const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t;const b=document.getElementById('themebtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';}
@@ -323,7 +336,7 @@ function finishView(){
   $('qlist').innerHTML='';$('navrow').classList.add('hide');
   const el=$('summary');
   if(MODE==='reveal'||MODE==='flagged'){
-    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>';
+    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>'+duaHTML();
     window.scrollTo(0,0);return;
   }
   const pct=s.done?Math.round(s.right/s.done*100):0;
@@ -344,7 +357,7 @@ function finishView(){
           '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
           '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
   }
-  el.innerHTML=html;renderTopics();window.scrollTo(0,0);
+  el.innerHTML=html+duaHTML();renderTopics();window.scrollTo(0,0);
 }
 function restart(){S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();SUBMITTED=false;S.i=0;renderQuiz();}
 function redoWrong(){
