@@ -147,7 +147,17 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
   <header class="top"><div class="brand">Amour <span>بنك الدكتورة أسماء</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button><span style="display:inline-block;margin-inline-start:8px;padding:3px 10px;border-radius:999px;background:#efe7f7;color:#5b2f86;font-size:12.5px;font-weight:700;vertical-align:middle">محاضرات الدكتورة أسماء</span></header>
   <p class="sub" id="sub">بنك الدكتورة أسماء · ٧٣ سؤال في ٧ محاضرات · طب أطفال</p>
 
-  <section id="quiz">
+  <section id="home">
+    <div class="card" style="margin-bottom:14px">
+      <div style="font-weight:700;margin-bottom:2px" id="cardtitle">بنك الدكتورة أسماء — ٧٣ سؤال في ٧ محاضرات</div>
+      <div style="color:var(--muted);font-size:13.5px" id="cardsub">اختار المحاضرة، وتفتح على أسئلتها كلها في صفحة واحدة.</div>
+    </div>
+    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
+    <h2 class="secthead">المحاضرات</h2>
+    <div id="topics"></div>
+  </section>
+
+  <section id="quiz" class="hide">
     <div class="bar">
       <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
       <span class="meta" id="qmeta"></span>
@@ -211,12 +221,13 @@ function updateBar(){const s=stats();const pct=s.done?Math.round(s.right/s.done*
 }
 
 function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
+const ARNAME={"Nephrotic syndrome":"المتلازمة الكلائية","Glomerulonephritis":"التهاب الكلى","Hemostasis & ITP":"التخثر ونقص الصفائح المناعي","Urinary tract infection":"عدوى المسالك البولية","Nosocomial infection":"العدوى المكتسبة في المستشفى","The newborn":"المولود الجديد","Resuscitation of the newborn":"إنعاش المولود"};
 function renderTopics(){
   const el=$('topics');if(!el)return;
   el.innerHTML=(DATA.topics||[]).map((t,i)=>`
     <button class="lec" onclick="startTopic(${i})">
       <span class="no">${i+1}</span>
-      <span class="t"><b>${esc(t.en)}</b><small>${esc(t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${esc(ARNAME[t.en]||t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
       <span class="c">${t.n}</span>
     </button>`).join('');
 }
@@ -226,18 +237,21 @@ const MODEDESC={study:'جاوب وبعدها السبب على طول، والع
 function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
   el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
-function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic||x.t.indexOf(topic+' ')===0).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
 function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
 function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
-  if(m==='flagged'){startFlagged();}else{startAll();}
+  if(m==='flagged'){startFlagged();}
+  else if(CUR){view(CUR.order,CUR.label,CUR.statKey,CUR.exam);}
+  else {home();}
   renderModes();
 }
 
-function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();location.href='index.html';}
+let CUR=null;
+function view(order,label,statKey,exam){CUR={order:order,label:label,statKey:statKey,exam:!!exam};S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
+function home(){stopTimer();$('quiz').classList.add('hide');$('home').classList.remove('hide');renderTopics();window.scrollTo(0,0);}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -266,7 +280,7 @@ function cardHTML(qi){
       '<div class="beat"><b>الإجابة الصحيحة:</b> <span class="ansbox" dir="ltr">'+letters[it.a]+' · '+esc(it.o[it.a])+'</span></div>'+
       '<div class="beat"><b>الكلمة اللي بتدلك:</b> '+((it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال')+'</div>'+
       '<div class="beat"><b>ليه دي صح:</b> '+esc(it.wh)+'</div>'+
-      '<div class="beat"><b>في محاضرة:</b> '+esc(((DATA.topics||[]).find(t=>t.en===it.t)||{}).ar||it.t)+'</div>'+
+      '<div class="beat"><b>في محاضرة:</b> '+esc(((DATA.topics||[]).find(t=>t.en===it.t||it.t.indexOf(t.en+' ')===0)||{}).ar||it.t)+'</div>'+
       '<div class="beat"><b>كتاب طب الأطفال:</b> '+(it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب'))+'</div>'+
     '</div>'):'';
   return '<div class="qcard card" id="qc-'+qi+'">'+
@@ -278,6 +292,8 @@ function cardHTML(qi){
 }
 
 function renderQuiz(){
+  const hm=$('home');if(hm)hm.classList.add('hide');
+  $('quiz').classList.remove('hide');
   $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
   $('qlist').innerHTML=S.order.map(cardHTML).join('');
   $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
@@ -347,7 +363,7 @@ function redoWrong(){
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderModes();startAll();
+renderTopics();renderModes();home();
 </script>
 </body>
 </html>
