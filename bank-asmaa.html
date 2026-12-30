@@ -191,19 +191,8 @@ let S={order:[],i:0,label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const DUAS=[
- 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
- 'رَبِّ زِدْنِي عِلْمًا',
- 'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',
- 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',
- 'اللَّهُمَّ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا، إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ',
- 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ'
-];
 function duaHTML(){
-  let i=0;try{i=parseInt(localStorage.getItem(KEY+'-duai')||'0',10)||0;}catch(e){i=0;}
-  const d=DUAS[i%DUAS.length];
-  try{localStorage.setItem(KEY+'-duai',String((i+1)%10000));}catch(e){}
-  return '<div class="duacard" dir="rtl" style="margin-top:14px"><div class="dua">'+d+'</div></div>'
+  return '<div class="duacard" dir="rtl" style="margin-top:14px"><div class="dua">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>'
     +'<p class="dua">ربنا يوفقك يا عمرو 🤍</p>';
 }
 function readJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?def:v;}catch(e){return def;}}
