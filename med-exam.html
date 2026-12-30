@@ -139,6 +139,14 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 #summary .lbl{color:var(--muted);font-size:14px;margin-top:4px}
 #summary .wrongitem{border-top:1px dashed var(--line);padding:10px 0}
 #summary .wlhead{font-weight:700;margin-bottom:6px}
+.moderow{display:flex;gap:6px;margin:2px 0 12px;flex-wrap:wrap}
+.modchip{flex:1 1 0;min-width:70px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px;font:inherit;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer}
+.modchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#summary .big{font-size:44px;font-weight:800;letter-spacing:-1px;color:var(--brand)}
+#summary .lbl{color:var(--muted);font-size:14px;margin-top:4px}
+#summary .wrongitem{border-top:1px dashed var(--line);padding:10px 0}
+#summary .wlhead{font-weight:700;margin-bottom:6px}
+#qlist .qtext{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -149,7 +157,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 
   <section id="quiz">
     <div class="bar">
-      <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <button class="iconbtn" onclick="home()" title="رجوع" aria-label="رجوع">←</button>
       <span class="meta" id="qmeta"></span>
       <div class="spacer"></div>
       <span class="timer hidden" id="timer">0:00</span>
@@ -159,6 +167,10 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
     </div>
     <div class="moderow" id="moderow"></div>
     <div id="qlist"></div>
+    <div class="row" id="navrow" style="justify-content:space-between;margin:0 0 16px">
+      <button class="btn ghost" id="prev" onclick="go(-1)">‹ السابق</button>
+      <button class="btn" id="next" onclick="go(1)">Next ›</button>
+    </div>
     <div id="summary"></div>
     <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
@@ -167,7 +179,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 <script>
 const DATA = {"items":[{"t":"Anemia & hemolysis","n":1,"q":"Hereditary spherocytosis is caused by deficiency of:","qa":"الكرية الكروية الوراثية سببها نقص إيه؟","o":["Spectrin","Hemoglobin","Transferrin","Ferritin"],"a":0,"k":"deficiency","wh":"الكتاب: نقص جزئي في الـ spectrin، وهو بروتين في غشاء الكرية (ص 7).","wm":"سبيكترين = هيكل غشاء الكرية.","bp":"7","cw":"spherocytosis"},{"t":"Iron deficiency anemia","n":2,"q":"Which laboratory finding is expected in iron deficiency anemia?","qa":"أي نتيجة معملية متوقعة في أنيميا نقص الحديد؟","o":["High serum ferritin","Low serum iron with high TIBC","High transferrin saturation","Increased reticulocyte count"],"a":1,"k":"laboratory","wh":"الكتاب: الفيريتين والحديد في الدم بينزلوا، وTIBC بيطلع، ونسبة التشبع بتنزل، والشبكيات عادة طبيعية (ص 6).","wm":"حديد نازل وTIBC طالع.","bp":"6","cw":"laboratory finding"},{"t":"Thalassemia — types & laboratory","n":3,"q":"The thalassemias are described in the book as:","qa":"التلاسيميا في الكتاب بتوصف بأنها إيه؟","o":["The rarest blood disorder","The most common genetic disorder worldwide","A purely acquired anemia","A type of leukemia"],"a":1,"k":"described","wh":"الكتاب: التلاسيميا أشهر اضطراب جيني على مستوى العالم (ص 8).","wm":"أشهر اضطراب جيني عالميًا.","bp":"8","cw":"described in the book"},{"t":"Thalassemia — treatment","n":4,"q":"Which of the following is part of the treatment of thalassemia major?","qa":"أي واحد من دول جزء من علاج التلاسيميا الكبرى؟","o":["Iron supplementation","Chronic transfusion with iron chelation","Splenectomy alone","Antibiotics only"],"a":1,"k":"treatment","wh":"الكتاب: نقل دم مزمن، فوليك، إزالة الحديد (chelation)، طحال، وخلايا جذعية (ص 10).","wm":"نقل دم + شيل الحديد.","bp":"10","cw":"treatment of thalassemia major"},{"t":"Anemia & hemolysis","n":5,"q":"The consumption of fava beans must be avoided in………","qa":"أكل الفول (الفافا) لازم يتجنب في أنهي مرض؟","o":["Iron deficiency anemia","Thalassemia","Hereditary Spherocytosis","(G6PD) Deficiency"],"a":3,"k":"fava","wh":"الكتاب: في نقص G6PD لازم نتجنب الفول والأدوية اللي بتكسر الدم (ص 11).","wm":"فول = G6PD.","bp":"11","cw":"fava beans"},{"t":"G6PD deficiency — presentation","n":6,"q":"A child with G6PD deficiency and severe pallor with cardiovascular compromise may need:","qa":"طفل عنده نقص G6PD وشحوب شديد مع تأثر الدورة الدموية ممكن يحتاج إيه؟","o":["Oral iron","Red cell transfusion","Platelet transfusion","Splenectomy"],"a":1,"k":"transfusion","wh":"الكتاب: نقل كرات حمراء قد ينقذ الحياة لو فيه تأثر للدورة (ص 11).","wm":"شحوب شديد = نقل دم.","bp":"11","cw":"cardiovascular compromise"},{"q":"A newborn with G6PD deficiency and severe jaundice is at particular risk of:","qa":"المولود اللي عنده نقص G6PD وصفراء شديدة معرض بشكل خاص لإيه؟","o":["Kernicterus","Renal failure","Heart failure","Hypoglycemia"],"a":0,"k":"kernicterus","wh":"الكتاب (ص 20–23): البيليروبين غير المقترن سام للمخ في المستويات العالية، والصفراء الشديدة ممكن توصل لليرقان النووي.","wm":"صفراء شديدة = خطر يرقان نووي.","bp":"20","t":"Anemia & hemolysis","n":7,"cw":"particular risk of"},{"t":"Hemostasis & hemophilia","n":8,"q":"The inheritance pattern of Hemophilia A and B is:","qa":"وراثة الهيموفيليا A وB بتبقى إزاي؟","o":["Autosomal dominant","Autosomal recessive","X-linked recessive","Y-linked dominant"],"a":2,"k":"inheritance","wh":"الكتاب: A وB وراثتهم X-linked recessive — الذكور بيمرضوا والإناث حاملة (ص 15، 18).","wm":"X-linked: الولاد بيمرضوا.","bp":"15","cw":"inheritance pattern"},{"t":"Hemophilia — investigations & treatment","n":9,"q":"Prenatal diagnosis of hemophilia can be done by:","qa":"التشخيص قبل الولادة للهيموفيليا بيتعمل بإيه؟","o":["Amniocentesis or chorionic villus sampling","Maternal ultrasound only","Cord blood at 40 weeks only","Maternal blood count"],"a":0,"k":"Prenatal","wh":"الكتاب: بزل السلى أو أخذ عينة من الزغابات المشيمية (ص 16).","wm":"أمنيوسنتيسيس أو CVS.","bp":"16","cw":"Prenatal diagnosis"},{"t":"Neonatal jaundice","n":10,"q":"Which of the following is a feature of pathological jaundice?","qa":"أي واحد من دول صفة للصفراء المرضية؟","o":["Serum bilirubin <15 mg/dl","Appears after 48 hours","Direct bilirubin >2 mg/dl","Disappears by 10 days"],"a":2,"k":"pathological","wh":"الكتاب: الصفراء المرضية ممكن تكون مقترنة (conjugated) وبتظهر في أي وقت وبتطول (ص 22). الرقم >٢ مجم/دل نفسه مش مكتوب في الكتاب، فده المعيار المعروف للمقترنة.","wm":"مرضية = مقترنة أو عالية أو متأخرة.","bp":"22","cw":"pathological jaundice"},{"t":"Neonatal jaundice — causes & management","n":11,"q":"Which of the following is a cause of conjugated hyperbilirubinemia?","qa":"أي واحد من دول سبب لارتفاع البيليروبين المقترن؟","o":["Breast milk jaundice","Biliary atresia","Physiological jaundice","G6PD deficiency"],"a":1,"k":"conjugated","wh":"الكتاب: رتق القنوات المرارية والكيسة المرارية وأخطاء التمثيل الغذائي والعدوى (ص 22).","wm":"رتق القنوات = مقترن.","bp":"22","cw":"conjugated hyperbilirubinemia"},{"t":"Definition & classification","n":12,"q":"Which of the following is a characteristic feature of nephrotic syndrome?","qa":"أي واحد من دول صفة مميزة للمتلازمة الكلائية (nephrotic)؟","o":["Hematuria","Heavy proteinuria","Hypoglycemia","Hypertension"],"a":1,"k":"characteristic","wh":"الأربعة المميزة في الكتاب: بروتين كتير في البول، ألبومين قليل، ورم عام، ودهون عالية (ص 24).","wm":"نيفروتك = بروتين + ألبومين قليل + ورم + دهون.","bp":"24","cw":"nephrotic syndrome"},{"t":"Complications","n":13,"q":"A child with nephrotic syndrome develops a serious complication      due to hypercoagulability. Which of the following is an example?","qa":"طفل عنده متلازمة كلائية جاله مضاعفة خطيرة بسبب فرط التجلط. أي واحد من دول مثال عليها؟","o":["Renal vein thrombosis","Hypoglycemia","Anemia","Asthma"],"a":0,"k":"hypercoagulability","wh":"الكتاب: جلطات وريدية وشريانية زي جلطة الوريد الكلوي والانصمام الرئوي وجلطة الجيب السهمي (ص 26).","wm":"فرط التجلط = جلطة الوريد الكلوي.","bp":"26","cw":"hypercoagulability"},{"t":"Urinary tract infection — organisms & classification","n":14,"q":"Which of the following organisms is a common cause of pyelonephritis?","qa":"أي واحد من الكائنات دي سبب شائع لالتهاب الكلية والحويضة؟","o":["E. coli","Rotavirus","Candida albicans only","Klebsiella only"],"a":0,"k":"organisms","wh":"الكتاب بيقول إن الشائع في التهاب الحويضة هو E. coli وStaph وenterococci (ص 29).","wm":"«الكولي» هو ملك عدوى المسالك — أول اسم في أي قائمة.","bp":"29","cw":"cause of pyelonephritis"},{"t":"Nosocomial infections — risk factors & prevention","n":15,"q":"Which patient is at increased risk of developing a nosocomial infection?","qa":"أي مريض بيزيد عنده خطر العدوى المكتسبة؟","o":["A healthy adult","A patient with normal immunity","A patient receiving immunosuppressive therapy","A patient without underlying disease"],"a":2,"k":"risk","wh":"حساسية المريض بتزيد مع ضعف المناعة وأدوية كبت المناعة (ص 32).","wm":"مناعة ضعيفة = أرض خصبة للعدوى.","bp":"32","cw":"increased risk"},{"t":"Pediatric cardiology","n":16,"q":"The incidence of congenital heart disease in the general population is:","qa":"نسبة حدوث عيوب القلب الخلقية في الناس عمومًا قد إيه؟","o":["1/1000","4/1000","8/1000","12/1000"],"a":2,"k":"incidence","wh":"الكتاب: ٨ لكل ١٠٠٠ من عموم الناس (ص 35).","wm":"٨ في الألف — رقم ثابت.","bp":"35","cw":"incidence of congenital heart disease"},{"t":"Pediatric cardiology — congenital heart disease","n":17,"q":"A patent ductus arteriosus in a full-term infant:","qa":"القناة الشريانية السالكة في مولود تام الحمل إيه؟","o":["Closes spontaneously within days","Rarely closes spontaneously after the first few weeks","Always needs surgery at birth","Is normal until 1 year"],"a":1,"k":"patent","wh":"الكتاب: لو فضلت بعد أسابيع قليلة في تام الحمل فنادرًا ما تتقفل لوحدها (ص 39).","wm":"تام الحمل = مش بتتقفل لوحدها.","bp":"38","cw":"full-term infant"},{"t":"Pediatric cardiology — congenital heart disease","n":18,"q":"Squatting relieves cyanosis in Fallot's tetralogy because it:","qa":"القرفصاء بتخفف الزرقة في رباعية فالو ليه؟","o":["Increases systemic vascular resistance, so the right-to-left shunt decreases","Increases pulmonary blood flow by dilating the pulmonary artery","Slows the heart rate and improves filling","Increases oxygen carrying capacity of the blood"],"a":0,"k":"Squatting","wh":"السلايد: القرفصاء بتزود مقاومة الدم الجهازي، فالشنت من اليمين للشمال بيقل، فالدم الجهازي بيبقى أقل نقصًا في الأكسجين.","wm":"مقاومة أعلى = شنت أقل.","bp":"سلايد","cw":"Squatting"},{"t":"Treatment","n":19,"q":"Which of the following measures is included in the supportive      management of nephrotic syndrome? Which of the following best describes glomerulonephritis pathologically?","qa":"أي إجراء من دول داخل في العلاج الداعم للمتلازمة الكلائية؟","o":["High-salt diet","Salt and fluid restriction","Increased fluid intake","Avoiding all medications"],"a":1,"k":"supportive","wh":"الدعم في الكتاب: تقليل الملح والسوائل، مدرات، ألبومين بلا ملح، وعلاج أي عدوى (ص 26).","wm":"ملح وسوائل قليلة.","bp":"26","cw":"supportive"},{"t":"Hemostasis & hemophilia","n":20,"q":"Hemophilia A is due to deficiency of:","qa":"الهيموفيليا A سببها نقص إيه؟","o":["Factor VIII","Factor IX","Factor XI","Factor VII"],"a":0,"k":"deficiency","wh":"الكتاب: نقص العامل الثامن (factor VIII) (ص 15).","wm":"A = ثمانية (VIII).","bp":"15","cw":"Hemophilia A is due to"},{"t":"Hemostasis — the three components","n":21,"q":"Which of the following represents the three main components of hemostasis?","qa":"أي واحد من دول بيمثل المكونات التلاتة الأساسية للوقف الطبيعي للنزيف؟","o":["Red blood cells, white blood cells, and plasma","Blood vessels, platelets, and coagulation factors","Hemoglobin, platelets, and lymphocytes","Blood vessels, red blood cells, and antibodies"],"a":1,"k":"three","wh":"الكتاب: الوقاية بتقوم على ٣ حاجات — الأوعية، الصفائح، وعوامل التخثر (ص 12).","wm":"وعاء + صفيحة + عامل = جلطة.","bp":"12","cw":"three main components"},{"t":"Hereditary spherocytosis","n":22,"q":"True or false: anemia is defined as a hemoglobin level 2 SD below the mean for age and sex.","qa":"صح أم خطأ: الأنيميا بتتعرف بأن الهيموجلوبين أقل من المتوسط بانحرافين معياريين للعمر والجنس.","o":["True","False"],"a":0,"k":"True","wh":"ده تعريف الكتاب بالحرف (ص 2).","wm":"تعريف الكتاب.","bp":"2","cw":"2 SD below the mean"},{"q":"True or false: after starting oral iron the reticulocyte count is expected to rise within 24 hours.","qa":"بعد بدء الحديد بالفم نتوقع ارتفاع الريتيكولوسيت في خلال ٢٤ ساعة — صح ولا غلط؟","o":["True","False"],"a":1,"k":"reticulocyte","wh":"الكتاب (ص 6): بيتابع الريتيكولوسيت بعد أسبوعين، مش بعد يوم.","wm":"بعد أسبوعين.","bp":"6","t":"Anemia & hemolysis","n":23,"cw":"within 24 hours"},{"q":"True or false: the thalassemias are the most common genetic disorder worldwide.","qa":"التلاسيميا أكتر مرض وراثي شيوعًا في العالم — صح ولا غلط؟","o":["True","False"],"a":0,"k":"thalassemias","wh":"الكتاب (ص 8): التلاسيميا أشيع اضطراب جيني في العالم.","wm":"تلاسيميا = أشيع وراثي.","bp":"8","t":"Anemia & hemolysis","n":24,"cw":"most common genetic disorder"},{"t":"G6PD deficiency — treatment","n":25,"q":"True or false: most hemolytic episodes in G6PD deficiency need splenectomy.","qa":"صح أم خطأ: معظم نوبات التكسير في نقص G6PD محتاجة استئصال طحال.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: معظمها بتروح لوحدها، ومفيش ذكر لاستئصال الطحال (ص 11).","wm":"مفيش طحال في G6PD.","bp":"11","cw":"need splenectomy"},{"q":"True or false: hemophilia A is due to factor VIII deficiency, and males are affected while females are carriers.","qa":"الهيموفيليا A نقص عامل ٨، والذكور بيمرضوا والإناث حاملين — صح ولا غلط؟","o":["True","False"],"a":0,"k":"factor VIII","wh":"الكتاب (ص 15): نقص عامل ٨، يصيب الذكور والإناث حاملات.","wm":"عامل ٨ = ذكور.","bp":"15","t":"Hemostasis & hemophilia","n":26,"cw":"females are carriers"},{"t":"Neonatal jaundice — causes & management","n":27,"q":"True or false: kernicterus is a major complication of neonatal jaundice.","qa":"صح أم خطأ: الكيرنيكتيروس من المضاعفات الكبرى لصفراء المولود.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب بيسميه المضاعفة الكبرى (ص 23).","wm":"كيرنيكتيروس = المضاعفة.","bp":"23","cw":"major complication"},{"t":"Rheumatic fever","n":28,"q":"True or false: erythema marginatum is a major criterion for rheumatic fever.","qa":"صح أم خطأ: الإريثيما الهامشية معيار رئيسي للحمى الروماتيزمية.","o":["True","False"],"a":0,"k":"True","wh":"من المعايير الرئيسية الخمسة (ص 41).","wm":"طفح = رئيسي.","bp":"40","cw":"erythema marginatum"},{"q":"True or false: erythema marginatum occurs in less than 5% of rheumatic fever and is not itchy.","qa":"الحمامى الهامشية بتحصل في أقل من ٥٪ ومش بتحك — صح ولا غلط؟","o":["True","False"],"a":0,"k":"erythema","wh":"السلايد: أقل من ٥٪، مش بتحك، وبتزيد بالحرارة.","wm":"أقل من ٥٪ ومش بتحك.","bp":"—","t":"Pediatric cardiology","n":29,"cw":"less than 5%"},{"t":"The newborn — classification","n":30,"q":"True or false: Normal birth weight ranges from 2.5 to 4 kg.","qa":"وزن الولادة الطبيعي إيه؟","o":["True","False"],"a":0,"k":"weight","wh":"الكتاب: ٢.٥–٤ كجم (ص 49).","wm":"٢.٥–٤ كجم.","bp":"48","cw":"2.5 to 4 kg"},{"t":"Neonatal jaundice","n":31,"q":"Biliary atresia is considered a common cause of Conjugated hyperbilirubinemia.","qa":"صح أم خطأ: Biliary atresia is considered a common cause of Conjugated hyperbilirubinemia.","o":["True","False"],"a":0,"k":"Biliary","wh":"الكتاب بيذكرها من أسباب الصفراء المقترنة الشائعة (ص 22).","wm":"رتق القنوات المرارية = صفراء مقترنة.","bp":"22","tf":true,"cw":"Biliary atresia"},{"t":"Glomerulonephritis — definition & clinical picture","n":32,"q":"Which combination represents the clinical triad of glomerulonephritis?","qa":"ثلاثية الالتهاب الكلوي؟","o":["Oliguria, edema, and fever","Edema, anemia, and dehydration","Hematuria, hypertension, and azotemia","Proteinuria, fever, and vomiting"],"a":2,"k":"triad","wh":"الكتاب: hematuria + hypertension + azotemia (ص 27).","wm":"دم + ضغط + يوريا في الدم.","bp":"27","cw":"clinical triad"},{"t":"Urinary tract infection — investigations & treatment","n":33,"q":"Which of the following is a method of urine sample collection?","qa":"أي واحد من دول طريقة لتجميع عينة بول؟","o":["Chest aspiration","Suprapubic aspiration","Gastric lavage","Sputum collection"],"a":1,"k":"collection","wh":"طرق التجميع في الكتاب: قسطرة، suprapubic aspiration، midstream clean catch، bag (ص 30).","wm":"من فوق العانة مباشرة = أنضف عينة.","bp":"30","cw":"urine sample collection"},{"t":"Nosocomial infections — definition & types","n":34,"q":"An infection caused by the patient's own normal flora is called:","qa":"العدوى اللي سببها فلورا المريض الطبيعية اسمها إيه؟","o":["Cross infection","Environmental infection","Endogenous infection","Community infection"],"a":2,"k":"flora","wh":"نفس فكرة اللي قبلها: فلورا المريض نفسه = endogenous (ص 32).","wm":"flora من جسمه = endogenous.","bp":"32","cw":"own normal flora"},{"t":"ITP — cause, features, diagnosis, treatment","n":35,"q":"Idiopathic Thrombocytopenic Purpura (ITP) is primarily caused by:","qa":"نقص الصفائح المناعي (ITP) سببه الأساسي إيه؟","o":["Increased production of platelets","Deficiency of coagulation factors","Immune-mediated destruction of platelets","Increased production of red blood cells"],"a":2,"k":"primarily","wh":"ITP = تكسير الصفائح في الدم بأجسام مضادة، غالبًا بعد عدوى فيروسية بأسبوعين (ص 13).","wm":"الصفائح بتتكسر بأجسام مناعة، مش ناقصة عوامل.","bp":"13","cw":"primarily caused by"},{"t":"Glomerulonephritis — definition & clinical picture","n":36,"q":"What is the most common cause of post-streptococcal glomerulonephritis?","qa":"أشهر سبب للالتهاب الكلوي بعد الستربتوكوكس؟","o":["Fungal skin infection","Viral respiratory infection","Group A beta-hemolytic streptococcal infection","Group B streptococcal infection"],"a":2,"k":"cause","wh":"الكتاب: عدوى حلق أو جلد بـ Group A beta-hemolytic streptococci (ص 27).","wm":"Group A هو اللي بيعمل GN.","bp":"27","cw":"cause of post-streptococcal"},{"t":"Nosocomial infections — definition & types","n":37,"q":"Nosocomial infections are usually considered infections occurring:","qa":"العدوى المكتسبة في المستشفى بتتحسب عدوى بتحصل إمته؟","o":["Before hospital admission","Within the first hour of admission","More than 48 hours after admission","Only after discharge"],"a":2,"k":"Nosocomial","wh":"التعريف في الكتاب: عدوى بتحصل بعد أكتر من ٤٨ ساعة من الدخول (ص 31).","wm":"٤٨ ساعة — الرقم اللي بيتسأل عليه دايمًا.","bp":"31","cw":"usually considered"},{"t":"Urinary tract infection — organisms & classification","n":38,"q":"Which of the following is a typical manifestation of pyelonephritis?","qa":"أي واحد من دول بيان مميز لالتهاب الحويضة؟","o":["Dysuria only","Urinary urgency","Fever and flank pain","Increased appetite"],"a":2,"k":"manifestation","wh":"العدوى العلوية: حرارة وتعب وألم في الجانب (ص 29).","wm":"فوق: حرارة وألم جنب. تحت: حرقان وتكرار.","bp":"29","cw":"typical manifestation"},{"t":"ITP — cause, features, diagnosis, treatment","n":39,"q":"Which of the following laboratory findings is characteristic of ITP?","qa":"أي نتيجة معملية من دول مميزة لـ ITP؟","o":["Platelet count above 450,000/mm³","Platelet count below 150,000/mm³","Increased red blood cell count",". Increased hemoglobin concentration"],"a":1,"k":"laboratory","wh":"الطبيعي ١٥٠–٤٥٠ ألف (ص 12)، وفي ITP العدد بيقل تحت ١٥٠ ألف — والحالات الشديدة تحت ٥٠ ألف (ص 13).","wm":"تحت ١٥٠ ألف = نقص صفائح.","bp":"13","cw":"laboratory findings"},{"t":"Glomerulonephritis — definition & clinical picture","n":40,"q":"Which of the following best describes glomerulonephritis pathologically?","qa":"الالتهاب الكلوي وصفيًا (باثولوجي) إيه؟","o":["Inflammation of the urinary bladder","Inflammation of the renal tubules","Inflammation of the renal pelvis","Inflammation of the glomeruli"],"a":3,"k":"pathologically","wh":"الكتاب: التهاب في الكُبيبات (glomeruli) نفسها (ص 27).","wm":"GN = التهاب الكبيبات مش المثانة ولا حوض الكلية.","bp":"27","cw":"pathologically"},{"t":"Resuscitation — who needs it & preparation","n":41,"q":"True or false: Delaying resuscitation makes the procedure easier and prevents brain damage.","qa":"أسئلة التقييم الأولي قبل بدء الإنعاش كلها من دول ما عدا:","o":["True","False"],"a":1,"k":"initial","wh":"الأسئلة: تمام الحمل؟ بيتنفس أو بيصرخ؟ عضلاته كويسة؟ — الوزن مش منهم (ص 52).","wm":"تلات أسئلة بس، مفيش وزن.","bp":"51","cw":"Delaying resuscitation"},{"t":"The newborn","n":42,"q":"True or false: A post-term newborn has a gestational age of more than 42 weeks.","qa":"صح أم خطأ: Post-term newborns have a gestational age less than 37 weeks.","o":["True","False"],"a":0,"k":"Post-term","wh":"العكس: post-term أكتر من ٤٢ أسبوع، والـ preterm هو اللي أقل من ٣٧ (ص 49).","wm":"post-term = بعد ٤٢، مش قبل ٣٧.","bp":"48","cw":"more than 42 weeks"},{"t":"Resuscitation — who needs it & preparation","n":43,"q":"True or false: Most newborn babies are vigorous, and only about 10% require some assistance.","qa":"صح أم خطأ: حوالي ١٠٪ بس من المواليد بيحتاجوا مساعدة عشان يبدأوا يتنفسوا.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: معظم المواليد نشيطين، و١٠٪ تقريبًا بيحتاجوا مساعدة (ص 50).","wm":"١٠٪ مساعدة.","bp":"49","cw":"about 10%"},{"t":"The newborn — classification","n":44,"q":"True or false: A newborn is defined as a baby whose age is less than two months.","qa":"المولود الجديد بيتعرف بأن عمره أقل من قد إيه؟","o":["True","False"],"a":1,"k":"defined","wh":"الكتاب: أقل من شهر (ص 49).","wm":"أقل من شهر.","bp":"48","cw":"less than two months"},{"t":"Resuscitation — who needs it & preparation","n":45,"q":"True or false: After delivery, pulmonary arterioles constrict and pulmonary blood flow decreases.","qa":"بعد الولادة الطبيعية القناة الشريانية بتعمل إيه؟","o":["True","False"],"a":1,"k":"ductus","wh":"الكتاب (ص 50): بعد الولادة الشرايين الرئوية بتتوسع والتدفق الرئوي بيزيد والأكسجين بيعلى والقناة بتتضيق.","wm":"القناة بتتضيق.","bp":"49","cw":"pulmonary arterioles constrict"},{"t":"Anemia & hemolysis","n":46,"q":"Thalassemia minor requires no specific therapy.","qa":"صح أم خطأ: Thalassemia minor requires no specific therapy.","o":["True","False"],"a":0,"k":"Thalassemia","wh":"الكتاب بيحط العلاج تحت التلاسيميا الكبرى (ص 10)، والـ minor موصوف كأنيميا بسيطة مش بتستجيب للحديد (ص 9).","wm":"minor = بسيطة، مفيش علاج مخصوص.","bp":"9","tf":true,"cw":"no specific therapy"},{"t":"The newborn","n":47,"q":"True or false: A full-term newborn has a gestational age between 37 and 42 weeks.","qa":"صح أم خطأ: Post-term newborns have a gestational age less than 37 weeks.","o":["True","False"],"a":0,"k":"Post-term","wh":"العكس: post-term أكتر من ٤٢ أسبوع، والـ preterm هو اللي أقل من ٣٧ (ص 49).","wm":"post-term = بعد ٤٢، مش قبل ٣٧.","bp":"48","cw":"37 and 42 weeks"},{"t":"Resuscitation — the steps","n":48,"q":"True or false: During airway clearance, suction should be performed in the nose before the mouth.","qa":"صح أم خطأ: الشفط بيكون من الأنف الأول وبعدين الفم.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: الفم الأول بعدين الأنف — M قبل N (ص 53).","wm":"بق قبل مناخير.","bp":"52","cw":"nose before the mouth"},{"t":"Neonatal jaundice — causes & management","n":49,"q":"True or false: conjugated bilirubin is not toxic.","qa":"صح أم خطأ: البيليروبين المقترن غير سام.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب بيقول «Not toxic» للمقترن (ص 20).","wm":"المقترن مش سام.","bp":"20","cw":"not toxic"},{"t":"Hemophilia — investigations & treatment","n":50,"q":"True or false: factor XI is stable in stored blood.","qa":"صح أم خطأ: العامل الـ١١ ثابت في الدم المخزن.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: عشان كده الهيموفيليا C بتتعالج بنقل دم مخزن (ص 19).","wm":"١١ ثابت.","bp":"19","cw":"factor XI is stable"}]};
 const KEY='amour-med-exam-v8';
-let S={order:[],label:'',statKey:'',exam:false};
+let S={order:[],i:0,label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -190,7 +202,7 @@ if(!ANS||typeof ANS!=='object'){
 let WRONG=readJSON(KEY+'-wrong',[]);if(!Array.isArray(WRONG))WRONG=[];
 let FLAGS=readJSON(KEY+'-flags',[]);if(!Array.isArray(FLAGS))FLAGS=[];
 let RES=readJSON(KEY+'-res',{});if(!RES||typeof RES!=='object')RES={};
-let SUBMITTED=false;
+let SUBMITTED=false,CUR=null;
 function saveAns(){try{localStorage.setItem(KEY+'-ans',JSON.stringify(ANS));}catch(e){}}
 function saveWrong(){try{localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}catch(e){}}
 function saveFlags(){try{localStorage.setItem(KEY+'-flags',JSON.stringify(FLAGS));}catch(e){}}
@@ -201,43 +213,45 @@ function startTimer(){stopTimer();t0=Date.now();const el=$('timer');if(!el)retur
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=$('timer');if(el)el.classList.add('hidden');}
 
 function isFlagged(qi){return FLAGS.indexOf(qi)>=0;}
-function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);renderModes();}
+function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();paint();renderModes();}
 function flagCount(){return FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length).length;}
 
 function stats(){let done=0,right=0,marks=0,tot=0;S.order.forEach(qi=>{const it=DATA.items[qi];tot+=mkOf(it);const a=ANS[qi];if(a&&typeof a.picked==='number'){done++;if(a.picked===it.a){right++;marks+=mkOf(it);}}});return {done:done,right:right,marks:marks,tot:tot};}
 function updateBar(){const s=stats();const pct=s.done?Math.round(s.right/s.done*100):0;
-  const el=$('pos');if(el)el.textContent=s.done+' / '+S.order.length;
-  const sc=$('qscore');if(sc)sc.textContent=(MODE==='exam'&&!SUBMITTED)?(s.done?'محلول':'لسه')+' '+s.done:(s.done?(s.right+' صح · '+pct+'%'):'لسه مبدأتش');
+  const el=$('pos');if(el)el.textContent=(S.i+1)+' / '+S.order.length;
+  const sc=$('qscore');if(sc)sc.textContent=(MODE==='exam'&&!SUBMITTED)?('محلول '+s.done):(s.done?(s.right+' صح · '+pct+'%'):'لسه مبدأتش');
 }
 
 function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
+const ARNAME={"Nephrotic syndrome":"المتلازمة الكلائية","Glomerulonephritis":"التهاب الكلى","Hemostasis & ITP":"التخثر ونقص الصفائح المناعي","Urinary tract infection":"عدوى المسالك البولية","Nosocomial infection":"العدوى المكتسبة في المستشفى","The newborn":"المولود الجديد","Resuscitation of the newborn":"إنعاش المولود"};
 function renderTopics(){
   const el=$('topics');if(!el)return;
   el.innerHTML=(DATA.topics||[]).map((t,i)=>`
     <button class="lec" onclick="startTopic(${i})">
       <span class="no">${i+1}</span>
-      <span class="t"><b>${esc(t.en)}</b><small>${esc(t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${esc(ARNAME[t.en]||t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
       <span class="c">${t.n}</span>
     </button>`).join('');
 }
-function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
-const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
 function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
   el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
-function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic||x.t.indexOf(topic+' ')===0).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
-function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
+function startAll(){view(DATA.items.map((x,i)=>i),'الامتحان الشامل','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
 function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
-  if(m==='flagged'){startFlagged();}else{startAll();}
+  if(m==='flagged'){startFlagged();}
+  else if(CUR){view(CUR.order,CUR.label,CUR.statKey,CUR.exam);}
+  else {startAll();}
   renderModes();
 }
 
-function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();location.href='index.html';}
+function view(order,label,statKey,exam){CUR={order:order,label:label,statKey:statKey,exam:!!exam};S={order:order,i:0,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
+function home(){stopTimer();const hm=$('home');if(hm){$('quiz').classList.add('hide');hm.classList.remove('hide');renderTopics();window.scrollTo(0,0);}else{location.href='index.html';}}
+function renderQuiz(){const hm=$('home');if(hm)hm.classList.add('hide');$('quiz').classList.remove('hide');$('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';$('arbtn').setAttribute('aria-pressed',arOn?'true':'false');paint();if(S.exam&&MODE==='exam')startTimer();else stopTimer();window.scrollTo(0,0);}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -266,7 +280,7 @@ function cardHTML(qi){
       '<div class="beat"><b>الإجابة الصحيحة:</b> <span class="ansbox" dir="ltr">'+letters[it.a]+' · '+esc(it.o[it.a])+'</span></div>'+
       '<div class="beat"><b>الكلمة اللي بتدلك:</b> '+((it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال')+'</div>'+
       '<div class="beat"><b>ليه دي صح:</b> '+esc(it.wh)+'</div>'+
-      '<div class="beat"><b>في محاضرة:</b> '+esc(((DATA.topics||[]).find(t=>t.en===it.t)||{}).ar||it.t)+'</div>'+
+      '<div class="beat"><b>في محاضرة:</b> '+esc((DATA.topics.find(t=>t.en===it.t||it.t.indexOf(t.en+' ')===0)||{}).ar||it.t)+'</div>'+
       '<div class="beat"><b>كتاب طب الأطفال:</b> '+(it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب'))+'</div>'+
     '</div>'):'';
   return '<div class="qcard card" id="qc-'+qi+'">'+
@@ -277,43 +291,19 @@ function cardHTML(qi){
     '<div class="opts">'+opts+'</div>'+fb+exp+'</div>';
 }
 
-function renderQuiz(){
-  $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
-  $('qlist').innerHTML=S.order.map(cardHTML).join('');
-  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
-  updateBar();renderSummary();
-  if(S.exam&&MODE==='exam'&&!SUBMITTED)startTimer();else stopTimer();
-  window.scrollTo(0,0);
+function paint(){
+  const qi=S.order[S.i];
+  if(qi===undefined){finishView();return;}
+  $('qlist').innerHTML=cardHTML(qi);
+  $('summary').innerHTML='';
+  $('navrow').classList.remove('hide');
+  $('prev').disabled=(S.i===0);
+  $('next').textContent=(S.i===S.order.length-1)?'خلّص · Finish':'Next ›';
+  updateBar();
 }
-function renderSummary(){
-  const el=$('summary');if(!el)return;
-  const s=stats();
-  let html='';
-  if(MODE==='exam'&&!SUBMITTED){
-    html='<div class="card" style="text-align:center"><div style="font-weight:700;font-size:18px">'+s.done+' / '+S.order.length+' محلول</div>'+
-      '<div style="color:var(--muted);font-size:13.5px;margin-top:4px">الدرجة مش بتظهر غير لما تسلّم</div>'+
-      '<button class="btn primary" style="margin-top:12px" onclick="submitExam()">سلّم الامتحان</button></div>';
-  } else {
-    const pct=s.done?Math.round(s.right/s.done*100):0;
-    const un=S.order.length-s.done;
-    html='<div class="card res" style="text-align:center">'+
-      '<div class="big">'+pct+'%</div>'+
-      '<div class="lbl">'+s.marks+' / '+s.tot+' درجة · '+s.right+' / '+S.order.length+' صح · '+(S.order.length-s.right)+' غلط'+(un?' · '+un+' متحلّش':'')+'</div>'+
-      '<div class="row" style="justify-content:center;margin-top:14px">'+
-      '<button class="btn" onclick="redoWrong()">أعد الغلط · Redo wrong</button>'+
-      '<button class="btn ghost" onclick="restart()">Restart</button>'+
-      '<button class="btn ghost" onclick="home()">Home</button></div></div>';
-    const wrongs=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
-    if(wrongs.length){
-      html+='<div class="card"><div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها</div>'+
-        wrongs.map(qi=>{const it=DATA.items[qi];const a=ANS[qi]||{};
-          const you=(typeof a.picked==='number')?esc(it.o[a.picked]):'متحلّش';
-          return '<div class="wrongitem"><b>Q'+it.n+'</b> · '+esc(it.t)+' · ص. '+(it.bp||'—')+
-            '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
-            '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
-    }
-  }
-  el.innerHTML=html;
+function go(d){
+  if(d>0&&S.i===S.order.length-1){finishView();return;}
+  S.i=Math.max(0,Math.min(S.order.length-1,S.i+d));paint();window.scrollTo(0,0);
 }
 function pick(qi,oi){
   if(MODE!=='study'&&MODE!=='exam')return;
@@ -324,30 +314,51 @@ function pick(qi,oi){
   else if(WRONG.indexOf(qi)<0){WRONG.push(qi);}
   saveWrong();
   const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);
-  updateBar();renderSummary();
+  updateBar();
 }
-function submitExam(){
-  SUBMITTED=true;stopTimer();
+function finishView(){
+  stopTimer();SUBMITTED=true;
   const s=stats();
   if(S.statKey){RES[S.statKey]={r:s.right,t:S.order.length,p:s.done?Math.round(s.right/s.done*100):0,w:S.order.length-s.right,ts:Date.now()};saveRes();}
-  renderQuiz();renderTopics();
-  const el=$('summary');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  $('qlist').innerHTML='';$('navrow').classList.add('hide');
+  const el=$('summary');
+  if(MODE==='reveal'||MODE==='flagged'){
+    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>';
+    window.scrollTo(0,0);return;
+  }
+  const pct=s.done?Math.round(s.right/s.done*100):0;
+  const un=S.order.length-s.done;
+  let html='<div class="card res" style="text-align:center">'+
+    '<div class="big">'+pct+'%</div>'+
+    '<div class="lbl">'+s.marks+' / '+s.tot+' درجة · '+s.right+' / '+S.order.length+' صح · '+(S.order.length-s.right)+' غلط'+(un?' · '+un+' متحلّش':'')+'</div>'+
+    '<div class="row" style="justify-content:center;margin-top:14px">'+
+    '<button class="btn" onclick="redoWrong()">أعد الغلط · Redo wrong</button>'+
+    '<button class="btn ghost" onclick="restart()">Restart</button>'+
+    '<button class="btn ghost" onclick="home()">Home</button></div></div>';
+  const wrongs=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
+  if(wrongs.length){
+    html+='<div class="card"><div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها</div>'+
+      wrongs.map(qi=>{const it=DATA.items[qi];const a=ANS[qi]||{};
+        const you=(typeof a.picked==='number')?esc(it.o[a.picked]):'متحلّش';
+        return '<div class="wrongitem"><b>Q'+it.n+'</b> · '+esc(it.t)+' · ص. '+(it.bp||'—')+
+          '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
+          '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
+  }
+  el.innerHTML=html;renderTopics();window.scrollTo(0,0);
 }
-function restart(){
-  S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});
-  saveAns();saveWrong();SUBMITTED=false;renderQuiz();
-}
+function restart(){S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();SUBMITTED=false;S.i=0;renderQuiz();}
 function redoWrong(){
   const w=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
   if(!w.length){alert('مفيش غلط 🎉');return;}
   w.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();
-  SUBMITTED=false;
-  view(w,'أعد الغلط','redo',false);
+  SUBMITTED=false;view(w,'أعد الغلط','redo',false);
 }
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderModes();startAll();
+
+renderTopics();renderModes();
+if(document.getElementById('home')){home();}else{startAll();}
 </script>
 </body>
 </html>

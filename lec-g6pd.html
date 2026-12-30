@@ -139,6 +139,14 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 #summary .lbl{color:var(--muted);font-size:14px;margin-top:4px}
 #summary .wrongitem{border-top:1px dashed var(--line);padding:10px 0}
 #summary .wlhead{font-weight:700;margin-bottom:6px}
+.moderow{display:flex;gap:6px;margin:2px 0 12px;flex-wrap:wrap}
+.modchip{flex:1 1 0;min-width:70px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px;font:inherit;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer}
+.modchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#summary .big{font-size:44px;font-weight:800;letter-spacing:-1px;color:var(--brand)}
+#summary .lbl{color:var(--muted);font-size:14px;margin-top:4px}
+#summary .wrongitem{border-top:1px dashed var(--line);padding:10px 0}
+#summary .wlhead{font-weight:700;margin-bottom:6px}
+#qlist .qtext{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -149,7 +157,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 
   <section id="quiz">
     <div class="bar">
-      <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <button class="iconbtn" onclick="home()" title="رجوع" aria-label="رجوع">←</button>
       <span class="meta" id="qmeta"></span>
       <div class="spacer"></div>
       <span class="timer hidden" id="timer">0:00</span>
@@ -159,6 +167,10 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
     </div>
     <div class="moderow" id="moderow"></div>
     <div id="qlist"></div>
+    <div class="row" id="navrow" style="justify-content:space-between;margin:0 0 16px">
+      <button class="btn ghost" id="prev" onclick="go(-1)">‹ السابق</button>
+      <button class="btn" id="next" onclick="go(1)">Next ›</button>
+    </div>
     <div id="summary"></div>
     <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
@@ -167,7 +179,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 <script>
 const DATA = {"items":[{"t":"Anemia & hemolysis","n":1,"q":"The consumption of fava beans must be avoided in………","qa":"أكل الفول (الفافا) لازم يتجنب في أنهي مرض؟","o":["Iron deficiency anemia","Thalassemia","Hereditary Spherocytosis","(G6PD) Deficiency"],"a":3,"k":"fava","wh":"الكتاب: في نقص G6PD لازم نتجنب الفول والأدوية اللي بتكسر الدم (ص 11).","wm":"فول = G6PD.","bp":"11","cw":"fava beans"},{"t":"Anemia & hemolysis","n":2,"q":"The most common chronic hemolytic anemia in Egypt is G6PD Deficiency (Favism).","qa":"صح أم خطأ: The most common chronic hemolytic anemia in Egypt is G6PD Deficiency (Favism).","o":["True","False"],"a":1,"k":"The","wh":"الكتاب مش بيقول كده؛ بيقول التلاسيميا هي أشهر اضطراب جيني عالميًا (ص 8). فهو معتمد على معلومة من بره الكتاب.","wm":"الكتاب: تلاسيميا أشهر جيني.","bp":"8","tf":true,"cw":"most common chronic hemolytic anemia in Egypt"},{"t":"G6PD deficiency — presentation","n":3,"q":"G6PD deficiency is inherited as:","qa":"نقص G6PD وراثته إزاي؟","o":["Autosomal dominant","Autosomal recessive","X-linked recessive","Y-linked"],"a":2,"k":"inherited","wh":"الكتاب: X-linked recessive (ص 10).","wm":"X-linked: الولاد بياخدوه.","bp":"10","cw":"inherited as"},{"t":"G6PD deficiency — presentation","n":4,"q":"The typical presentation of G6PD deficiency in the newborn is:","qa":"ظهور نقص G6PD في المولود بيبقى إيه؟","o":["Respiratory distress","Neonatal hyperbilirubinemia","Hypoglycemia","Bleeding"],"a":1,"k":"presentation","wh":"الكتاب: صفراء في فترة الولادة (ص 10).","wm":"صفراء مولود.","bp":"10","cw":"in the newborn"},{"t":"G6PD deficiency — presentation","n":5,"q":"Hemolysis in G6PD deficiency is typically triggered by:","qa":"تكسير الدم في نقص G6PD بيتحفز بإيه؟","o":["Cold exposure only","Infection or oxidant drugs or fava beans","Iron therapy","Vitamin D deficiency"],"a":1,"k":"triggered","wh":"الكتاب: عدوى أو أدوية مؤكسدة أو فول (ص 10).","wm":"عدوى/دوا مؤكسد/فول.","bp":"10","cw":"triggered by"},{"t":"G6PD deficiency — presentation","n":6,"q":"Which of the following is a sign of hemolysis in G6PD deficiency?","qa":"أي واحد من دول علامة على تكسير الدم في نقص G6PD؟","o":["Pallor, jaundice and hemoglobinuria","Bradycardia and hypertension","Polyuria and weight gain","Joint swelling"],"a":0,"k":"sign","wh":"الكتاب: شحوب وصفراء وهيموجلوبين في البول، وأحيانًا هبوط في الدورة (ص 10).","wm":"شحوب + صفراء + بول غامق.","bp":"10","cw":"sign of hemolysis"},{"t":"G6PD deficiency — presentation","n":7,"q":"Hemoglobinuria in a child with G6PD deficiency indicates:","qa":"وجود هيموجلوبين في البول في طفل عنده نقص G6PD بيدل على إيه؟","o":["Renal failure","Intravascular hemolysis","Urinary infection","Dehydration"],"a":1,"k":"Hemoglobinuria","wh":"الكتاب: الهيموجلوبين في البول من علامات نوبات التكسير (ص 10).","wm":"بول غامق = تكسير.","bp":"10","cw":"Hemoglobinuria"},{"t":"G6PD deficiency — presentation","n":8,"q":"The diagnosis of G6PD deficiency is confirmed by:","qa":"تشخيص نقص G6PD بيتأكد بإيه؟","o":["Bone marrow examination","Reduced levels of G6PD in erythrocytes","Elevated HbA2","Prolonged PT"],"a":1,"k":"confirmed","wh":"الكتاب: نقص مستوى الإنزيم في الكرات الحمراء (ص 10).","wm":"الإنزيم نفسه ناقص في الكرات.","bp":"10","cw":"confirmed by"},{"t":"G6PD deficiency — presentation","n":9,"q":"Compared with thalassemia, G6PD hemolysis is described in the book as:","qa":"بالمقارنة بالتلاسيميا، تكسير الدم في G6PD موصوف في الكتاب إزاي؟","o":["Continuous and chronic","Sporadic and related to triggers","Present from birth only","Never symptomatic"],"a":1,"k":"Compared","wh":"الكتاب: تكسير متقطع (sporadic) مرتبط بعدوى أو دوا أو فول (ص 10).","wm":"متقطع مش مستمر.","bp":"10","cw":"Compared with thalassemia"},{"t":"G6PD deficiency — presentation","n":10,"q":"Which drug history matters most in a child with G6PD deficiency?","qa":"أنهي تاريخ دوائي أهم في طفل عنده نقص G6PD؟","o":["Antibiotics only","Drugs known to be associated with hemolysis","Antipyretics only","Iron supplements"],"a":1,"k":"history","wh":"الكتاب: أخطر حاجة تجنب الأدوية اللي بتكسر الدم (ص 11).","wm":"اسأل عن الأدوية اللي بتكسر.","bp":"11","cw":"drug history"},{"t":"G6PD deficiency — presentation","n":11,"q":"A child with G6PD deficiency and severe pallor with cardiovascular compromise may need:","qa":"طفل عنده نقص G6PD وشحوب شديد مع تأثر الدورة الدموية ممكن يحتاج إيه؟","o":["Oral iron","Red cell transfusion","Platelet transfusion","Splenectomy"],"a":1,"k":"transfusion","wh":"الكتاب: نقل كرات حمراء قد ينقذ الحياة لو فيه تأثر للدورة (ص 11).","wm":"شحوب شديد = نقل دم.","bp":"11","cw":"cardiovascular compromise"},{"t":"G6PD deficiency — presentation","n":12,"q":"Most episodes of hemolysis in G6PD deficiency are:","qa":"معظم نوبات التكسير في نقص G6PD بتبقى إيه؟","o":["Fatal without dialysis","Self-limiting","Require splenectomy","Permanent"],"a":1,"k":"episodes","wh":"الكتاب: معظم النوبات بتروح لوحدها (ص 11).","wm":"بتعدي لوحدها.","bp":"11","cw":"Most episodes"},{"t":"G6PD deficiency — treatment","n":13,"q":"The most important treatment issue in G6PD deficiency is:","qa":"أهم حاجة في علاج نقص G6PD إيه؟","o":["Giving iron regularly","Avoiding drugs associated with hemolysis","Giving vitamin K monthly","Restricting fluids"],"a":1,"k":"treatment","wh":"الكتاب: تجنب الأدوية اللي بتكسر الدم (ص 11).","wm":"تجنب الدوا.","bp":"11","cw":"most important treatment issue"},{"t":"G6PD deficiency — treatment","n":14,"q":"Which food must be avoided in G6PD deficiency?","qa":"أنهي أكل لازم يتجنب في نقص G6PD؟","o":["Fava beans","Bananas","Rice","Yogurt"],"a":0,"k":"avoided","wh":"الكتاب: الفول لازم يتجنب (ص 11).","wm":"الفول ممنوع.","bp":"11","cw":"must be avoided"},{"t":"G6PD deficiency — treatment","n":15,"q":"A neonate with G6PD deficiency and jaundice should be managed with attention to:","qa":"مولود عنده نقص G6PD وصفراء لازم نتابع فيه إيه؟","o":["Bleeding time","Bilirubin level and need for phototherapy","Blood pressure only","Weight gain only"],"a":1,"k":"neonate","wh":"الكتاب: الصفراء من أشهر مظاهر المرض في المولود (ص 10)، وعلاج الصفراء في الكتاب فوتوثيرابي وIVIG وتبديل دم (ص 23).","wm":"تابع البيليروبين.","bp":"10","cw":"should be managed with attention to"},{"t":"G6PD deficiency — treatment","n":16,"q":"G6PD deficiency protects against which infection?","qa":"نقص G6PD بيدي حماية ضد أنهي عدوى؟","o":["Tuberculosis","Malaria","Measles","Hepatitis"],"a":1,"k":"protects","wh":"المعلومة دي مش في الكتاب؛ الكتاب بيتكلم بس عن الوراثة والأعراض والعلاج. دي معلومة عامة معروفة ومش مطلوبة منه.","wm":"حماية من الملاريا (معلومة عامة).","bp":"—","cw":"protects against"},{"t":"G6PD deficiency — treatment","n":17,"q":"True or false: G6PD deficiency is an X-linked recessive disorder.","qa":"صح أم خطأ: نقص G6PD مرض متنحي مرتبط بالكروموسوم X.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب بيقولها في أول سطر (ص 10).","wm":"X-linked recessive.","bp":"10","cw":"X-linked recessive"},{"t":"G6PD deficiency — treatment","n":18,"q":"True or false: fava bean ingestion can precipitate hemolysis in G6PD deficiency.","qa":"صح أم خطأ: أكل الفول ممكن يعمل نوبة تكسير في نقص G6PD.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: الفول من محفزات التكسير (ص 10).","wm":"الفول محفز.","bp":"10","cw":"fava bean ingestion"},{"t":"G6PD deficiency — treatment","n":19,"q":"True or false: most hemolytic episodes in G6PD deficiency need splenectomy.","qa":"صح أم خطأ: معظم نوبات التكسير في نقص G6PD محتاجة استئصال طحال.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: معظمها بتروح لوحدها، ومفيش ذكر لاستئصال الطحال (ص 11).","wm":"مفيش طحال في G6PD.","bp":"11","cw":"need splenectomy"},{"t":"G6PD deficiency — treatment","n":20,"q":"True or false: the diagnosis of G6PD deficiency depends on bone marrow examination.","qa":"صح أم خطأ: تشخيص نقص G6PD بيعتمد على فحص نخاع العظم.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: التشخيص بنقص الإنزيم في الكرات نفسها (ص 10).","wm":"الإنزيم مش النخاع.","bp":"10","cw":"bone marrow examination"},{"q":"G6PD deficiency mainly affects:","qa":"نقص إنزيم G6PD بيصيب مين أكتر؟","o":["Males","Females only","Both sexes equally","Only newborns"],"a":0,"k":"males","wh":"الكتاب (ص 10): الوراثة متنحية مرتبطة بالكروموسوم X، فالذكور هم اللي بيتأثروا.","wm":"X-linked = ذكور.","bp":"10","t":"Anemia & hemolysis","n":21,"cw":"mainly affects"},{"q":"Neonatal jaundice in a baby with G6PD deficiency is due to:","qa":"الصفراء في المولود اللي عنده نقص G6PD سببها إيه؟","o":["Hemolysis of red cells","Biliary atresia","Breast milk","Galactosemia"],"a":0,"k":"jaundice","wh":"الكتاب (ص 10): الصفراء في حديثي الولادة من صور المرض، ومصدرها التكسر.","wm":"صفراء من التكسر.","bp":"10","t":"Anemia & hemolysis","n":22,"cw":"due to"},{"q":"A child with G6PD deficiency develops pallor, jaundice and dark urine after eating fava beans. This is:","qa":"طفل عنده نقص G6PD جاله شحوب وصفراء وبول غامق بعد ما أكل فول. ده إيه؟","o":["An acute hemolytic episode","Acute glomerulonephritis","Nephrotic syndrome","Biliary atresia"],"a":0,"k":"fava","wh":"الكتاب (ص 10): الفول من المحفزات، والنوبة بتيجي بشحوب وصفراء وهيموجلوبين في البول.","wm":"فول = نوبة تكسر.","bp":"10","t":"Anemia & hemolysis","n":23,"cw":"dark urine"},{"q":"Which of the following is NOT a recognised trigger of hemolysis in G6PD deficiency?","qa":"إيه اللي مش من محفزات التكسر في نقص G6PD؟","o":["Breast milk","Infection","Oxidant drugs","Fava beans"],"a":0,"k":"trigger","wh":"الكتاب (ص 10): المحفزات: العدوى، الأدوية المؤكسدة، والفول. لبن الأم مش منهم.","wm":"عدوى + دوا + فول بس.","bp":"10","t":"Anemia & hemolysis","n":24,"cw":"NOT a recognised trigger"},{"q":"A newborn with G6PD deficiency and severe jaundice is at particular risk of:","qa":"المولود اللي عنده نقص G6PD وصفراء شديدة معرض بشكل خاص لإيه؟","o":["Kernicterus","Renal failure","Heart failure","Hypoglycemia"],"a":0,"k":"kernicterus","wh":"الكتاب (ص 20–23): البيليروبين غير المقترن سام للمخ في المستويات العالية، والصفراء الشديدة ممكن توصل لليرقان النووي.","wm":"صفراء شديدة = خطر يرقان نووي.","bp":"20","t":"Anemia & hemolysis","n":25,"cw":"particular risk of"},{"q":"True or false: G6PD deficiency is inherited as an X-linked recessive trait.","qa":"نقص G6PD بيتورث صفة متنحية مرتبطة بالكروموسوم X — صح ولا غلط؟","o":["True","False"],"a":0,"k":"inherited","wh":"الكتاب (ص 10): وراثة متنحية مرتبطة بـ X.","wm":"X-linked.","bp":"10","t":"Anemia & hemolysis","n":26,"cw":"X-linked recessive trait"},{"q":"True or false: fava beans, oxidant drugs and infection can all trigger hemolysis in G6PD deficiency.","qa":"الفول والأدوية المؤكسدة والعدوى كلها بتحفز التكسر في نقص G6PD — صح ولا غلط؟","o":["True","False"],"a":0,"k":"triggered","wh":"الكتاب (ص 10): المحفزات هي العدوى والأدوية المؤكسدة والفول.","wm":"فول + دوا + عدوى.","bp":"10","t":"Anemia & hemolysis","n":27,"cw":"oxidant drugs and infection"},{"q":"True or false: hemoglobinuria in G6PD deficiency indicates intravascular hemolysis.","qa":"وجود هيموجلوبين في البول في نقص G6PD معناه تكسر داخل الأوعية — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Hemoglobinuria","wh":"الكتاب (ص 10): الهيموجلوبينوريا علامة تكسر داخل الأوعية.","wm":"هيموجلوبين في البول = داخل الأوعية.","bp":"10","t":"Anemia & hemolysis","n":28,"cw":"intravascular hemolysis"},{"q":"True or false: most hemolytic episodes in G6PD deficiency are severe and never self-limiting.","qa":"أغلب نوبات التكسر في نقص G6PD شديدة ومش بتروح لوحدها أبدًا — صح ولا غلط؟","o":["True","False"],"a":1,"k":"Self-limiting","wh":"الكتاب (ص 11): أغلب النوبات بتروح لوحدها (self-limiting).","wm":"أغلبها بتروح لوحدها.","bp":"11","t":"Anemia & hemolysis","n":29,"cw":"never self-limiting"},{"q":"True or false: a neonate with G6PD deficiency and jaundice is managed according to the bilirubin level and the need for phototherapy.","qa":"المولود اللي عنده نقص G6PD وصفراء بيتعامل حسب نسبة البيليروبين والحاجة للعلاج الضوئي — صح ولا غلط؟","o":["True","False"],"a":0,"k":"phototherapy","wh":"الكتاب (ص 10): المتابعة على البيليروبين والعلاج الضوئي.","wm":"حسب البيليروبين.","bp":"10","t":"Anemia & hemolysis","n":30,"cw":"bilirubin level"}],"topics":[{"en":"Anemia & hemolysis","ar":"Anemia & hemolysis","n":12},{"en":"G6PD deficiency — presentation","ar":"G6PD deficiency — presentation","n":10},{"en":"G6PD deficiency — treatment","ar":"G6PD deficiency — treatment","n":8}],"pairs":[],"exam":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]};
 const KEY='amour-med-lec-g6pd-v6';
-let S={order:[],label:'',statKey:'',exam:false};
+let S={order:[],i:0,label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -190,7 +202,7 @@ if(!ANS||typeof ANS!=='object'){
 let WRONG=readJSON(KEY+'-wrong',[]);if(!Array.isArray(WRONG))WRONG=[];
 let FLAGS=readJSON(KEY+'-flags',[]);if(!Array.isArray(FLAGS))FLAGS=[];
 let RES=readJSON(KEY+'-res',{});if(!RES||typeof RES!=='object')RES={};
-let SUBMITTED=false;
+let SUBMITTED=false,CUR=null;
 function saveAns(){try{localStorage.setItem(KEY+'-ans',JSON.stringify(ANS));}catch(e){}}
 function saveWrong(){try{localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}catch(e){}}
 function saveFlags(){try{localStorage.setItem(KEY+'-flags',JSON.stringify(FLAGS));}catch(e){}}
@@ -201,43 +213,45 @@ function startTimer(){stopTimer();t0=Date.now();const el=$('timer');if(!el)retur
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=$('timer');if(el)el.classList.add('hidden');}
 
 function isFlagged(qi){return FLAGS.indexOf(qi)>=0;}
-function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);renderModes();}
+function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();paint();renderModes();}
 function flagCount(){return FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length).length;}
 
 function stats(){let done=0,right=0,marks=0,tot=0;S.order.forEach(qi=>{const it=DATA.items[qi];tot+=mkOf(it);const a=ANS[qi];if(a&&typeof a.picked==='number'){done++;if(a.picked===it.a){right++;marks+=mkOf(it);}}});return {done:done,right:right,marks:marks,tot:tot};}
 function updateBar(){const s=stats();const pct=s.done?Math.round(s.right/s.done*100):0;
-  const el=$('pos');if(el)el.textContent=s.done+' / '+S.order.length;
-  const sc=$('qscore');if(sc)sc.textContent=(MODE==='exam'&&!SUBMITTED)?(s.done?'محلول':'لسه')+' '+s.done:(s.done?(s.right+' صح · '+pct+'%'):'لسه مبدأتش');
+  const el=$('pos');if(el)el.textContent=(S.i+1)+' / '+S.order.length;
+  const sc=$('qscore');if(sc)sc.textContent=(MODE==='exam'&&!SUBMITTED)?('محلول '+s.done):(s.done?(s.right+' صح · '+pct+'%'):'لسه مبدأتش');
 }
 
 function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
+const ARNAME={"Nephrotic syndrome":"المتلازمة الكلائية","Glomerulonephritis":"التهاب الكلى","Hemostasis & ITP":"التخثر ونقص الصفائح المناعي","Urinary tract infection":"عدوى المسالك البولية","Nosocomial infection":"العدوى المكتسبة في المستشفى","The newborn":"المولود الجديد","Resuscitation of the newborn":"إنعاش المولود"};
 function renderTopics(){
   const el=$('topics');if(!el)return;
   el.innerHTML=(DATA.topics||[]).map((t,i)=>`
     <button class="lec" onclick="startTopic(${i})">
       <span class="no">${i+1}</span>
-      <span class="t"><b>${esc(t.en)}</b><small>${esc(t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${esc(ARNAME[t.en]||t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
       <span class="c">${t.n}</span>
     </button>`).join('');
 }
-function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
-const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
 function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
   el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
-function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic||x.t.indexOf(topic+' ')===0).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
 function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
 function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
-  if(m==='flagged'){startFlagged();}else{startAll();}
+  if(m==='flagged'){startFlagged();}
+  else if(CUR){view(CUR.order,CUR.label,CUR.statKey,CUR.exam);}
+  else {startAll();}
   renderModes();
 }
 
-function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();location.href='index.html';}
+function view(order,label,statKey,exam){CUR={order:order,label:label,statKey:statKey,exam:!!exam};S={order:order,i:0,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
+function home(){stopTimer();const hm=$('home');if(hm){$('quiz').classList.add('hide');hm.classList.remove('hide');renderTopics();window.scrollTo(0,0);}else{location.href='index.html';}}
+function renderQuiz(){const hm=$('home');if(hm)hm.classList.add('hide');$('quiz').classList.remove('hide');$('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';$('arbtn').setAttribute('aria-pressed',arOn?'true':'false');paint();if(S.exam&&MODE==='exam')startTimer();else stopTimer();window.scrollTo(0,0);}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -266,7 +280,7 @@ function cardHTML(qi){
       '<div class="beat"><b>الإجابة الصحيحة:</b> <span class="ansbox" dir="ltr">'+letters[it.a]+' · '+esc(it.o[it.a])+'</span></div>'+
       '<div class="beat"><b>الكلمة اللي بتدلك:</b> '+((it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال')+'</div>'+
       '<div class="beat"><b>ليه دي صح:</b> '+esc(it.wh)+'</div>'+
-      '<div class="beat"><b>في محاضرة:</b> '+esc(((DATA.topics||[]).find(t=>t.en===it.t)||{}).ar||it.t)+'</div>'+
+      '<div class="beat"><b>في محاضرة:</b> '+esc((DATA.topics.find(t=>t.en===it.t||it.t.indexOf(t.en+' ')===0)||{}).ar||it.t)+'</div>'+
       '<div class="beat"><b>كتاب طب الأطفال:</b> '+(it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب'))+'</div>'+
     '</div>'):'';
   return '<div class="qcard card" id="qc-'+qi+'">'+
@@ -277,43 +291,19 @@ function cardHTML(qi){
     '<div class="opts">'+opts+'</div>'+fb+exp+'</div>';
 }
 
-function renderQuiz(){
-  $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
-  $('qlist').innerHTML=S.order.map(cardHTML).join('');
-  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
-  updateBar();renderSummary();
-  if(S.exam&&MODE==='exam'&&!SUBMITTED)startTimer();else stopTimer();
-  window.scrollTo(0,0);
+function paint(){
+  const qi=S.order[S.i];
+  if(qi===undefined){finishView();return;}
+  $('qlist').innerHTML=cardHTML(qi);
+  $('summary').innerHTML='';
+  $('navrow').classList.remove('hide');
+  $('prev').disabled=(S.i===0);
+  $('next').textContent=(S.i===S.order.length-1)?'خلّص · Finish':'Next ›';
+  updateBar();
 }
-function renderSummary(){
-  const el=$('summary');if(!el)return;
-  const s=stats();
-  let html='';
-  if(MODE==='exam'&&!SUBMITTED){
-    html='<div class="card" style="text-align:center"><div style="font-weight:700;font-size:18px">'+s.done+' / '+S.order.length+' محلول</div>'+
-      '<div style="color:var(--muted);font-size:13.5px;margin-top:4px">الدرجة مش بتظهر غير لما تسلّم</div>'+
-      '<button class="btn primary" style="margin-top:12px" onclick="submitExam()">سلّم الامتحان</button></div>';
-  } else {
-    const pct=s.done?Math.round(s.right/s.done*100):0;
-    const un=S.order.length-s.done;
-    html='<div class="card res" style="text-align:center">'+
-      '<div class="big">'+pct+'%</div>'+
-      '<div class="lbl">'+s.marks+' / '+s.tot+' درجة · '+s.right+' / '+S.order.length+' صح · '+(S.order.length-s.right)+' غلط'+(un?' · '+un+' متحلّش':'')+'</div>'+
-      '<div class="row" style="justify-content:center;margin-top:14px">'+
-      '<button class="btn" onclick="redoWrong()">أعد الغلط · Redo wrong</button>'+
-      '<button class="btn ghost" onclick="restart()">Restart</button>'+
-      '<button class="btn ghost" onclick="home()">Home</button></div></div>';
-    const wrongs=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
-    if(wrongs.length){
-      html+='<div class="card"><div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها</div>'+
-        wrongs.map(qi=>{const it=DATA.items[qi];const a=ANS[qi]||{};
-          const you=(typeof a.picked==='number')?esc(it.o[a.picked]):'متحلّش';
-          return '<div class="wrongitem"><b>Q'+it.n+'</b> · '+esc(it.t)+' · ص. '+(it.bp||'—')+
-            '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
-            '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
-    }
-  }
-  el.innerHTML=html;
+function go(d){
+  if(d>0&&S.i===S.order.length-1){finishView();return;}
+  S.i=Math.max(0,Math.min(S.order.length-1,S.i+d));paint();window.scrollTo(0,0);
 }
 function pick(qi,oi){
   if(MODE!=='study'&&MODE!=='exam')return;
@@ -324,30 +314,51 @@ function pick(qi,oi){
   else if(WRONG.indexOf(qi)<0){WRONG.push(qi);}
   saveWrong();
   const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);
-  updateBar();renderSummary();
+  updateBar();
 }
-function submitExam(){
-  SUBMITTED=true;stopTimer();
+function finishView(){
+  stopTimer();SUBMITTED=true;
   const s=stats();
   if(S.statKey){RES[S.statKey]={r:s.right,t:S.order.length,p:s.done?Math.round(s.right/s.done*100):0,w:S.order.length-s.right,ts:Date.now()};saveRes();}
-  renderQuiz();renderTopics();
-  const el=$('summary');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  $('qlist').innerHTML='';$('navrow').classList.add('hide');
+  const el=$('summary');
+  if(MODE==='reveal'||MODE==='flagged'){
+    el.innerHTML='<div class="card res" style="text-align:center"><div class="big">تم</div><div class="lbl">'+S.order.length+' سؤال</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="home()">Home</button></div></div>';
+    window.scrollTo(0,0);return;
+  }
+  const pct=s.done?Math.round(s.right/s.done*100):0;
+  const un=S.order.length-s.done;
+  let html='<div class="card res" style="text-align:center">'+
+    '<div class="big">'+pct+'%</div>'+
+    '<div class="lbl">'+s.marks+' / '+s.tot+' درجة · '+s.right+' / '+S.order.length+' صح · '+(S.order.length-s.right)+' غلط'+(un?' · '+un+' متحلّش':'')+'</div>'+
+    '<div class="row" style="justify-content:center;margin-top:14px">'+
+    '<button class="btn" onclick="redoWrong()">أعد الغلط · Redo wrong</button>'+
+    '<button class="btn ghost" onclick="restart()">Restart</button>'+
+    '<button class="btn ghost" onclick="home()">Home</button></div></div>';
+  const wrongs=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
+  if(wrongs.length){
+    html+='<div class="card"><div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها</div>'+
+      wrongs.map(qi=>{const it=DATA.items[qi];const a=ANS[qi]||{};
+        const you=(typeof a.picked==='number')?esc(it.o[a.picked]):'متحلّش';
+        return '<div class="wrongitem"><b>Q'+it.n+'</b> · '+esc(it.t)+' · ص. '+(it.bp||'—')+
+          '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
+          '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
+  }
+  el.innerHTML=html;renderTopics();window.scrollTo(0,0);
 }
-function restart(){
-  S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});
-  saveAns();saveWrong();SUBMITTED=false;renderQuiz();
-}
+function restart(){S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();SUBMITTED=false;S.i=0;renderQuiz();}
 function redoWrong(){
   const w=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
   if(!w.length){alert('مفيش غلط 🎉');return;}
   w.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();
-  SUBMITTED=false;
-  view(w,'أعد الغلط','redo',false);
+  SUBMITTED=false;view(w,'أعد الغلط','redo',false);
 }
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderModes();startAll();
+
+renderTopics();renderModes();
+if(document.getElementById('home')){home();}else{startAll();}
 </script>
 </body>
 </html>
