@@ -169,8 +169,9 @@ loadTheme();
 </script>
 <script>
 (function(){try{
+var BANK={"key":"amour-bank-asmaa-v1","a":[1,0,1,2,0,1,0,2,1,0,0,1,3,2,2,0,3,0,2,2,0,1,2,1,3,0,2,1,1,2,1,2,0,0,2,1,2,0,1,2,1,2,2,1,2,3,2,2,2,1,1,0,2,1,0,1,0,0,1,1,1,0,0,0,1,0,1,1,1,0,1,0,0]};
 var LEC={"lec-anemia.html":{"key":"amour-med-lec-anemia-v6","a":[0,1,3,1,0,1,1,1,1,1,1,1,0,1,0,0,1,2,0,1,0,0,1,0,0,0,0,0,1,0]},"lec-cardiology.html":{"key":"amour-med-lec-cardiology-v7","a":[1,1,2,3,2,3,2,0,0,0,1,1,0,1,1,1,2,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,2,1,1,0,2,0,1,1,3,1,2,0,0,0,0]},"lec-g6pd.html":{"key":"amour-med-lec-g6pd-v6","a":[3,1,2,1,1,0,1,1,1,1,1,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,1,0]},"lec-gn.html":{"key":"amour-med-lec-gn-v8","a":[3,2,2,0,3,0,2,2,0,1,2,1,3,0,2,1]},"lec-hemophilia.html":{"key":"amour-med-lec-hemophilia-v6","a":[2,0,3,1,0,0,0,0,0,1,1,1,0,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,1,0]},"lec-hemostasis.html":{"key":"amour-med-lec-hemostasis-v8","a":[1,2,1,2,0]},"lec-jaundice.html":{"key":"amour-med-lec-jaundice-v6","a":[2,0,1,0,0,1,1,1,0,1,1,1,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]},"lec-nephrotic.html":{"key":"amour-med-lec-nephrotic-v8","a":[1,0,1,2,0,1,0,2,1,0,0,1]},"lec-newborn.html":{"key":"amour-med-lec-newborn-v8","a":[1,0,1,0,0,1,1,1,0,0]},"lec-nosocomial.html":{"key":"amour-med-lec-nosocomial-v8","a":[2,1,2,3,2,2,2,1,1,0,2]},"lec-resuscitation.html":{"key":"amour-med-lec-resuscitation-v8","a":[0,1,0,1,1,1,0,1,0,0]},"lec-thalassemia.html":{"key":"amour-med-lec-thalassemia-v6","a":[0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,0,0,0,0,0,0,0,1,0,0]},"lec-uti.html":{"key":"amour-med-lec-uti-v8","a":[0,2,1,2,0,1,2,1,2]}};
-function stat(f){var c=LEC[f];if(!c)return null;var A=null;try{A=JSON.parse(localStorage.getItem(c.key+'-ans')||'null');}catch(e){}if(!A)return null;
+function stat(f){var c=(f==='bank-asmaa.html')?BANK:LEC[f];if(!c)return null;var A=null;try{A=JSON.parse(localStorage.getItem(c.key+'-ans')||'null');}catch(e){}if(!A)return null;
 var done=0,right=0,wrong=0;Object.keys(A).forEach(function(k){var i=+k;if(!(i>=0&&i<c.a.length))return;var p=A[k]&&A[k].picked;if(typeof p!=='number')return;done++;if(p===c.a[i])right++;else wrong++;});
 return {done:done,right:right,wrong:wrong,total:c.a.length};}
 var links=document.querySelectorAll('a[href^="lec-"]');
@@ -184,6 +185,14 @@ for(var j=0;j<links.length;j++){
     d.textContent='نتيجتك: '+s.right+' صح من '+s.total+' · '+pct+'% · '+s.wrong+' غلط'+(s.done<s.total?' (حلّيت '+s.done+')':'');}
   left.appendChild(d);
 }
+var bk=document.querySelector('a[href="bank-asmaa.html"]');
+if(bk){var card=bk.querySelector('.card'),lft=card&&card.firstElementChild;
+  if(lft){var b=stat('bank-asmaa.html');var bd=document.createElement('div');
+    bd.style.cssText='font-size:12.5px;margin-top:4px';
+    if(!b||!b.done){bd.style.color='var(--muted)';bd.textContent='البنك كله: لسه مبدئتش';}
+    else{var bp=Math.round(b.right/b.total*100);bd.style.fontWeight='700';bd.style.color=bp>=70?'#1f6b45':'#a4322a';
+      bd.textContent='البنك كله: '+b.right+' صح من '+b.total+' · '+bp+'% · '+b.wrong+' غلط'+(b.done<b.total?' (حلّيت '+b.done+')':'');}
+    lft.appendChild(bd);}}
 }catch(e){}})();
 </script>
 </body></html>
