@@ -147,25 +147,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
   <header class="top"><div class="brand">Amour <span>Resuscitation of the newborn</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button><span style="display:inline-block;margin-inline-start:8px;padding:3px 10px;border-radius:999px;background:#efe7f7;color:#5b2f86;font-size:12.5px;font-weight:700;vertical-align:middle">محاضرات الدكتورة أسماء</span></header>
   <p class="sub" id="sub">Resuscitation of the newborn · طب أطفال</p>
 
-  <section id="home">
-    <div class="card" style="margin-bottom:14px">
-      <div style="font-weight:700;margin-bottom:2px" id="cardtitle">Resuscitation of the newborn — إنعاش المولود · 5 عنصر</div>
-      <div style="color:var(--muted);font-size:13.5px" id="cardsub">السلايدات الأول للدراسة، وبعدها أسئلة البنك، وبعدها الأسئلة المضافة، T/F وMCQ مخلوطين. الاختيارات بترتيبها (بصمجة). صفحة الكتاب مع كل إجابة.</div>
-    </div>
-    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
-    <h2 class="secthead">Choose a mode</h2>
-    <div id="modehome"></div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="startAll()">Start all · ابدأ الكل</button>
-      <button class="btn ghost" onclick="startExam()">شامل · 5</button>
-    </div>
-    <div id="resume"></div>
-    <h2 class="secthead">Choose a section</h2>
-    <div id="topics"></div>
-    <div id="pairs"></div>
-  </section>
-
-  <section id="quiz" class="hide">
+  <section id="quiz">
     <div class="bar">
       <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
       <span class="meta" id="qmeta"></span>
@@ -175,10 +157,12 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <span class="mid" id="qscore"></span>
       <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
     </div>
+    <div class="moderow" id="moderow"></div>
     <div id="qlist"></div>
     <div id="summary"></div>
     <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
+  </section>
   </div>
 <script>
 const DATA = {"items":[{"t":"Resuscitation — who needs it & preparation","n":1,"q":"True or false: Most newborn babies are vigorous, and only about 10% require some assistance.","qa":"صح أم خطأ: حوالي ١٠٪ بس من المواليد بيحتاجوا مساعدة عشان يبدأوا يتنفسوا.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: معظم المواليد نشيطين، و١٠٪ تقريبًا بيحتاجوا مساعدة (ص 50).","wm":"١٠٪ مساعدة.","bp":"49","cw":"about 10%"},{"t":"Resuscitation — who needs it & preparation","n":2,"q":"True or false: After delivery, pulmonary arterioles constrict and pulmonary blood flow decreases.","qa":"بعد الولادة الطبيعية القناة الشريانية بتعمل إيه؟","o":["True","False"],"a":1,"k":"ductus","wh":"الكتاب (ص 50): بعد الولادة الشرايين الرئوية بتتوسع والتدفق الرئوي بيزيد والأكسجين بيعلى والقناة بتتضيق.","wm":"القناة بتتضيق.","bp":"49","cw":"pulmonary arterioles constrict"},{"t":"Resuscitation — the steps","n":3,"q":"True or false: During airway clearance, suction should be performed in the nose before the mouth.","qa":"صح أم خطأ: الشفط بيكون من الأنف الأول وبعدين الفم.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: الفم الأول بعدين الأنف — M قبل N (ص 53).","wm":"بق قبل مناخير.","bp":"52","cw":"nose before the mouth"},{"t":"Resuscitation — the steps","n":4,"q":"True or false: If a newborn is apneic or has a heart rate below 100 beats per minute, positive-pressure ventilation should be provided.","qa":"مولود مش بيتنفس وضربات قلبه أقل من ١٠٠. الخطوة الجاية إيه؟","o":["True","False"],"a":0,"k":"apneic","wh":"انقطاع النفس أو نبض أقل من ١٠٠ = تهوية بضغط موجب (ص 53).","wm":"مش بيتنفس أو النبض تحت ١٠٠ = تهوية بالضغط.","bp":"52","cw":"below 100 beats"},{"t":"Resuscitation — who needs it & preparation","n":5,"q":"True or false: If the heart rate remains below 60 beats per minute despite adequate ventilation for 30 seconds, chest compressions should be started while continuing ventilation.","qa":"ضغط الصدر بيبدأ لما معدل القلب أقل من ٦٠ مع تهوية كافية — صح ولا غلط؟","o":["True","False"],"a":0,"k":"compressions","wh":"الكتاب (ص 53): أقل من ٦٠ رغم التهوية.","wm":"تحت ٦٠.","bp":"52","cw":"30 seconds"}],"topics":[{"en":"Resuscitation — who needs it & preparation","ar":"Resuscitation — who needs it & preparation","n":3},{"en":"Resuscitation — the steps","ar":"Resuscitation — the steps","n":2}],"pairs":[],"exam":[0,1,2,3,4]};
@@ -239,22 +223,21 @@ function renderTopics(){
 function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
 const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
-function renderModes(){const n=flagCount();const el=$('modehome');if(!el)return;
-  el.innerHTML=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`${MODEDESC[k]} (${n})`:MODEDESC[k]):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');}
+function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
+  el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
 function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
 function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
-function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
-  const inQuiz=!$('quiz').classList.contains('hide');
-  if(m==='flagged'&&!inQuiz){startFlagged();return;}
-  if(inQuiz){SUBMITTED=false;renderQuiz();}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
+  if(m==='flagged'){startFlagged();}else{startAll();}
+  renderModes();
 }
 
 function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();$('quiz').classList.add('hide');$('home').classList.remove('hide');renderTopics();renderModes();window.scrollTo(0,0);}
+function home(){stopTimer();location.href='index.html';}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -295,7 +278,6 @@ function cardHTML(qi){
 }
 
 function renderQuiz(){
-  $('home').classList.add('hide');$('quiz').classList.remove('hide');
   $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
   $('qlist').innerHTML=S.order.map(cardHTML).join('');
   $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
@@ -365,7 +347,7 @@ function redoWrong(){
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderTopics();renderPairs();renderModes();
+renderModes();startAll();
 </script>
 </body>
 </html>

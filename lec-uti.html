@@ -147,25 +147,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
   <header class="top"><div class="brand">Amour <span>Urinary tract infection</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button><span style="display:inline-block;margin-inline-start:8px;padding:3px 10px;border-radius:999px;background:#efe7f7;color:#5b2f86;font-size:12.5px;font-weight:700;vertical-align:middle">محاضرات الدكتورة أسماء</span></header>
   <p class="sub" id="sub">Urinary tract infection · طب أطفال</p>
 
-  <section id="home">
-    <div class="card" style="margin-bottom:14px">
-      <div style="font-weight:700;margin-bottom:2px" id="cardtitle">Urinary tract infection — عدوى المسالك البولية · 5 عنصر</div>
-      <div style="color:var(--muted);font-size:13.5px" id="cardsub">السلايدات الأول للدراسة، وبعدها أسئلة البنك، وبعدها الأسئلة المضافة، T/F وMCQ مخلوطين. الاختيارات بترتيبها (بصمجة). صفحة الكتاب مع كل إجابة.</div>
-    </div>
-    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
-    <h2 class="secthead">Choose a mode</h2>
-    <div id="modehome"></div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="startAll()">Start all · ابدأ الكل</button>
-      <button class="btn ghost" onclick="startExam()">شامل · 5</button>
-    </div>
-    <div id="resume"></div>
-    <h2 class="secthead">Choose a section</h2>
-    <div id="topics"></div>
-    <div id="pairs"></div>
-  </section>
-
-  <section id="quiz" class="hide">
+  <section id="quiz">
     <div class="bar">
       <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
       <span class="meta" id="qmeta"></span>
@@ -175,10 +157,12 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <span class="mid" id="qscore"></span>
       <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
     </div>
+    <div class="moderow" id="moderow"></div>
     <div id="qlist"></div>
     <div id="summary"></div>
     <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
+  </section>
   </div>
 <script>
 const DATA = {"items":[{"t":"Urinary tract infection — organisms & classification","n":1,"q":"Which of the following organisms is a common cause of pyelonephritis?","qa":"أي واحد من الكائنات دي سبب شائع لالتهاب الكلية والحويضة؟","o":["E. coli","Rotavirus","Candida albicans only","Klebsiella only"],"a":0,"k":"organisms","wh":"الكتاب بيقول إن الشائع في التهاب الحويضة هو E. coli وStaph وenterococci (ص 29).","wm":"«الكولي» هو ملك عدوى المسالك — أول اسم في أي قائمة.","bp":"29","cw":"cause of pyelonephritis"},{"t":"Urinary tract infection — organisms & classification","n":2,"q":"Which of the following conditions is classified as an upper urinary tract infection?","qa":"أي حالة من دول بتتحسب عدوى في المسالك العلوية؟","o":["Cystitis","Urethritis","Pyelonephritis","Gastroenteritis"],"a":2,"k":"classified","wh":"فوق = pyelonephritis (كلية وحويضة)، وتحت = cystitis وurethritis (ص 29).","wm":"فوق لفوق: الحويضة فوق، فـ pyelonephritis فوق.","bp":"29","cw":"upper urinary tract"},{"t":"Urinary tract infection — investigations & treatment","n":3,"q":"Which investigation is used to identify the causative organism and determine the suitable antibiotic?","qa":"أي فحص بنحدد بيه الميكروب المسبب والمضاد الحيوي المناسب؟","o":["CBC","Renal ultrasound","Urine culture and sensitivity","DMSA scan"],"a":2,"k":"investigation","wh":"الـ culture بيطلع الميكروب، والـ sensitivity بتقول أي مضاد حيوي يشتغل (ص 30).","wm":"مين السبب؟ culture. إيه الدوا؟ sensitivity.","bp":"30","cw":"causative organism"},{"t":"Urinary tract infection — organisms & classification","n":4,"q":"Which of the following is a typical manifestation of pyelonephritis?","qa":"أي واحد من دول بيان مميز لالتهاب الحويضة؟","o":["Dysuria only","Urinary urgency","Fever and flank pain","Increased appetite"],"a":2,"k":"manifestation","wh":"العدوى العلوية: حرارة وتعب وألم في الجانب (ص 29).","wm":"فوق: حرارة وألم جنب. تحت: حرقان وتكرار.","bp":"29","cw":"typical manifestation"},{"t":"Urinary tract infection — investigations & treatment","n":5,"q":"The usual duration of treatment for upper UTI according to the lecture is:","qa":"مدة العلاج المعتادة للعدوى العلوية حسب المحاضرة قد إيه؟","o":["2–3 days","5–7 days","10–14 days","One month"],"a":2,"k":"duration","wh":"الكتاب: علاج العدوى العلوية ١٠–١٤ يوم (ص 30).","wm":"١٠–١٤ يوم — أسبوعين تقريبًا.","bp":"30","cw":"duration of treatment"}],"topics":[{"en":"Urinary tract infection — organisms & classification","ar":"Urinary tract infection — organisms & classification","n":3},{"en":"Urinary tract infection — investigations & treatment","ar":"Urinary tract infection — investigations & treatment","n":2}],"pairs":[],"exam":[0,1,2,3,4]};
@@ -239,22 +223,21 @@ function renderTopics(){
 function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
 const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
-function renderModes(){const n=flagCount();const el=$('modehome');if(!el)return;
-  el.innerHTML=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`${MODEDESC[k]} (${n})`:MODEDESC[k]):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');}
+function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
+  el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
 function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
 function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
-function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
-  const inQuiz=!$('quiz').classList.contains('hide');
-  if(m==='flagged'&&!inQuiz){startFlagged();return;}
-  if(inQuiz){SUBMITTED=false;renderQuiz();}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
+  if(m==='flagged'){startFlagged();}else{startAll();}
+  renderModes();
 }
 
 function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();$('quiz').classList.add('hide');$('home').classList.remove('hide');renderTopics();renderModes();window.scrollTo(0,0);}
+function home(){stopTimer();location.href='index.html';}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -295,7 +278,6 @@ function cardHTML(qi){
 }
 
 function renderQuiz(){
-  $('home').classList.add('hide');$('quiz').classList.remove('hide');
   $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
   $('qlist').innerHTML=S.order.map(cardHTML).join('');
   $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
@@ -365,7 +347,7 @@ function redoWrong(){
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderTopics();renderPairs();renderModes();
+renderModes();startAll();
 </script>
 </body>
 </html>

@@ -147,25 +147,7 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
   <header class="top"><div class="brand">Amour <span>Glomerulonephritis</span></div><div class="spacer"></div><button class="iconbtn" id="themebtn" onclick="toggleTheme()" title="Theme" aria-label="Theme">☾</button><span style="display:inline-block;margin-inline-start:8px;padding:3px 10px;border-radius:999px;background:#efe7f7;color:#5b2f86;font-size:12.5px;font-weight:700;vertical-align:middle">محاضرات الدكتورة أسماء</span></header>
   <p class="sub" id="sub">Glomerulonephritis · طب أطفال</p>
 
-  <section id="home">
-    <div class="card" style="margin-bottom:14px">
-      <div style="font-weight:700;margin-bottom:2px" id="cardtitle">Glomerulonephritis — التهاب الكلى · 5 عنصر</div>
-      <div style="color:var(--muted);font-size:13.5px" id="cardsub">السلايدات الأول للدراسة، وبعدها أسئلة البنك، وبعدها الأسئلة المضافة، T/F وMCQ مخلوطين. الاختيارات بترتيبها (بصمجة). صفحة الكتاب مع كل إجابة.</div>
-    </div>
-    <div class="duacard home" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
-    <h2 class="secthead">Choose a mode</h2>
-    <div id="modehome"></div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="startAll()">Start all · ابدأ الكل</button>
-      <button class="btn ghost" onclick="startExam()">شامل · 5</button>
-    </div>
-    <div id="resume"></div>
-    <h2 class="secthead">Choose a section</h2>
-    <div id="topics"></div>
-    <div id="pairs"></div>
-  </section>
-
-  <section id="quiz" class="hide">
+  <section id="quiz">
     <div class="bar">
       <button class="iconbtn" onclick="home()" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
       <span class="meta" id="qmeta"></span>
@@ -175,10 +157,12 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <span class="mid" id="qscore"></span>
       <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
     </div>
+    <div class="moderow" id="moderow"></div>
     <div id="qlist"></div>
     <div id="summary"></div>
     <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
+  </section>
   </div>
 <script>
 const DATA = {"items":[{"t":"Glomerulonephritis — definition & clinical picture","n":1,"q":"What is the most common cause of post-streptococcal glomerulonephritis?","qa":"أشهر سبب للالتهاب الكلوي بعد الستربتوكوكس؟","o":["Fungal skin infection","Viral respiratory infection","Group A beta-hemolytic streptococcal infection","Group B streptococcal infection"],"a":2,"k":"cause","wh":"الكتاب: عدوى حلق أو جلد بـ Group A beta-hemolytic streptococci (ص 27).","wm":"Group A هو اللي بيعمل GN.","bp":"27","cw":"cause of post-streptococcal"},{"t":"Glomerulonephritis — definition & clinical picture","n":2,"q":"Which combination represents the clinical triad of glomerulonephritis?","qa":"ثلاثية الالتهاب الكلوي؟","o":["Oliguria, edema, and fever","Edema, anemia, and dehydration","Hematuria, hypertension, and azotemia","Proteinuria, fever, and vomiting"],"a":2,"k":"triad","wh":"الكتاب: hematuria + hypertension + azotemia (ص 27).","wm":"دم + ضغط + يوريا في الدم.","bp":"27","cw":"clinical triad"},{"t":"Glomerulonephritis — investigations & treatment","n":3,"q":"Which urinary finding is particularly suggestive of glomerular involvement?","qa":"إيه اللي في البول يقول إن المشكلة في الكُبيبات؟","o":["Red blood cell casts","Ketones in urine","Glucose in urine","Bilirubin in urine"],"a":0,"k":"urinary","wh":"الكتاب: تحليل البول يبيّن hematuria و RBC casts و proteinuria (ص 27).","wm":"RBC casts = المشكلة في الكُبيبات.","bp":"27","cw":"particularly suggestive"},{"t":"Glomerulonephritis — investigations & treatment","n":4,"q":"Which serum complement finding is commonly associated with post-      streptococcal glomerulonephritis?","qa":"الـC3 في الالتهاب الكلوي بعد الستربتوكوكس؟","o":["High serum C3 level","Normal serum C3 in all cases","High serum calcium level","Low serum C3 level"],"a":3,"k":"complement","wh":"الكتاب: serum C3 واطي (ص 28).","wm":"C3 واطي = GN.","bp":"28","cw":"serum complement"},{"t":"Glomerulonephritis — investigations & treatment","n":5,"q":"A child is diagnosed with post-streptococcal glomerulonephritis. Which of the following nursing and medical management measures is appropriate? Part I: Multiple-Choice Questions (MCQs)","qa":"التعامل التمريضي/العلاجي مع GN؟","o":["Encourage unrestricted fluid intake.","Restrict salt and water intake.","Increase dietary salt intake.","Discontinue antibiotic therapy after 3 days."],"a":1,"k":"management","wh":"الكتاب: Salt and water restriction (ص 28).","wm":"ملح ومياه قليلين.","bp":"28","cw":"management measures"}],"topics":[{"en":"Glomerulonephritis — definition & clinical picture","ar":"Glomerulonephritis — definition & clinical picture","n":2},{"en":"Glomerulonephritis — investigations & treatment","ar":"Glomerulonephritis — investigations & treatment","n":3}],"pairs":[],"exam":[0,1,2,3,4]};
@@ -239,22 +223,21 @@ function renderTopics(){
 function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
 const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
-function renderModes(){const n=flagCount();const el=$('modehome');if(!el)return;
-  el.innerHTML=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`${MODEDESC[k]} (${n})`:MODEDESC[k]):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');}
+function renderModes(){const n=flagCount();const el=$('moderow');if(!el)return;
+  el.innerHTML=MODES.map(([k,l])=>{const lab=(k==='flagged')?(n?('راجعها '+n):'راجعها'):l;return '<button class="modchip'+(MODE===k?' on':'')+'" onclick="setMode(\''+k+'\')">'+lab+'</button>';}).join('');}
 
 function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
 function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
 function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
 function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
 function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
-function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
-  const inQuiz=!$('quiz').classList.contains('hide');
-  if(m==='flagged'&&!inQuiz){startFlagged();return;}
-  if(inQuiz){SUBMITTED=false;renderQuiz();}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);SUBMITTED=false;
+  if(m==='flagged'){startFlagged();}else{startAll();}
+  renderModes();
 }
 
 function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
-function home(){stopTimer();$('quiz').classList.add('hide');$('home').classList.remove('hide');renderTopics();renderModes();window.scrollTo(0,0);}
+function home(){stopTimer();location.href='index.html';}
 
 function cardHTML(qi){
   const it=DATA.items[qi];const a=ANS[qi];
@@ -295,7 +278,6 @@ function cardHTML(qi){
 }
 
 function renderQuiz(){
-  $('home').classList.add('hide');$('quiz').classList.remove('hide');
   $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
   $('qlist').innerHTML=S.order.map(cardHTML).join('');
   $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
@@ -365,7 +347,7 @@ function redoWrong(){
 function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
   document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
   const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
-renderTopics();renderPairs();renderModes();
+renderModes();startAll();
 </script>
 </body>
 </html>
