@@ -130,7 +130,16 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
 .ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid #b45309;border-radius:11px;opacity:.4;pointer-events:none}
 .ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
 .ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
-.beat b.kw{background:#ffe9a8;padding:0 4px;border-radius:5px;color:#5a4300;font-weight:800}</style>
+.beat b.kw{background:#ffe9a8;padding:0 4px;border-radius:5px;color:#5a4300;font-weight:800}.qcard{margin-bottom:14px}
+#qlist{padding-bottom:4px}
+#qlist .qtext{margin-bottom:12px}
+#qlist .qhead2{margin-bottom:8px}
+#qlist .beats{margin-top:10px}
+#summary .big{font-size:44px;font-weight:800;letter-spacing:-1px;color:var(--brand)}
+#summary .lbl{color:var(--muted);font-size:14px;margin-top:4px}
+#summary .wrongitem{border-top:1px dashed var(--line);padding:10px 0}
+#summary .wlhead{font-weight:700;margin-bottom:6px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -166,252 +175,197 @@ html[data-theme="dark"] .qtext .kw{background:#6b5716;color:#ffeeb0}
       <span class="mid" id="qscore"></span>
       <button class="iconbtn" id="arbtn" onclick="toggleAr()" aria-pressed="false" title="Arabic translation">ع</button>
     </div>
-    <div class="card">
-      <div class="qhead2" id="qhead"></div>
-      <p class="qtext" id="qtext"></p>
-      <div class="arline hidden" id="ar" dir="rtl"></div>
-      <div id="opts"></div>
-      <div id="fb" class="fb hide" dir="rtl"></div>
-      <div class="beats hidden" id="exp"></div>
-      <div class="row">
-        <button class="btn ghost" id="prev" onclick="go(-1)">‹ السابق</button>
-        <button class="btn" id="next" onclick="go(1)">Next ›</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="done" class="hide">
-    <div class="card res">
-      <div class="big" id="final"></div>
-      <div class="lbl" id="finalsub"></div>
-      <p class="mot hide" id="motLine" dir="rtl">كل غلطة هنا بتوفر عليك غلطة في الامتحان — راجعها وارجع تاني.</p>
-      <div class="row" style="justify-content:center;margin-top:14px">
-        <button class="btn" id="btnRedo" onclick="redoWrong()">أعد الغلط · Redo wrong</button>
-        <button class="btn ghost" onclick="startAll()">Restart</button>
-        <button class="btn ghost" onclick="home()">Home</button>
-      </div>
-    </div>
-    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div><div class="dua short hidden" id="shortDua"></div></div>
-    <div class="ayahcard" id="ayahCard" dir="rtl"><div class="verse" id="ayahText"></div><div class="cite" id="ayahCite"></div></div>
-    <div class="card hide" id="wlwrap" style="margin-top:12px"><div id="wronglist" class="list" style="text-align:left"></div></div>
+    <div id="qlist"></div>
+    <div id="summary"></div>
+    <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div></div>
     <p class="dua">ربنا يوفقك يا عمرو 🤍</p>
-  </section>
-</div>
+  </div>
 <script>
 const DATA = {"items":[{"t":"Hemostasis & hemophilia","n":1,"q":"The inheritance pattern of Hemophilia A and B is:","qa":"وراثة الهيموفيليا A وB بتبقى إزاي؟","o":["Autosomal dominant","Autosomal recessive","X-linked recessive","Y-linked dominant"],"a":2,"k":"inheritance","wh":"الكتاب: A وB وراثتهم X-linked recessive — الذكور بيمرضوا والإناث حاملة (ص 15، 18).","wm":"X-linked: الولاد بيمرضوا.","bp":"15","cw":"inheritance pattern"},{"t":"Hemostasis & hemophilia","n":2,"q":"Hemophilia A is due to deficiency of:","qa":"الهيموفيليا A سببها نقص إيه؟","o":["Factor VIII","Factor IX","Factor XI","Factor VII"],"a":0,"k":"deficiency","wh":"الكتاب: نقص العامل الثامن (factor VIII) (ص 15).","wm":"A = ثمانية (VIII).","bp":"15","cw":"Hemophilia A is due to"},{"t":"Hemostasis & hemophilia","n":3,"q":"Hemophilia C results from deficiency of:","qa":"الهيموفيليا C سببها نقص إيه؟","o":["Factor VII","Factor VIII","Factor IX","Factor XI"],"a":3,"k":"results","wh":"الكتاب: نقص العامل الـ١١ (factor XI) — وراثة autosomal recessive (ص 19).","wm":"C = حداشر (XI).","bp":"19","cw":"Hemophilia C results"},{"t":"Hemostasis & hemophilia","n":4,"q":"Splenectomy is indicated in severe cases of Hemophilia (A).","qa":"صح أم خطأ: Splenectomy is indicated in severe cases of Hemophilia (A).","o":["True","False"],"a":1,"k":"Splenectomy","wh":"استئصال الطحال مذكور في ITP للحالات الشديدة اللي مش بتستجيب (ص 14)، مش في الهيموفيليا.","wm":"الطحال = ITP، مش هيموفيليا.","bp":"14","tf":true,"cw":"Splenectomy"},{"t":"Hemostasis & hemophilia","n":5,"q":"Hemophilia A is the Commonest hereditary coagulation disorder.","qa":"صح أم خطأ: Hemophilia A is the Commonest hereditary coagulation disorder.","o":["True","False"],"a":0,"k":"Hemophilia","wh":"الكتاب: أشهر اضطراب تخثر وراثي، ونقص العامل الثامن (ص 15).","wm":"A أشهر وأشهر.","bp":"15","tf":true,"cw":"Commonest hereditary coagulation disorder"},{"t":"Hemophilia — types & clinical picture","n":6,"q":"Hemophilia A is caused by deficiency of:","qa":"الهيموفيليا A سببها نقص إيه؟","o":["Factor VIII","Factor IX","Factor XI","Factor VII"],"a":0,"k":"deficiency","wh":"الكتاب: نقص العامل الثامن (ص 15).","wm":"A = ٨.","bp":"15","cw":"is caused by deficiency"},{"t":"Hemophilia — types & clinical picture","n":7,"q":"Factor VIII is composed of:","qa":"العامل الثامن بيتكون من إيه؟","o":["An antigenic part and a coagulation part","Two coagulation parts","A platelet part and a plasma part","Three separate chains"],"a":0,"k":"composed","wh":"الكتاب: جزء مستضدي وجزء تخثري (ص 15).","wm":"جزءين: أنتيجيني وتخثري.","bp":"15","cw":"composed of"},{"t":"Hemophilia — types & clinical picture","n":8,"q":"Hemophilia A affects:","qa":"الهيموفيليا A بتصيب مين؟","o":["Males only, females are carriers","Females only","Both sexes equally","Only newborns"],"a":0,"k":"affects","wh":"الكتاب: وراثة X-linked متنحية، فالذكور بيمرضوا والإناث حاملات (ص 15).","wm":"الولاد بيمرضوا.","bp":"15","cw":"Hemophilia A affects"},{"t":"Hemophilia — types & clinical picture","n":9,"q":"Which bleeding site is characteristic of hemophilia in the neonate?","qa":"أنهي مكان نزيف مميز للهيموفيليا في المولود؟","o":["Umbilical stump and CNS hemorrhage","Rectal bleeding only","Hematuria only","Epistaxis only"],"a":0,"k":"neonate","wh":"الكتاب: نزيف من الحبل السري ونزيف بالمخ في المواليد (ص 15).","wm":"الحبل السري والمخ.","bp":"15","cw":"bleeding site is characteristic of hemophilia in the neonate"},{"t":"Hemophilia — types & clinical picture","n":10,"q":"Excessive bleeding after circumcision or tooth extraction suggests:","qa":"نزيف زيادة بعد الختان أو خلع سن بيقول على إيه؟","o":["Vitamin C deficiency","A coagulation disorder such as hemophilia","Platelet function defect only","Leukemia"],"a":1,"k":"Excessive","wh":"الكتاب: نزيف زيادة بعد إجراءات بسيطة زي الختان وخلع الأسنان (ص 15).","wm":"ختان أو خلع سن = تخثر.","bp":"15","cw":"after circumcision"},{"t":"Hemophilia — types & clinical picture","n":11,"q":"Hemarthrosis in hemophilia most commonly affects:","qa":"النزيف داخل المفصل في الهيموفيليا بيصيب أكتر إيه؟","o":["Small joints of the hand","Knee, ankle and elbow","Hip only","Spine"],"a":1,"k":"Hemarthrosis","wh":"الكتاب: المفاصل الكبيرة: الركبة والكاحل والكوع (ص 16).","wm":"ركبة وكاحل وكوع.","bp":"16","cw":"most commonly affects"},{"t":"Hemophilia — investigations & treatment","n":12,"q":"Which investigation is prolonged in hemophilia?","qa":"أنهي تحليل بيكون ممدود في الهيموفيليا؟","o":["Bleeding time","Coagulation time and APTT","Platelet count","Thrombin time"],"a":1,"k":"prolonged","wh":"الكتاب: زمن التخثر وAPTT ممدودين (ص 16).","wm":"CT وAPTT.","bp":"16","cw":"prolonged"},{"t":"Hemophilia — investigations & treatment","n":13,"q":"Prenatal diagnosis of hemophilia can be done by:","qa":"التشخيص قبل الولادة للهيموفيليا بيتعمل بإيه؟","o":["Amniocentesis or chorionic villus sampling","Maternal ultrasound only","Cord blood at 40 weeks only","Maternal blood count"],"a":0,"k":"Prenatal","wh":"الكتاب: بزل السلى أو أخذ عينة من الزغابات المشيمية (ص 16).","wm":"أمنيوسنتيسيس أو CVS.","bp":"16","cw":"Prenatal diagnosis"},{"t":"Hemophilia — investigations & treatment","n":14,"q":"Which general measure must be avoided in a child with hemophilia?","qa":"أنهي إجراء عام لازم يتجنب في طفل عنده هيموفيليا؟","o":["Cold compresses","Intramuscular injections","Pressure bandage","Rest of the joint"],"a":1,"k":"avoided","wh":"الكتاب: تجنب الرضوض والحقن العضلي والعمليات (ص 17).","wm":"ممنوع حقن عضلي.","bp":"17","cw":"must be avoided"},{"t":"Hemophilia — investigations & treatment","n":15,"q":"Fresh frozen plasma in hemophilia A is given to keep factor VIII level at:","qa":"البلازما المجمدة الطازجة في الهيموفيليا A بتتعطى عشان تخلي العامل الثامن عند كام؟","o":["1-5% of normal","10-20% of normal","50-70% of normal","100% of normal"],"a":1,"k":"plasma","wh":"الكتاب: ١٠–١٥ مل/كجم كل ١٢ ساعة، وبتخلي العامل ١٠–٢٠٪ من الطبيعي (ص 18).","wm":"١٠–٢٠٪.","bp":"18","cw":"Fresh frozen plasma in hemophilia A"},{"t":"Hemophilia — investigations & treatment","n":16,"q":"Desmopressin (DDAVP) is used in hemophilia as:","qa":"الديسموبريسين (DDAVP) بيستخدم في الهيموفيليا إزاي؟","o":["A replacement for factor IX","Part of the replacement therapy","An antibiotic","A pain killer only"],"a":1,"k":"Desmopressin","wh":"الكتاب: مذكور في بند العلاج التعويضي (ص 18).","wm":"DDAVP ضمن العلاج التعويضي.","bp":"18","cw":"Desmopressin (DDAVP) is used"},{"t":"Hemophilia — investigations & treatment","n":17,"q":"Hemophilia B is due to deficiency of:","qa":"الهيموفيليا B سببها نقص إيه؟","o":["Factor VIII","Factor IX (Christmas factor)","Factor XI","Factor X"],"a":1,"k":"Hemophilia B","wh":"الكتاب: نقص العامل التاسع (كريسماس) (ص 18).","wm":"B = ٩.","bp":"18","cw":"Hemophilia B"},{"t":"Hemophilia — investigations & treatment","n":18,"q":"Hemophilia C is inherited as:","qa":"الهيموفيليا C وراثتها إزاي؟","o":["X-linked recessive","Autosomal recessive","Autosomal dominant","X-linked dominant"],"a":1,"k":"Hemophilia C","wh":"الكتاب: autosomal recessive (ص 19).","wm":"C = سائد؟ لأ، متنحي جسمي.","bp":"19","cw":"Hemophilia C is inherited"},{"t":"Hemophilia — investigations & treatment","n":19,"q":"Hemophilia C can be treated with:","qa":"الهيموفيليا C بتتعالج بإيه؟","o":["Stored blood transfusion","Cryoprecipitate only","Vitamin K","Platelet transfusion"],"a":0,"k":"treated","wh":"الكتاب: نقل دم مخزن، لأن العامل الـ١١ ثابت (ص 19).","wm":"دم مخزن.","bp":"19","cw":"Hemophilia C can be treated"},{"t":"Hemophilia — investigations & treatment","n":20,"q":"True or false: hemophilia A is inherited as an autosomal dominant disorder.","qa":"صح أم خطأ: الهيموفيليا A وراثتها سائدة جسمية.","o":["True","False"],"a":1,"k":"True","wh":"الكتاب: X-linked recessive (ص 15).","wm":"X-linked متنحية.","bp":"15","cw":"autosomal dominant"},{"t":"Hemophilia — investigations & treatment","n":21,"q":"True or false: hemarthrosis is less common in hemophilia B than in hemophilia A.","qa":"صح أم خطأ: النزيف المفصلي أقل شيوعًا في الهيموفيليا B عن A.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب بيقول كده (ص 19).","wm":"B أقل نزيف مفاصل.","bp":"19","cw":"less common in hemophilia B"},{"t":"Hemophilia — investigations & treatment","n":22,"q":"True or false: factor XI is stable in stored blood.","qa":"صح أم خطأ: العامل الـ١١ ثابت في الدم المخزن.","o":["True","False"],"a":0,"k":"True","wh":"الكتاب: عشان كده الهيموفيليا C بتتعالج بنقل دم مخزن (ص 19).","wm":"١١ ثابت.","bp":"19","cw":"factor XI is stable"},{"t":"Pediatric hematology — hemophilia","q":"Cryoprecipitate is used in hemophilia A because each unit contains:","qa":"الكرايوبريسيبيتيت بيتستخدم في الهيموفيليا A لأن كل وحدة فيها إيه؟","o":["80-100 IU of factor VIII","Factor IX only","Platelets","Vitamin K"],"a":0,"k":"Cryoprecipitate","wh":"الكتاب (ص 18): كل وحدة كرايوبريسيبيتيت فيها ٨٠–١٠٠ وحدة عامل ٨.","wm":"الكرايو فيه عامل ٨.","bp":"18","n":23,"cw":"each unit contains"},{"t":"Pediatric hematology — hemophilia","q":"Desmopressin (DDAVP) in hemophilia is:","qa":"الديسموبريسين (DDAVP) في الهيموفيليا إيه دوره؟","o":["Deamino-8-D-arginine vasopressin used in replacement therapy","A vitamin K antagonist","An antifibrinolytic that replaces factor IX","A platelet transfusion substitute"],"a":0,"k":"Desmopressin","wh":"الكتاب (ص 18): الديسموبريسين (ديأمينو-٨-دي-أرجينين فازوبريسين) من خيارات العلاج التعويضي.","wm":"DDAVP = فازوبريسين.","bp":"18","n":24,"cw":"Desmopressin (DDAVP) in hemophilia is"},{"t":"Pediatric hematology — hemophilia","q":"Cryoprecipitate is preferred over fresh frozen plasma in hemophilia A because it:","qa":"ليه بنفضل الكرايوبريسيبيتيت على البلازما في الهيموفيليا A؟","o":["Gives a higher concentration of factor VIII in a smaller volume","Contains factor IX as well","Does not need to be stored frozen","Also raises the platelet count"],"a":0,"k":"preferred","wh":"الكتاب (ص 18): الكرايوبريسيبيتيت بيوفر تركيز أعلى من العامل ٨ في حجم أقل.","wm":"تركيز أعلى في حجم أقل.","bp":"18","n":25,"cw":"preferred over fresh frozen plasma"},{"q":"True or false: hemophilia A is due to factor VIII deficiency, and males are affected while females are carriers.","qa":"الهيموفيليا A نقص عامل ٨، والذكور بيمرضوا والإناث حاملين — صح ولا غلط؟","o":["True","False"],"a":0,"k":"factor VIII","wh":"الكتاب (ص 15): نقص عامل ٨، يصيب الذكور والإناث حاملات.","wm":"عامل ٨ = ذكور.","bp":"15","t":"Hemostasis & hemophilia","n":26,"cw":"females are carriers"},{"q":"True or false: hemarthrosis in hemophilia most commonly affects the knee, ankle and elbow.","qa":"النزف داخل المفصل في الهيموفيليا أكتر في الركبة والكاحل والكوع — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Hemarthrosis","wh":"الكتاب (ص 16): المفاصل الكبيرة: ركبة وكاحل وكوع.","wm":"ركبة وكاحل وكوع.","bp":"16","t":"Hemostasis & hemophilia","n":27,"cw":"knee, ankle and elbow"},{"q":"True or false: coagulation time and APTT are prolonged in hemophilia.","qa":"زمن التجلط و APTT بيطولوا في الهيموفيليا — صح ولا غلط؟","o":["True","False"],"a":0,"k":"APTT","wh":"الكتاب (ص 16): زمن التجلط و APTT ممدودين.","wm":"APTT طويل.","bp":"16","t":"Hemostasis & hemophilia","n":28,"cw":"APTT are prolonged"},{"q":"True or false: intramuscular injections are the preferred route for drugs in a child with hemophilia.","qa":"الحقن العضلي هو الطريق المفضل للأدوية عند طفل الهيموفيليا — صح ولا غلط؟","o":["True","False"],"a":1,"k":"intramuscular","wh":"الكتاب (ص 17): لازم نتجنب الحقن العضلي لأنه بيعمل نزف.","wm":"بلاش عضل.","bp":"17","t":"Hemostasis & hemophilia","n":29,"cw":"preferred route"},{"q":"True or false: fresh frozen plasma in hemophilia A is given to keep factor VIII at 10-20% of normal.","qa":"البلازما المجمدة الطازجة في الهيموفيليا A بتتعطى للحفاظ على العامل ٨ عند ١٠–٢٠٪ من الطبيعي — صح ولا غلط؟","o":["True","False"],"a":0,"k":"Fresh frozen","wh":"الكتاب (ص 18): الهدف ١٠–٢٠٪ من الطبيعي.","wm":"١٠–٢٠٪.","bp":"18","t":"Hemostasis & hemophilia","n":30,"cw":"10-20% of normal"}],"topics":[{"en":"Hemostasis & hemophilia","ar":"Hemostasis & hemophilia","n":10},{"en":"Hemophilia — types & clinical picture","ar":"Hemophilia — types & clinical picture","n":6},{"en":"Hemophilia — investigations & treatment","ar":"Hemophilia — investigations & treatment","n":11},{"en":"Pediatric hematology — hemophilia","ar":"Pediatric hematology — hemophilia","n":3}],"pairs":[],"exam":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]};
 const KEY='amour-med-lec-hemophilia-v6';
-let S={order:[],i:0,ans:{},wrong:[]};
+let S={order:[],label:'',statKey:'',exam:false};
 const $=id=>document.getElementById(id);
 const isTF=it=>it.o.length===2&&it.o[0]==='True';const mkOf=it=>isTF(it)?1:2;
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function readJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?def:v;}catch(e){return def;}}
 
 function loadTheme(){const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t;const b=document.getElementById('themebtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';}
 function toggleTheme(){const cur=document.documentElement.dataset.theme==='dark'?'':'dark';document.documentElement.dataset.theme=cur;localStorage.setItem(KEY+'-theme',cur);const b=document.getElementById('themebtn');if(b)b.textContent=cur==='dark'?'☀':'☾';}
 loadTheme();
 
-let RES={};try{RES=JSON.parse(localStorage.getItem(KEY+'-res')||'{}');}catch(e){RES={};}
-function saveRes(){try{localStorage.setItem(KEY+'-res',JSON.stringify(RES));}catch(e){}}
-function recordPartial(){
-  try{
-    if(!S||!S.order||!S.order.length||!S.statKey)return;
-    const ans=S.ans||{};let done=0,right=0;
-    S.order.forEach(qi=>{const a=ans[qi];if(a&&a.picked!==null&&a.picked!==undefined){done++;if(a.picked===DATA.items[qi].a)right++;}});
-    if(!done)return;
-    RES[S.statKey]={r:right,t:done,p:Math.round(right/done*100),w:done-right,ts:Date.now(),part:done<S.order.length};
-    saveRes();
-  }catch(e){}
+let MODE=localStorage.getItem(KEY+'-mode')||'study';
+if(['study','exam','reveal','flagged'].indexOf(MODE)<0)MODE='study';
+let arOn=localStorage.getItem(KEY+'-ar')==='1';
+let ANS=readJSON(KEY+'-ans',null);
+if(!ANS||typeof ANS!=='object'){
+  ANS={};
+  const sv=readJSON(KEY+'-sess',null);
+  if(sv&&sv.ans){Object.keys(sv.ans).forEach(k=>{const a=sv.ans[k];if(a&&typeof a.picked==='number'){ANS[k]={picked:a.picked};}});}
+  try{localStorage.setItem(KEY+'-ans',JSON.stringify(ANS));}catch(e){}
 }
+let WRONG=readJSON(KEY+'-wrong',[]);if(!Array.isArray(WRONG))WRONG=[];
+let FLAGS=readJSON(KEY+'-flags',[]);if(!Array.isArray(FLAGS))FLAGS=[];
+let RES=readJSON(KEY+'-res',{});if(!RES||typeof RES!=='object')RES={};
+let SUBMITTED=false;
+function saveAns(){try{localStorage.setItem(KEY+'-ans',JSON.stringify(ANS));}catch(e){}}
+function saveWrong(){try{localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}catch(e){}}
+function saveFlags(){try{localStorage.setItem(KEY+'-flags',JSON.stringify(FLAGS));}catch(e){}}
+function saveRes(){try{localStorage.setItem(KEY+'-res',JSON.stringify(RES));}catch(e){}}
+
+let timerId=null,t0=0;
+function startTimer(){stopTimer();t0=Date.now();const el=$('timer');if(!el)return;el.classList.remove('hidden');el.textContent='0:00';timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=$('timer');if(el)el.classList.add('hidden');}
+
+function isFlagged(qi){return FLAGS.indexOf(qi)>=0;}
+function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);renderModes();}
+function flagCount(){return FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length).length;}
+
+function stats(){let done=0,right=0,marks=0,tot=0;S.order.forEach(qi=>{const it=DATA.items[qi];tot+=mkOf(it);const a=ANS[qi];if(a&&typeof a.picked==='number'){done++;if(a.picked===it.a){right++;marks+=mkOf(it);}}});return {done:done,right:right,marks:marks,tot:tot};}
+function updateBar(){const s=stats();const pct=s.done?Math.round(s.right/s.done*100):0;
+  const el=$('pos');if(el)el.textContent=s.done+' / '+S.order.length;
+  const sc=$('qscore');if(sc)sc.textContent=(MODE==='exam'&&!SUBMITTED)?(s.done?'محلول':'لسه')+' '+s.done:(s.done?(s.right+' صح · '+pct+'%'):'لسه مبدأتش');
+}
+
 function resLine(k){const r=RES[k];if(!r)return '';return `<small class="rr">آخر مرة: ${r.r}/${r.t} · ${r.p}% · ${r.w} غلط</small>`;}
 function renderTopics(){
-  $('topics').innerHTML=DATA.topics.map((t,i)=>`
+  const el=$('topics');if(!el)return;
+  el.innerHTML=(DATA.topics||[]).map((t,i)=>`
     <button class="lec" onclick="startTopic(${i})">
       <span class="no">${i+1}</span>
-      <span class="t"><b>${esc(t.en)}</b><small>${t.ar}</small>${resLine('t:'+t.en)}</span>
+      <span class="t"><b>${esc(t.en)}</b><small>${esc(t.ar||t.en)}</small>${resLine('t:'+t.en)}</span>
       <span class="c">${t.n}</span>
     </button>`).join('');
 }
-function renderPairs(){
-  $('pairs').innerHTML=(DATA.pairs||[]).map((p,i)=>`
-    <button class="lec" onclick="startPair(${i})">
-      <span class="no">${p.no}</span>
-      <span class="t"><b>${esc(p.en)}</b><small>${p.ar}</small>${resLine('p:'+p.no)}</span>
-      <span class="c">${p.ids.length}</span>
-    </button>`).join('');
-}
-function startPair(k){S={order:DATA.pairs[k].ids.slice(),i:0,ans:{},wrong:[],label:'جوز '+DATA.pairs[k].no,statKey:'p:'+DATA.pairs[k].no};show();}
-function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
-function startTopic(k){S={order:idxFor(DATA.topics[k].en),i:0,ans:{},wrong:[],label:DATA.topics[k].en,statKey:'t:'+DATA.topics[k].en};show();}
-function startAll(){S={order:DATA.items.map((x,i)=>i),i:0,ans:{},wrong:[],label:'كل البنك',statKey:'all'};show();}
-function startExam(){S={order:DATA.exam.slice(),i:0,ans:{},wrong:[],exam:true,label:'شامل · 30',statKey:'exam'};show();}
-function startFlagged(){if(!FLAGS.length){alert('لسه مفيش أسئلة معلّمة «راجعها» أو «ناقص في الورق»');return;}S={order:FLAGS.slice(),i:0,ans:{},wrong:[],label:'المراجعة'};show();}
-function redoWrong(){if(!S.wrong.length){alert('No wrong answers 🎉');return;}S={order:S.wrong.slice(),i:0,ans:{},wrong:[]};show();}
-function home(){stopTimer();recordPartial();$('home').classList.remove('hide');$('quiz').classList.add('hide');$('done').classList.add('hide');renderTopics();renderPairs();renderResume();renderModes();}
-function show(){$('home').classList.add('hide');$('done').classList.add('hide');$('quiz').classList.remove('hide');if(MODE==='exam')startTimer();else stopTimer();paint();}
-function shuffle(a,seed){let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function paint(){
-  const qi=S.order[S.i];const it=DATA.items[qi];
-  const st=S.ans[qi];
-  const reading=(MODE==='reveal'||MODE==='flagged');
-  const bold=(MODE==='reveal'||MODE==='flagged')||(!S.exam&&st&&st.picked!==null);
-  $('qmeta').innerHTML=(S.exam?'<span dir="rtl">شامل</span> · ':'')+`<span dir="ltr">${S.i+1} / ${S.order.length}</span> · ${esc(it.t)}`;
-  $('pos').textContent=`${S.i+1} / ${S.order.length}`;
-  const done=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null).length;
-  const right=Object.keys(S.ans).filter(k=>S.ans[k]&&S.ans[k].picked!==null&&S.ans[k].picked===DATA.items[k].a).length;
-  const totMk=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
-  const earnMk=S.order.reduce((a,qi)=>{const x=S.ans[qi];return a+((x&&x.picked!==null&&x.picked===DATA.items[qi].a)?mkOf(DATA.items[qi]):0);},0);
-  $('qscore').textContent=reading?'':(MODE==='exam'?`${earnMk}/${totMk} درجة · محلول ${done}`:(done?`${right}/${done} · ${Math.round(right/done*100)}% · ${earnMk} درجة`:`0/0`));
-  $('qhead').innerHTML=`<span class="n">${it.n}</span><span class="chip">${esc(it.t)}</span>`+(S.exam?'<span class="chip" dir="rtl">شامل</span>':'')+`<button class="iconbtn flagbtn${isFlagged(qi)?' on':''}" onclick="toggleFlag(${qi})" title="راجعها / ناقص في الورق">${isFlagged(qi)?'⚑ راجعها':'⚐ راجعها'}</button>`;
-  const qraw=esc(it.q);let qshown=qraw;
-  if(bold&&(it.cw||it.k)){const kk=esc(it.cw||it.k),at=qraw.indexOf(kk);if(at>=0)qshown=qraw.slice(0,at)+'<b class="kw">'+kk+'</b>'+qraw.slice(at+kk.length);}
-  $('qtext').innerHTML=qshown;
-  const ar=$('ar');ar.innerHTML=esc(it.qa);ar.className='arline'+(arOn?'':' hidden');
-  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
-  const perm=it.o.map((_,i)=>i);if(st){st.perm=perm;}
-  if(!st){S.ans[qi]={picked:null,perm:perm,checked:false};}
-  const cur=S.ans[qi];
-  const letters='ABCD';
-  $('opts').innerHTML=cur.perm.map((oi,pos)=>{
-    let state='';
-    if(reading){ state=(oi===it.a)?'ok':((cur.picked!==null&&oi===cur.picked)?'bad':'dim'); }
-    else if(MODE==='study'&&cur.picked!==null){ state=(oi===it.a)?'ok':(oi===cur.picked?'bad':'dim'); }
-    else if(MODE==='exam'&&cur.picked!==null&&oi===cur.picked){ state='sel'; }
-    const act=reading?'':` onclick="pick(${oi})"`;
-    const ds=state?` data-state="${state}"`:'';
-    const mk=(state==='sel')?'<span class="picky">اختيارك</span>':'';
-    return `<button class="opt"${ds}${act}><span class="l">${letters[pos]}</span><span>${esc(it.o[oi])}</span>${mk}</button>`;
-  }).join('');
-  const fbel=document.getElementById('fb');
-  if(MODE==='study'&&cur.picked!==null){
-    const okp=(cur.picked===it.a);
-    fbel.className='fb '+(okp?'ok':'bad');
-    fbel.innerHTML=okp?`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — إجابة صحيحة ✓`
-      :`اخترت: <span dir="ltr">${esc(it.o[cur.picked])}</span> — غلط ✗ · الصح: <span dir="ltr">${esc(it.o[it.a])}</span>`;
-  } else { fbel.className='fb hide'; fbel.innerHTML=''; }
-  const showExp=reading||(MODE==='study'&&cur.picked!==null);
-  const exp=$('exp');
-  exp.className='beats'+(showExp?'':' hidden');
-  if(showExp){
-    exp.innerHTML=`<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox" dir="ltr">${letters[it.a]} · ${esc(it.o[it.a])}</span></div>`
-      +`<div class="beat"><b>الكلمة اللي بتدلك:</b> ${(it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال — ده سؤال تعريف/حساب، اتذكر صفحة الكتاب'}</div>`
-          +`<div class="beat"><b>ليه دي صح:</b> ${esc(it.wh)}</div>`
-      +`<div class="beat"><b>في محاضرة:</b> ${esc((DATA.topics.find(t=>t.en===it.t)||{}).ar||it.t)}</div>`
-      +`<div class="beat"><b>كتاب طب الأطفال:</b> ${it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب')}</div>`;
-  }
-  $('prev').disabled=S.i===0;
-  $('next').textContent=(S.i===S.order.length-1)?'Finish':'Next ›';
-}
-function pick(oi){
-  if(MODE!=='study'&&MODE!=='exam')return;
-  const qi=S.order[S.i];const it=DATA.items[qi];
-  const cur=S.ans[qi]||(S.ans[qi]={picked:null,perm:it.o.map((_,i)=>i),checked:false});
-  if(cur.picked!==null&&MODE!=='exam')return;
-  cur.picked=oi;
-  const ok=(oi===it.a);
-  if(ok){ S.wrong=S.wrong.filter(x=>x!==qi); WRONG=WRONG.filter(x=>x!==qi); }
-  else { if(!S.wrong.includes(qi)) S.wrong.push(qi); if(!WRONG.includes(qi)) WRONG.push(qi); }
-  saveWrong();
-  paint();saveSession();renderModes();
-}
-let arOn=localStorage.getItem(KEY+'-ar')==='1';
-function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');paint();}
-let MODE=localStorage.getItem(KEY+'-mode')||'study';
-if(['study','exam','reveal','flagged'].indexOf(MODE)<0) MODE=(MODE==='review'?'reveal':'study');
-let WRONG=[];try{WRONG=JSON.parse(localStorage.getItem(KEY+'-wrong')||'[]');}catch(e){WRONG=[];}
-function saveWrong(){localStorage.setItem(KEY+'-wrong',JSON.stringify(WRONG));}
-let FLAGS=[];try{FLAGS=JSON.parse(localStorage.getItem(KEY+'-flags')||'[]');}catch(e){FLAGS=[];}
-function saveFlags(){localStorage.setItem(KEY+'-flags',JSON.stringify(FLAGS));}
-function flagCount(){return FLAGS.length;}
-function isFlagged(qi){return FLAGS.indexOf(qi)>=0;}
-function toggleFlag(qi){if(isFlagged(qi)){FLAGS=FLAGS.filter(x=>x!==qi);}else{FLAGS.push(qi);}saveFlags();paint();renderModes();}
-let timerId=null,t0=0;
-function startTimer(){stopTimer();t0=Date.now();const el=document.getElementById('timer');if(!el)return;el.classList.remove('hidden');el.textContent='0:00';timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);}
-function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}const el=document.getElementById('timer');if(el)el.classList.add('hidden');}
+function renderPairs(){const el=$('pairs');if(!el)return;el.innerHTML='';}
 const MODES=[['study','Study'],['exam','Exam'],['reveal','Reveal'],['flagged','Review flagged']];
-function saveSession(){try{if(!S||!S.order||!S.order.length){return;}const ans={};Object.keys(S.ans).forEach(k=>{const a=S.ans[k];if(a&&a.picked!==null){ans[k]={picked:a.picked};}});localStorage.setItem(KEY+'-sess',JSON.stringify({order:S.order,i:S.i,ans:ans,exam:!!S.exam,label:S.label||'',statKey:S.statKey||''}));}catch(e){}recordPartial();}
-function loadSession(){try{return JSON.parse(localStorage.getItem(KEY+'-sess')||'null');}catch(e){return null;}}
-function clearSession(){localStorage.removeItem(KEY+'-sess');}
-function sessionStats(sv){const ans=sv.ans||{};const done=Object.keys(ans).length;let right=0;Object.keys(ans).forEach(k=>{if(ans[k].picked===DATA.items[k].a)right++;});return {done:done,right:right,pct:done?Math.round(right/done*100):0};}
-function renderResume(){
-  const sv=loadSession();const el=document.getElementById('resume');if(!el)return;
-  if(!sv||!sv.order||!sv.order.length){el.innerHTML='';return;}
-  const st=sessionStats(sv);
-  el.innerHTML=`<div class="card" style="margin-top:10px;border-color:var(--brand)">
-    <div style="font-weight:700;margin-bottom:4px">كمّل من حيث وقفت</div>
-    <div style="color:var(--muted);font-size:13.5px;margin-bottom:8px">${sv.label||''} · سؤال ${sv.i+1} من ${sv.order.length} · ${st.right}/${st.done} صح${st.done?' ('+st.pct+'%)':''}</div>
-    <div class="row" style="margin-top:0">
-      <button class="btn" onclick="resumeSession()">كمّل</button>
-      <button class="btn ghost" onclick="clearSession();renderResume();">ابدأ من جديد</button>
-    </div></div>`;
-}
-function resumeSession(){const sv=loadSession();if(!sv)return;const ans={};sv.order.forEach((qi,idx)=>{const a=(sv.ans||{})[qi];ans[qi]={picked:(a&&typeof a.picked==='number')?a.picked:null,perm:DATA.items[qi].o.map((_,i)=>i),checked:false};});S={order:sv.order,i:Math.min(sv.i||0,sv.order.length-1),ans:ans,wrong:[],exam:!!sv.exam,label:sv.label||'',statKey:sv.statKey||''};show();}
-const MODEDESC={study:'Answer, then see the reason straight away. Arabic translation on tap.',exam:'Timer running, nothing revealed until you finish.',reveal:'The answer and the explanation are shown from the start.',flagged:'Only the questions marked «راجعها» or «ناقص في الورق».'};
-function renderModes(){const n=flagCount();const html=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`${MODEDESC[k]} (${n})`:MODEDESC[k]):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');const el=document.getElementById('modehome');if(el)el.innerHTML=html;}
-function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
-  const inQuiz=!document.getElementById('quiz').classList.contains('hide');
-  if(m==='flagged'&&!inQuiz){startFlagged();return;}
-  if(inQuiz){if(MODE==='exam')startTimer();else stopTimer();paint();}}
+const MODEDESC={study:'جاوب وبعدها السبب على طول، والعربي على الزر.',exam:'مفيش درجة ولا تصحيح غير لما تسلّم.',reveal:'الإجابة والشرح ظاهرين من الأول.',flagged:'الأسئلة المعلّمة «راجعها» بس.'};
+function renderModes(){const n=flagCount();const el=$('modehome');if(!el)return;
+  el.innerHTML=MODES.map(([k,l])=>{const d=(k==='flagged')?(n?`${MODEDESC[k]} (${n})`:MODEDESC[k]):MODEDESC[k];return `<button class="mode${MODE===k?' on':''}" onclick="setMode('${k}')"><b>${l}</b><small>${d}</small></button>`;}).join('');}
 
-function go(d){
-  if(d>0&&S.i===S.order.length-1){finish();return;}
-  S.i=Math.max(0,Math.min(S.order.length-1,S.i+d));paint();saveSession();
+function idxFor(topic){return DATA.items.map((x,i)=>[x,i]).filter(([x])=>x.t===topic).map(([,i])=>i);}
+function startTopic(k){const t=(DATA.topics||[])[k];if(!t)return;view(idxFor(t.en),t.en,'t:'+t.en,false);}
+function startAll(){view(DATA.items.map((x,i)=>i),'كل أسئلة المحاضرة','all',false);}
+function startExam(){view(DATA.exam.slice(),'شامل · '+DATA.exam.length,'exam',true);}
+function startFlagged(){const f=FLAGS.filter(qi=>qi>=0&&qi<DATA.items.length);if(!f.length){alert('لسه مفيش أسئلة معلّمة «راجعها»');return;}view(f,'المراجعة','flagged',false);}
+function setMode(m){MODE=m;localStorage.setItem(KEY+'-mode',m);renderModes();
+  const inQuiz=!$('quiz').classList.contains('hide');
+  if(m==='flagged'&&!inQuiz){startFlagged();return;}
+  if(inQuiz){SUBMITTED=false;renderQuiz();}
 }
-const SHORT_DUAS=['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','رَبِّ زِدْنِي عِلْمًا','اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا'];
-const AYAT=[{"t":"﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","c":"سورة طه · الآية ١١٤"},{"t":"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾","c":"سورة المجادلة · الآية ١١"},{"t":"﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","c":"سورة الشرح · الآيتان ٥-٦"},{"t":"﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾","c":"سورة الطلاق · الآيتان ٢-٣"}];
-function renderDoneExtras(){
-  let di=+(localStorage.getItem(KEY+'-duai')||0);if(isNaN(di))di=0;
-  const sd=document.getElementById('shortDua');
-  if(sd){sd.textContent=SHORT_DUAS[di%SHORT_DUAS.length];sd.classList.remove('hidden');}
-  const ac=document.getElementById('ayahCard');
-  if(ac){const ay=AYAT[di%AYAT.length];document.getElementById('ayahText').textContent=ay.t;document.getElementById('ayahCite').textContent=ay.c;ac.classList.remove('hidden');}
-  try{localStorage.setItem(KEY+'-duai',String(di+1));}catch(e){}
-}
-function finish(){
-  stopTimer();
-  const reading=(MODE==='reveal'||MODE==='flagged');
-  $('quiz').classList.add('hide');$('done').classList.remove('hide');
-  const wl=document.getElementById('wronglist');
-  const ww=document.getElementById('wlwrap');
-  if(reading){
-    $('final').textContent='تم';
-    $('finalsub').textContent=`${S.order.length} questions · ${MODE==='flagged'?'Review flagged':'Reveal'}`;
-    $('motLine').classList.add('hide');
-    if(wl)wl.innerHTML='';
-    if(ww)ww.classList.add('hide');
-    document.getElementById('btnRedo').textContent='أعد الغلط · Redo wrong';
-  } else {
-    const isRight=qi=>S.ans[qi]&&S.ans[qi].picked!==null&&S.ans[qi].picked===DATA.items[qi].a;
-    const right=S.order.filter(isRight).length;
-    S.wrong=S.order.filter(qi=>!isRight(qi));
-    S.wrong.forEach(qi=>{if(!WRONG.includes(qi))WRONG.push(qi);});
-    saveWrong();
-    const pct=Math.round(right/S.order.length*100);
-    const totAll=S.order.reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
-    const mkAll=S.order.filter(isRight).reduce((a,qi)=>a+mkOf(DATA.items[qi]),0);
-    $('final').textContent=pct+'%';
-    $('finalsub').textContent=`${mkAll} / ${totAll} درجة · ${right} / ${S.order.length} صح · ${S.wrong.length} غلط`;
-    $('motLine').classList.toggle('hide',!S.exam);
-    const best=+(localStorage.getItem(KEY+'-best')||0);
-    if(pct>best)localStorage.setItem(KEY+'-best',pct);
-    const sk=S.statKey||'';
-    if(sk){RES[sk]={r:right,t:S.order.length,p:pct,w:S.wrong.length,ts:Date.now()};saveRes();renderTopics();renderPairs();}
-    if(wl){
-      wl.innerHTML=S.wrong.length?('<div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها — كلها محفوظة في المراجعة</div>'+S.wrong.map(qi=>{
-        const it=DATA.items[qi];const a=S.ans[qi]||{};
-        const you=(a.picked!==null&&a.picked!==undefined)?esc(it.o[a.picked]):'متحلّش';
-        return `<div class="wrongitem"><b>Q${it.n}</b> · ${esc(it.t)} · ص. ${it.bp||'—'}<div class="wq">${esc(it.q)}</div>`+
-          `<div class="wa"><div><b>الصح:</b> <span dir="ltr">${esc(it.o[it.a])}</span></div>`+
-          `<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">${you}</span></div></div></div>`;
-      }).join('')):'<div class="wrongitem" style="text-align:center">مفيش غلط 🎉</div>';
-    }
-    if(ww)ww.classList.remove('hide');
-    document.getElementById('btnRedo').textContent=`أعد الغلط (${S.wrong.length}) · Redo wrong`;
+
+function view(order,label,statKey,exam){S={order:order,label:label,statKey:statKey,exam:!!exam};SUBMITTED=false;renderQuiz();}
+function home(){stopTimer();$('quiz').classList.add('hide');$('home').classList.remove('hide');renderTopics();renderModes();window.scrollTo(0,0);}
+
+function cardHTML(qi){
+  const it=DATA.items[qi];const a=ANS[qi];
+  const picked=(a&&typeof a.picked==='number')?a.picked:null;
+  const reading=(MODE==='reveal'||MODE==='flagged'||SUBMITTED);
+  let qraw=esc(it.q),qshown=qraw;
+  if(reading||(MODE==='study'&&picked!==null)){
+    if(it.cw||it.k){const kk=esc(it.cw||it.k);const at=qraw.indexOf(kk);if(at>=0)qshown=qraw.slice(0,at)+'<b class="kw">'+kk+'</b>'+qraw.slice(at+kk.length);}
   }
-  renderDoneExtras();
-  renderModes();
-  clearSession();
+  const letters='ABCD';
+  const opts=it.o.map((o,oi)=>{
+    let st='';
+    if(reading){st=(oi===it.a)?'ok':((picked!==null&&oi===picked)?'bad':'dim');}
+    else if(MODE==='study'&&picked!==null){st=(oi===it.a)?'ok':(oi===picked?'bad':'dim');}
+    else if(MODE==='exam'&&picked===oi){st='sel';}
+    const act=reading?'':' onclick="pick('+qi+','+oi+')"';
+    return '<button class="opt"'+(st?' data-state="'+st+'"':'')+act+'><span class="l">'+letters[oi]+'</span><span>'+esc(o)+'</span>'+((st==='sel')?'<span class="picky">اختيارك</span>':'')+'</button>';
+  }).join('');
+  let fb='';
+  if(MODE==='study'&&picked!==null){
+    const ok=picked===it.a;
+    fb='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'إجابة صحيحة ✓':'غلط ✗ · الصح: <span dir="ltr">'+esc(it.o[it.a])+'</span>')+'</div>';
+  }
+  const showExp=reading||(MODE==='study'&&picked!==null);
+  const exp=showExp?('<div class="beats">'+
+      '<div class="beat"><b>الإجابة الصحيحة:</b> <span class="ansbox" dir="ltr">'+letters[it.a]+' · '+esc(it.o[it.a])+'</span></div>'+
+      '<div class="beat"><b>الكلمة اللي بتدلك:</b> '+((it.cw||it.k)?('<b class="kw">'+esc(it.cw||it.k)+'</b>'+(it.wm?(' — '+esc(it.wm)):'')):'مفيش كلمة دالة في السؤال')+'</div>'+
+      '<div class="beat"><b>ليه دي صح:</b> '+esc(it.wh)+'</div>'+
+      '<div class="beat"><b>في محاضرة:</b> '+esc(((DATA.topics||[]).find(t=>t.en===it.t)||{}).ar||it.t)+'</div>'+
+      '<div class="beat"><b>كتاب طب الأطفال:</b> '+(it.bp&&/^[0-9]/.test(it.bp)?'ص. '+it.bp:(it.bp==='سلايد'?'من سلايدات المحاضرة':'مش في الكتاب'))+'</div>'+
+    '</div>'):'';
+  return '<div class="qcard card" id="qc-'+qi+'">'+
+    '<div class="qhead2"><span class="n">'+it.n+'</span><span class="chip">'+esc(it.t)+'</span>'+(S.exam?'<span class="chip" dir="rtl">شامل</span>':'')+
+    '<button class="iconbtn flagbtn'+(isFlagged(qi)?' on':'')+'" onclick="toggleFlag('+qi+')" title="راجعها">'+(isFlagged(qi)?'⚑ راجعها':'⚐ راجعها')+'</button></div>'+
+    '<p class="qtext">'+qshown+'</p>'+
+    '<div class="arline'+(arOn?'':' hidden')+'">'+esc(it.qa)+'</div>'+
+    '<div class="opts">'+opts+'</div>'+fb+exp+'</div>';
+}
+
+function renderQuiz(){
+  $('home').classList.add('hide');$('quiz').classList.remove('hide');
+  $('qmeta').innerHTML='<span dir="rtl">'+esc(S.label)+'</span>';
+  $('qlist').innerHTML=S.order.map(cardHTML).join('');
+  $('arbtn').setAttribute('aria-pressed',arOn?'true':'false');
+  updateBar();renderSummary();
+  if(S.exam&&MODE==='exam'&&!SUBMITTED)startTimer();else stopTimer();
   window.scrollTo(0,0);
 }
-renderTopics();renderPairs();renderModes();renderResume();
+function renderSummary(){
+  const el=$('summary');if(!el)return;
+  const s=stats();
+  let html='';
+  if(MODE==='exam'&&!SUBMITTED){
+    html='<div class="card" style="text-align:center"><div style="font-weight:700;font-size:18px">'+s.done+' / '+S.order.length+' محلول</div>'+
+      '<div style="color:var(--muted);font-size:13.5px;margin-top:4px">الدرجة مش بتظهر غير لما تسلّم</div>'+
+      '<button class="btn primary" style="margin-top:12px" onclick="submitExam()">سلّم الامتحان</button></div>';
+  } else {
+    const pct=s.done?Math.round(s.right/s.done*100):0;
+    const un=S.order.length-s.done;
+    html='<div class="card res" style="text-align:center">'+
+      '<div class="big">'+pct+'%</div>'+
+      '<div class="lbl">'+s.marks+' / '+s.tot+' درجة · '+s.right+' / '+S.order.length+' صح · '+(S.order.length-s.right)+' غلط'+(un?' · '+un+' متحلّش':'')+'</div>'+
+      '<div class="row" style="justify-content:center;margin-top:14px">'+
+      '<button class="btn" onclick="redoWrong()">أعد الغلط · Redo wrong</button>'+
+      '<button class="btn ghost" onclick="restart()">Restart</button>'+
+      '<button class="btn ghost" onclick="home()">Home</button></div></div>';
+    const wrongs=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
+    if(wrongs.length){
+      html+='<div class="card"><div class="wlhead" dir="rtl" style="text-align:right">الأسئلة اللي غلطت فيها</div>'+
+        wrongs.map(qi=>{const it=DATA.items[qi];const a=ANS[qi]||{};
+          const you=(typeof a.picked==='number')?esc(it.o[a.picked]):'متحلّش';
+          return '<div class="wrongitem"><b>Q'+it.n+'</b> · '+esc(it.t)+' · ص. '+(it.bp||'—')+
+            '<div class="wq">'+esc(it.q)+'</div><div class="wa"><div><b>الصح:</b> <span dir="ltr">'+esc(it.o[it.a])+'</span></div>'+
+            '<div><b>اخترت:</b> <span dir="ltr" style="color:var(--bad)">'+you+'</span></div></div></div>';}).join('')+'</div>';
+    }
+  }
+  el.innerHTML=html;
+}
+function pick(qi,oi){
+  if(MODE!=='study'&&MODE!=='exam')return;
+  const it=DATA.items[qi];const cur=ANS[qi];
+  if(MODE==='study'&&cur&&typeof cur.picked==='number')return;
+  ANS[qi]={picked:oi};saveAns();
+  if(oi===it.a){WRONG=WRONG.filter(x=>x!==qi);}
+  else if(WRONG.indexOf(qi)<0){WRONG.push(qi);}
+  saveWrong();
+  const c=$('qc-'+qi);if(c)c.outerHTML=cardHTML(qi);
+  updateBar();renderSummary();
+}
+function submitExam(){
+  SUBMITTED=true;stopTimer();
+  const s=stats();
+  if(S.statKey){RES[S.statKey]={r:s.right,t:S.order.length,p:s.done?Math.round(s.right/s.done*100):0,w:S.order.length-s.right,ts:Date.now()};saveRes();}
+  renderQuiz();renderTopics();
+  const el=$('summary');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restart(){
+  S.order.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});
+  saveAns();saveWrong();SUBMITTED=false;renderQuiz();
+}
+function redoWrong(){
+  const w=S.order.filter(qi=>WRONG.indexOf(qi)>=0);
+  if(!w.length){alert('مفيش غلط 🎉');return;}
+  w.forEach(qi=>{delete ANS[qi];WRONG=WRONG.filter(x=>x!==qi);});saveAns();saveWrong();
+  SUBMITTED=false;
+  view(w,'أعد الغلط','redo',false);
+}
+function toggleAr(){arOn=!arOn;localStorage.setItem(KEY+'-ar',arOn?'1':'0');
+  document.querySelectorAll('.arline').forEach(e=>{if(arOn)e.classList.remove('hidden');else e.classList.add('hidden');});
+  const b=$('arbtn');if(b)b.setAttribute('aria-pressed',arOn?'true':'false');}
+renderTopics();renderPairs();renderModes();
 </script>
 </body>
 </html>
